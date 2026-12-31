@@ -3448,7 +3448,7 @@ The built-in types ([3.3](#33-variables-in-c)) hold one value, and an array ([7.
 
 | Keyword | Purpose | Section |
 |---|---|---|
-| `struct` | Keep related data together | [8.1](#81-introduction-to-struct-in-c) to [8.3](#83-examples-of-struct---ii) |
+| `struct` | Keep related data together | This section, [8.2](#82-examples-of-struct---i) and [8.3](#83-examples-of-struct---ii) |
 | `typedef` | Give a type a new name | [8.4](#84-typedef-in-c) |
 | `union` | See the same memory in different ways | [8.5](#85-union-in-c) |
 | `enum` | Give names to whole numbers | [8.6](#86-enum-in-c) |
