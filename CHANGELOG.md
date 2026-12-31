@@ -4,7 +4,8 @@ Newest first. Record finished pieces of work, not every commit.
 
 ## 1 January 2027
 
-- Added the C Programming notes for weeks 1 to 7 (38 of 60 lectures), with a list of corrections, a code checker and the way to read lectures in `courses/c-programming/`.
+- Added the C Programming notes for weeks 1 to 9 (49 of 60 lectures), with a list of corrections, a code checker and the way to read lectures in `courses/c-programming/`.
+- Added the way to read lecture transcripts to `docs/notes-guide.md`, with a warning about mistakes in the captions.
 - Added everything needed to continue without Claude: `START-HERE.md`, `DECISIONS.md`, `AGENTS.md`, `FOLDER-STRUCTURE.md`, this file, `docs/architecture.md` and `docs/prompts.md`.
 - Approved the website's architecture.
 - Added the MLOps game, stations 1 to 3, to `courses/mlops/game/`. Until now it existed only on Claude's side.

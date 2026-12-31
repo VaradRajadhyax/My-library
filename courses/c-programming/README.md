@@ -50,6 +50,13 @@ Each one is marked in the notes as a Correction or Note.
 | 7.1 | Array elements always go up in address, also on big-endian machines |
 | 7.2 | A `const int` size does not make a true constant in C |
 | 7.5 | Changing a quoted string through a pointer is undefined. The slide's `char[100] s1` is not valid C |
+| 8.2 | `(struct Fruit){…}` is a compound literal, not a cast. The first field always starts at the structure's address |
+| 8.3 | `void (*speak)()` is a pointer to a function that returns nothing, not a "void star" |
+| 9.1 | Global and `static` variables are not on the heap |
+| 9.2 | The operating system does not move a block your program holds |
+| 9.3 | C does not need the cast on `malloc`. A double free is undefined behaviour. The order of stack addresses has nothing to do with endianness |
+| 9.4 | `i * i` overflows an `int`, so the notes store `i % 100` |
+| 9.5 | `int *B = &A;` has the wrong type; `&A[0][0]` is right |
 
 ## Not captured
 
