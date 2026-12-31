@@ -67,7 +67,7 @@
       "label": "2.1",
       "title": "Number Representation in a Computer",
       "url": "https://www.youtube.com/watch?v=tDPXMnXrq-c",
-      "status": null
+      "status": "done"
     },
     {
       "order": 9,
@@ -75,7 +75,7 @@
       "label": "2.2",
       "title": "Negative Number and Hexadecimal Representation",
       "url": "https://www.youtube.com/watch?v=93WWfR_9zJs",
-      "status": null
+      "status": "done"
     },
     {
       "order": 10,
@@ -83,7 +83,7 @@
       "label": "2.3",
       "title": "Floating Point Representation",
       "url": "https://www.youtube.com/watch?v=ubaynZnDMA8",
-      "status": null
+      "status": "done"
     },
     {
       "order": 11,
@@ -91,7 +91,7 @@
       "label": "2.4",
       "title": "Character Representation and Encoding",
       "url": "https://www.youtube.com/watch?v=w2MiuRz960E",
-      "status": null
+      "status": "done"
     },
     {
       "order": 12,
@@ -99,7 +99,7 @@
       "label": "2.5",
       "title": "Instructions Encoding",
       "url": "https://www.youtube.com/watch?v=dbSztDmtCEQ",
-      "status": null
+      "status": "done"
     },
     {
       "order": 13,
@@ -107,7 +107,7 @@
       "label": "2.6",
       "title": "Program Compilation",
       "url": "https://www.youtube.com/watch?v=kXRAgDAvQOk",
-      "status": null
+      "status": "done"
     },
     {
       "order": 14,
@@ -115,7 +115,7 @@
       "label": "2.7",
       "title": "Role of Operating System in a Computer",
       "url": "https://www.youtube.com/watch?v=uWRDJjtKsnA",
-      "status": null
+      "status": "done"
     },
     {
       "order": 15,

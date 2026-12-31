@@ -21,6 +21,7 @@ The course teaches C by first explaining the machine that C runs on. The lecture
 | Week | Topic |
 |---|---|
 | 1 | How a computer works, and why C |
+| 2 | Representing data and programs |
 
 ---
 
@@ -342,5 +343,355 @@ C keeps gaining features, so check online sources by writing a small test progra
 6. Write the steps that compute $(a + b)^2 / c$, using only two-input operations. *(1.7)*
 7. In the sum program, what goes wrong if step 6 tests `r[0] < N - 1`? *(1.7)*
 8. What is bootstrapping, and why did it help C to spread? *(1.8)*
+
+---
+
+## Week 2: Representing Data and Programs
+
+*Lectures: [2.1 Number Representation in a Computer](https://www.youtube.com/watch?v=tDPXMnXrq-c) · [2.2 Negative Number and Hexadecimal Representation](https://www.youtube.com/watch?v=93WWfR_9zJs) · [2.3 Floating Point Representation](https://www.youtube.com/watch?v=ubaynZnDMA8) · [2.4 Character Representation and Encoding](https://www.youtube.com/watch?v=w2MiuRz960E) · [2.5 Instructions Encoding](https://www.youtube.com/watch?v=dbSztDmtCEQ) · [2.6 Program Compilation](https://www.youtube.com/watch?v=kXRAgDAvQOk) · [2.7 Role of Operating System in a Computer](https://www.youtube.com/watch?v=uWRDJjtKsnA)*
+
+### 2.1 Bits mean nothing without a convention
+
+People use many symbols; a computer has two, 0 and 1. So `0110101110110001` could be one number, two numbers, some text or an instruction. The bits do not say which, and memory has no spaces or commas to show where one value ends.
+
+The answer is a **convention**: an agreement about where a value starts, how many bits it has, and how to read them. It works like language. "I ate an apple" makes sense because both people agree on what *apple* means.
+
+> **Key Insight:** The lecturer's phrase for the whole week is **interpretation through convention**. Memory holds only bits, and an agreed context turns them into numbers, text or programs.
+
+### 2.2 Whole numbers in binary
+
+Decimal uses **place values** that are powers of 10:
+
+$$956 = 9 \times 10^2 + 5 \times 10^1 + 6 \times 10^0$$
+
+Binary does the same with powers of 2. Each digit is a **bit**, 0 or 1. A subscript shows the base, because $(101)_2$ is five while $(101)_{10}$ is a hundred and one.
+
+**Converting decimal to binary**
+
+1. Find the largest power of 2 that is not greater than the number. Write 1 in that place.
+2. Subtract it.
+3. Move to the next lower power. If it fits in the remainder, write 1 and subtract; if not, write 0.
+4. Repeat down to $2^0$.
+
+**Worked example: 27**
+
+| Power | Fits in the remainder? | Bit | New remainder |
+|---|---|---|---|
+| 16 | 27 ≥ 16, yes | 1 | 11 |
+| 8 | 11 ≥ 8, yes | 1 | 3 |
+| 4 | 3 < 4, no | 0 | 3 |
+| 2 | 3 ≥ 2, yes | 1 | 1 |
+| 1 | 1 ≥ 1, yes | 1 | 0 |
+
+So $(27)_{10} = (11011)_2$. In the same way:
+
+- $5 = 4 + 1 = (101)_2$, which is 3 bits
+- $956 = 512+256+128+32+16+8+4 = (1110111100)_2$, which is 10 bits
+
+**How many bits?** 27 needs *at least* 5 bits, since $2^4 \le 27 < 2^5$. There is no maximum, because leading zeros do not change the value: `00011011` is also 27.
+
+**Ranges.** With $N$ bits, the values run from
+
+$$0 \text{ to } 2^N - 1$$
+
+For 8 bits that is 0 to 255. Adding 1 to `11111111` gives `1 00000000` (256), which needs a ninth bit. The leftmost bit is the **most significant bit (MSB)** and the rightmost is the **least significant bit (LSB)**.
+
+### 2.3 Choosing a width
+
+If 5 used 3 bits, 27 used 5 and 956 used 10, nobody could tell where one number ends. So all numbers get the **same fixed width**. Which width is an **engineering trade-off**:
+
+| Width | Gain | Cost |
+|---|---|---|
+| 8 bits | Small, fast circuits | Only 256 values |
+| 32 bits | About 4 billion values | Larger and slower than 8 bits |
+| 1024 bits | Huge range | Wasteful and slow for ordinary numbers |
+
+**Why this matters in C.** C offers a basic number type, `int`, so programs do not depend on the register size of one processor. Today an `int` is usually **32 bits**. On older systems it was 16.
+
+> **Exam Trap:** "An `int` is 32 bits" is a common convention, not a rule. The C standard only guarantees at least 16 bits. When the size matters, use the exact-width types that come later in the course.
+
+### 2.4 Negative numbers
+
+There is no minus sign in binary, so another convention is needed.
+
+**Signed magnitude.** Use the MSB as a sign: 0 = positive, 1 = negative. In 4 bits, `0011` = 3 and `1011` = −3. The width must be known: `11011` is −11 as a 5-bit signed-magnitude number, but 27 as an unsigned one.
+
+It has two problems:
+
+- Zero appears twice (`00000000` and `10000000`), so 8 bits cover only −127 to +127.
+- Subtraction needs a separate circuit.
+
+**Two's complement.** Used by practically all computers.
+
+- If $x \ge 0$, store $x$ in ordinary binary.
+- If $x < 0$, store $2^N - |x|$.
+
+**Worked example, N = 8**
+
+$$+17 = 00010001 \qquad\qquad -17 \to 2^8 - 17 = 239 = 11101111$$
+
+**Quick method:** invert every bit, then add 1.
+
+```text
++17        0001 0001
+invert     1110 1110
+add 1      1110 1111   = -17
+```
+
+> **Correction:** The slide first writes the complement as $2^{N-1} - x$. The lecturer corrects this aloud: it is $2^N$, not $2^{N-1}$.
+
+| | Signed magnitude | Two's complement |
+|---|---|---|
+| 8-bit range | −127 to +127 | **−128 to +127** |
+| Zeros | Two | One |
+| Subtraction | Needs its own circuit | Add the complement: $a - b = a + (-b)$ |
+| MSB = 1 means | Negative | Negative |
+
+In general, $N$ bits of two's complement cover $-2^{N-1}$ to $2^{N-1} - 1$.
+
+> **Exam Trap:** If you are *told* that `00010001` is in two's complement format, its value is simply +17. "Two's complement" names the format. It does not ask you to complement the number. Only when the MSB is 1 do you need the complement, to find the size of the negative number.
+
+> **Note:** The lecture says two's complement is not part of the C specification. That was true up to C17. The C23 standard now requires it for signed integers.
+
+**Overflow.** A result that does not fit "rolls over", so adding two large positive numbers can give a negative one. The lecturer's example is "4 billion plus 100 turns negative".
+
+> **Note:** A signed 32-bit `int` stops at 2,147,483,647, so 4 billion would not fit in one at all. An unsigned 32-bit value goes up to 4,294,967,295. In C, unsigned arithmetic wraps around in a defined way, while signed overflow is *undefined behaviour*: the language promises nothing about the result.
+
+### 2.5 Hexadecimal
+
+Binary is hard for people to read, and converting it to decimal hides the bit pattern. **Hexadecimal** (base 16) solves this because $16 = 2^4$, so **one hex digit is exactly four bits**.
+
+| Hex | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|---|
+| Binary | 0000 | 0001 | 0010 | 0011 | 0100 | 0101 | 0110 | 0111 |
+
+| Hex | 8 | 9 | A (10) | B (11) | C (12) | D (13) | E (14) | F (15) |
+|---|---|---|---|---|---|---|---|---|
+| Binary | 1000 | 1001 | 1010 | 1011 | 1100 | 1101 | 1110 | 1111 |
+
+To convert, group the bits in fours **from the right**:
+
+- `0001 0001` = `0x11` = 17
+- `0101 1011` = `0x5B` = 91
+
+The prefix **`0x`** marks a hex number in C. F plays the part that 9 plays in decimal: all F's means "the largest value".
+
+| Width | Unsigned range |
+|---|---|
+| 8 bits | `0x00` to `0xFF` (255) |
+| 16 bits | `0x0000` to `0xFFFF` (65,535) |
+| 32 bits | `0x00000000` to `0xFFFFFFFF` |
+
+As 32-bit two's complement:
+
+| Pattern | Value |
+|---|---|
+| `0x7FFFFFFF` | Largest positive number (7 = `0111`, so the MSB is 0) |
+| `0x80000000` | Most negative number |
+| `0xFFFFFFFF` | −1 |
+
+### 2.6 Real numbers
+
+Kronecker said that God made the integers and all else is the work of man. Real numbers such as π = 3.1415…, the speed of light ($3 \times 10^8$ m/s) and Boltzmann's constant ($1.38 \times 10^{-23}$ J/K) need a further convention.
+
+One idea is to store the whole part and the fraction separately, but arithmetic then becomes awkward.
+
+**Fixed point: one scale factor for all numbers.** Store an integer and agree that the real value is that integer times, say, $2^{-8}$.
+
+| Stored 16-bit integer | Real value |
+|---|---|
+| 1 | 1/256 |
+| 35 | 35/256 ≈ 0.137 |
+| 10,000 | 10,000/256 ≈ 39.06 |
+
+The computer sees only integers. The programmer must remember the scale.
+
+**Floating point: each number carries its own scale**, as in scientific notation. In $3 \times 10^8$, the 3 gives the significant digits and the $10^8$ gives the size. The usual convention is the IEEE standard (IEEE 754). A 32-bit number is split like this:
+
+| Sign | Exponent | Mantissa (value) |
+|---|---|---|
+| 1 bit | 8 bits | 23 bits |
+
+The scale is a power of 2, not of 10.
+
+| Name | Bits | C type | Approximate range | Typical use |
+|---|---|---|---|---|
+| Half precision | 16 | – | Small | Machine learning |
+| Single precision | 32 | `float` | $10^{-38}$ to $10^{38}$ | General |
+| Double precision | 64 | `double` | $10^{-308}$ to $10^{308}$ | Scientific computing |
+| Quad precision | 128 | – | Larger still | Rare |
+
+**Dynamic range** is the ratio of the largest to the smallest positive value: about $10^{76}$ for single precision.
+
+> **Exam Trap:** Floating point gives a huge *range*, not perfect *accuracy*. Mathematics has infinitely many values between any two numbers; a computer has only a finite set. Results are **rounded**, and the errors can build up over many steps.
+
+Machine learning tolerates rough values, so it often uses half precision: fewer bits mean smaller and faster circuits.
+
+### 2.7 Characters
+
+Text is stored by giving each character a number. This map is called a **character encoding**. Capital letters and digits make 36 symbols, small letters add 26, and punctuation brings the total to somewhere between 100 and 200, so 8 bits (256 values) are enough for English.
+
+- **ASCII** (American Standard Code for Information Interchange) began as a **7-bit** code and was later extended to 8 bits. C's `char` type comes from this idea of one 8-bit value per character.
+- **Other scripts** do not fit. Chinese has thousands of characters. In Hindi a letter combines with vowel signs, so is हि one character or two?
+- **Unicode** answers this by giving every character a number called a **code point**.
+- **UTF-8** is the most common way to turn code points into bytes. It uses 8, 16, 24 or 32 bits per character, and plain ASCII text is already valid UTF-8.
+
+> **Critical Distinction:** Unicode decides *which number* a character has. UTF-8 decides *which bytes* store that number.
+
+> **Correction:** The lecture suggests that most characters fit in 16 bits. That is true of their code points (the Basic Multilingual Plane), but not of their UTF-8 form. Hindi and Chinese characters normally take **24 bits (3 bytes)** each in UTF-8, and Russian letters take 16.
+
+In UTF-8 a byte may be a whole character or only part of one, so use the standard libraries instead of writing your own decoder, and save your files as UTF-8.
+
+### 2.8 Instructions are numbers too
+
+Instructions can also be encoded as bits, which is what makes a stored program possible.
+
+An **instruction set architecture (ISA)** is the set of instructions shared by a family of processors. Examples are x86 (Intel laptops), Arm (almost all phones, and Apple's M1) and RISC-V (used in this lecture). Not every processor has every instruction. Many small microcontrollers have no multiply, so multiplication is built from other steps.
+
+**Five ways to set a register to zero**
+
+| Instruction | Idea |
+|---|---|
+| `mov r1, 0` | Put 0 there directly |
+| `add r1, 0, 0` | Add two immediates (rare: the compiler could have done the sum) |
+| `sub r1, r1, r1` | Anything minus itself |
+| `xor r1, r1, r1` | Anything XORed with itself |
+| `addi r1, r0, 0` | RISC-V way: `r0` is fixed at 0, so 0 + 0 |
+
+An **immediate** operand is a value written inside the instruction itself.
+
+> **Exam Trap:** In RISC-V, `r0` is **hardwired to zero** and can never change. That is why the counter in the sum program of Week 1 moves from `r[0]` to `r[7]` here.
+
+**Worked example 1: encoding `addi r7, r0, 0`** (r7 = r0 + 0). A short name such as `addi` is a **mnemonic**. The RISC-V manual fixes where each part goes in the 32 bits:
+
+| Field | Immediate | rs1 (source) | Fixed code | rd (destination) | Opcode |
+|---|---|---|---|---|---|
+| Width | 12 bits | 5 bits | 3 bits | 5 bits | 7 bits |
+| Value | 0 | 0 | – | 7 | – |
+| Bits | `000000000000` | `00000` | `000` | `00111` | `0010011` |
+
+Joined and grouped in fours: `0000 0000 0000 0000 0000 0011 1001 0011` = **`0x00000393`**.
+
+Register fields have 5 bits because there are 32 registers ($2^5 = 32$).
+
+**Worked example 2: encoding `lw r2, 0(r7)`**, "load word": r2 = the memory word at address r7 + 0.
+
+| Immediate | rs1 = 7 | Fixed code | rd = 2 | Opcode |
+|---|---|---|---|---|
+| `000000000000` | `00111` | `010` | `00010` | `0000011` |
+
+Result: `0000 0000 0000 0011 1010 0001 0000 0011` = **`0x0003A103`**.
+
+> **Key Insight:** Other encodings, including shorter ones, are possible. What matters is that an encoding exists *at all*. Then a program is data that can be stored, copied and even produced by another program.
+
+**Code and data in one memory.** Take a memory of 1 M locations, each 32 bits (4 bytes; 1 **byte** = 8 bits):
+
+| Region | Locations | Size |
+|---|---|---|
+| Whole memory | 1 M | 4 MB |
+| Code | 200 K | 800 KB |
+| Data | 300 K | 1,200 KB |
+
+Nothing physical separates code from data. The boundary is a convention, and you can move it to suit the program.
+
+### 2.9 Compilation
+
+The lecture's example program:
+
+```c
+int main()
+{
+    int i;
+    int sum;
+    sum = 0;
+
+    for (i=0; i<10; i++) {
+        sum = sum + i;
+    }
+
+    return sum;
+}
+```
+
+It adds 0 to 9, so `main` returns 45. As text:
+
+- It is written for **people**. The computer cannot run it in this form.
+- The **colours** come from the editor and are not part of the program.
+- **Indentation** does not matter to C (braces mark the blocks), but in Python it does.
+- It is saved in a **file** as encoded text. A photo of the code would be useless to a compiler.
+
+**Compilation** transforms this text into machine code. The compiler is itself a program sitting in memory:
+
+```mermaid
+flowchart LR
+  A[Your program as text: data] --> B[Compiler: running code]
+  B --> C[Machine code: data for the compiler, a new program for the CPU]
+```
+
+> **Key Insight:** The compiler's output is **data and code at the same time**. It is data while the compiler writes it, and becomes a running program when the program counter is pointed at it.
+
+Who compiles the first compiler? In the worst case, a person translates it by hand (see bootstrapping, 1.8).
+
+**Reading a disassembly.** The lecture shows the compiled program for RISC-V, with the C source beside it. The registers are written `x0`, `x1`, and so on. The part for `sum = sum + i`:
+
+```text
+offset  code       instruction          meaning
+18:     fe842703   lw   x14, -24(x8)    load sum into x14
+1c:     fec42783   lw   x15, -20(x8)    load i into x15
+20:     00f707b3   add  x15, x14, x15   x15 = sum + i
+24:     fef42423   sw   x15, -24(x8)    store x15 back into sum
+```
+
+- The left column is the **address offset**. It rises by 4 because each instruction is 4 bytes and memory is addressed **by byte**.
+- Each variable has a memory location: `sum` is at `x8 − 24` and `i` at `x8 − 20`.
+- `sum = 0` becomes a single store of `x0`.
+- The test `i < 10` becomes "put 9 in `x15`, and jump back to `.L3` if `x15` ≥ `x14`" (where `x14` holds `i`). The compiler turned *i < 10* into *i ≤ 9*.
+
+You will rarely write assembly, but it is worth being able to read it, above all in embedded systems. Much of a listing is housekeeping you can skip.
+
+**What a compiler does**
+
+1. **Syntax check**: is the program well formed?
+2. **Mapping**: match each statement to equivalent operations.
+3. **Code generation**: write the machine code.
+4. **Optimisation** (most compilers): make it faster or smaller, for example by using two instructions in place of three. This often depends on the CPU.
+
+### 2.10 The operating system
+
+Writing and running one program already needs many others: a file manager, a browser, a **code editor** and a compiler. (App, application and program all mean the same kind of thing. The lecturer advises against Windows Notepad for code, and the course uses Replit.)
+
+The **operating system (OS)** is the coordinator. It:
+
+- shares the processor, switching every few milliseconds so that even one core seems to do many things at once,
+- decides which program gets which memory, and protects programs from each other,
+- loads programs, starts them and handles their end,
+- gives programs access to the screen, keyboard, files and network.
+
+The OS is itself a program, made of ordinary instructions. Its core is called the **kernel**. You seldom talk to it directly: your program calls functions that ask the kernel for a service.
+
+**Booting: a chicken-and-egg problem.** A program must be loaded into memory by another program. So who loads the first one?
+
+1. **Power on.** The hardware sets the program counter to a known value (often not 0).
+2. **BIOS** (Basic Input/Output System). That address leads to a small program in **read-only memory (ROM)**. It can show something on the screen, read keys and read a disk. It is simple and slow, but enough.
+3. **Kernel.** The BIOS copies the OS kernel from storage into RAM and jumps to it.
+4. **Applications.** The kernel, with better drivers, loads the graphical interface and other programs as needed.
+
+The name comes from "pulling yourself up by your own bootstraps". Phones, laptops, servers and an Arduino all start in much the same way. A simple embedded system may stop at step 2: its single program sits in ROM and runs at every power-on.
+
+> **Exam Trap:** ROM and RAM are not opposites. RAM means *random access*: any address can be reached directly. ROM can be random access too. The true opposite of read-only is *read–write*.
+
+> **Note:** The lecture describes the BIOS as something that never changes. On current PCs, UEFI firmware has replaced the old BIOS. It is kept in flash memory and can be updated.
+
+### Week 2 check
+
+1. Why does the same pattern of bits have no meaning on its own? *(2.1)*
+2. Convert 100 to 8-bit binary and to hex. *(2.2, 2.5)*
+3. Write −5 in 8-bit two's complement. What range do 8 bits cover? *(2.4)*
+4. What decimal value is `0xFFFFFFFF` as an unsigned number, and as a 32-bit two's complement number? *(2.5)*
+5. How do fixed point and floating point differ? Name the three parts of a `float`. *(2.6)*
+6. What is the difference between Unicode and UTF-8? *(2.7)*
+7. Encode `addi r1, r0, 0` in 32 bits and give its hex value. *(2.8)*
+8. In what sense is a compiler's output both data and code? *(2.9)*
+9. List the steps from power-on to a running application. *(2.10)*
 
 ---
