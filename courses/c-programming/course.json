@@ -407,7 +407,8 @@
       "label": "9.1",
       "title": "Heap and Stack Frames",
       "url": "https://www.youtube.com/watch?v=ruHSOURbGiM",
-      "status": null
+      "page": "9.1",
+      "status": "done"
     },
     {
       "order": 46,
@@ -415,7 +416,8 @@
       "label": "9.2",
       "title": "Dynamic Memory Allocation in C",
       "url": "https://www.youtube.com/watch?v=eUSzDTn3dVw",
-      "status": null
+      "page": "9.2",
+      "status": "done"
     },
     {
       "order": 47,
@@ -423,7 +425,8 @@
       "label": "9.3",
       "title": "Examples of Dynamic Memory Allocation - I",
       "url": "https://www.youtube.com/watch?v=tSxaHyukmIU",
-      "status": null
+      "page": "9.3",
+      "status": "done"
     },
     {
       "order": 48,
@@ -431,7 +434,8 @@
       "label": "9.4",
       "title": "Examples of Dynamic Memory Allocation - II",
       "url": "https://www.youtube.com/watch?v=9COFiApM42U",
-      "status": null
+      "page": "9.4",
+      "status": "done"
     },
     {
       "order": 49,
@@ -439,7 +443,8 @@
       "label": "9.5",
       "title": "Multidimensional Arrays in C",
       "url": "https://www.youtube.com/watch?v=C19W3F-p6YY",
-      "status": null
+      "page": "9.5",
+      "status": "done"
     },
     {
       "order": 50,

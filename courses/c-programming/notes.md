@@ -29,6 +29,7 @@ The course teaches C by first explaining the machine that C runs on. The lecture
 | 6 | [Pointers and Memory](#week-6-pointers-and-memory) |
 | 7 | [Arrays, Pointer Arithmetic and Strings](#week-7-arrays-pointer-arithmetic-and-strings) |
 | 8 | [Structures and Other Custom Types](#week-8-structures-and-other-custom-types) |
+| 9 | [Dynamic Memory and Multidimensional Arrays](#week-9-dynamic-memory-and-multidimensional-arrays) |
 
 ---
 
@@ -4098,5 +4099,468 @@ case FRI:
 7. Write a `typedef` for an anonymous structure `Point` with two `float` fields. *([8.4](#84-typedef-in-c))*
 8. A union has an `int` and a `char[4]`. What happens to the `int` when the text changes? *([8.5](#85-union-in-c))*
 9. What are the values of `C` and `D` in `enum { A, B=5, C, D=2, E }`? And of `E`? *([8.6](#86-enum-in-c))*
+
+---
+
+## Week 9: Dynamic Memory and Multidimensional Arrays
+
+*Lectures: [9.1 Heap and Stack Frames](https://www.youtube.com/watch?v=ruHSOURbGiM) · [9.2 Dynamic Memory Allocation in C](https://www.youtube.com/watch?v=eUSzDTn3dVw) · [9.3 Examples of Dynamic Memory Allocation - I](https://www.youtube.com/watch?v=tSxaHyukmIU) · [9.4 Examples of Dynamic Memory Allocation - II](https://www.youtube.com/watch?v=9COFiApM42U) · [9.5 Multidimensional Arrays in C](https://www.youtube.com/watch?v=C19W3F-p6YY)*
+
+### 9.1 Heap and Stack Frames
+
+Lectures: [9.1 Heap and Stack Frames](https://www.youtube.com/watch?v=ruHSOURbGiM)
+
+So far the compiler decided how much memory each variable needs. This week a program asks for memory while it is running. This section reviews the memory areas from [5.3](#53-what-is-a-runtime) and [6.4](#64-pointers--variables) that make this possible.
+
+#### The areas of memory
+
+Addresses run from low (starting near 0) to high. A running program uses several separate areas:
+
+| Area | Contents | Lifetime |
+|---|---|---|
+| **Code** | Machine instructions, one copy per function | Whole program |
+| **Constant data** | Strings such as `"Hello world"`, other fixed values | Whole program |
+| **Stack** | One stack frame per running function call: its local variables | Until the function returns |
+| **Global and `static` variables** | Values that must survive between calls | Whole program |
+| **Heap** | Memory requested while the program runs | Until it is released |
+
+**Why are strings kept away from the code?** The letters of "Hello world" are binary numbers too. If the program counter ran into them, the processor would try to execute them as instructions, with useless results or a crash.
+
+**Who chooses the addresses?**
+
+1. The **linker** joins the compiled parts into one executable and says what belongs in which area.
+2. The **operating system** loads it and sets up each area.
+
+So the final addresses are unknown while you write or compile. Programs are often compiled as **position-independent code**, which works anywhere in memory. The addresses a program sees are also only **virtual addresses**, which the operating system maps to real memory. This keeps programs apart: one program cannot reach another's memory. *Inside* one program, C gives little protection.
+
+<!-- visual: a memory column with the five areas; stepping through a small program shows frames appear and vanish while globals stay -->
+
+#### Local and `static` variables compared
+
+```c
+void func() {
+  int a;
+  static int b;
+}
+
+int main(void) {
+  func();
+  func();
+}
+```
+
+| | `int a` | `static int b` |
+|---|---|---|
+| Where | In the stack frame | In the area for persistent data |
+| Second call | A new `a`, perhaps at another address, with no link to the old value | The **same** `b`, with its last value |
+| After the function returns | Gone | Still there |
+| Usable from other functions | No | No: only its *lifetime* is long, not its scope ([5.5](#55-scopes-in-c)) |
+
+`a` may happen to get the same address twice, but nothing guarantees it. The code of `func` exists only once, however often it is called.
+
+> **Correction:** The lecture says that global and `static` variables are stored in the *heap*. As explained in [6.4](#64-pointers--variables), they normally have an area of their own, the data segment. The heap is for memory requested while the program runs. The lecture's point is still right: both lie outside the stack and survive function calls.
+
+#### Compile time and run time
+
+| | Static (compile time) | Dynamic (run time) |
+|---|---|---|
+| Decided | Once, when the program is compiled | Each time the program runs |
+| Examples | Global variables, `static` variables | Memory requested with `malloc` |
+| You reach it through | A variable name | A **pointer** |
+
+"Runtime" has two meanings:
+
+- **When:** the time during which the program is running.
+- **What:** the **C runtime** ([5.3](#53-what-is-a-runtime)), the ready-made library code, such as `printf`, that works with your program.
+
+To get dynamic memory, a program calls a function of the C runtime and receives a pointer to a piece of the heap. There is no variable name for that memory, so pointers are the only way to use it.
+
+### 9.2 Dynamic Memory Allocation in C
+
+Lectures: [9.2 Dynamic Memory Allocation in C](https://www.youtube.com/watch?v=eUSzDTn3dVw)
+
+This section explains the functions that request and release heap memory, which [9.1](#91-heap-and-stack-frames) introduced.
+
+#### Requesting memory: `malloc`
+
+`malloc` (*memory allocate*) is a library function. You tell it **how many bytes** you need:
+
+- One `int`: 4 bytes.
+- A million `int` values: 4 million bytes, about 4 MB.
+
+The runtime obtains the memory from the operating system, reserves it and returns a **pointer** to its first byte. If it cannot, for example because you asked for 40 terabytes, it returns **`NULL`**.
+
+`NULL` is a pointer value that means "points to nothing". By convention it is written as 0. Following it is an error, and usually ends the program at once with a memory violation.
+
+> **Exam Trap:** Always check the result of `malloc` against `NULL` before using it.
+
+#### Owning memory
+
+A successful request makes that block yours until you release it or the program ends.
+
+- **Asking again and again without releasing** slowly uses up the system's memory. *(Added)* This is called a **memory leak**. The operating system will finally end the program to protect itself.
+- **Using memory you never requested** is possible. A pointer may happen to point into the heap, and C does not stop you. It is very unsafe. It is like sitting in a reserved train compartment without a ticket: all is well until the owner of the seat arrives.
+
+#### Releasing memory: `free`
+
+`free(p);` gives the block back for later use. You pass only the pointer. The runtime has recorded how many bytes belong to it.
+
+#### Fragmentation
+
+1. Request blocks A, B and C. They usually end up next to each other.
+2. Release B. A and C stay where they are, because moving them would make your pointers wrong. A hole remains.
+3. Request another block:
+
+| Size of the new block | What happens |
+|---|---|
+| Exactly as large as B | It fits the hole perfectly |
+| Smaller | It fits, but a smaller, less useful hole remains |
+| Larger | It does not fit and must go elsewhere. The hole stays |
+
+After many such steps the free memory is broken into small pieces. This is **fragmentation**. There may be enough free memory in total, but no single piece that is large enough.
+
+<!-- visual: request and free blocks of chosen sizes in a memory bar and watch holes form -->
+
+> **Correction:** The lecture suggests that the operating system might move a block to close the holes. It can rearrange *physical* memory unseen, but it does not change the addresses your program uses, because your pointers would then be wrong. In C, a block you received stays at its address until you release or resize it.
+
+#### Two related functions
+
+| Function | What it does | Remember |
+|---|---|---|
+| `malloc(bytes)` | Reserves memory | Contents are unknown |
+| `calloc(count, size)` | Reserves `count` elements of `size` bytes and sets them all to **0** | Setting a billion elements to 0 takes about a second, which is wasted if you do not need it |
+| `realloc(p, bytes)` | Changes the size of an existing block | May have to **copy** the data to a new place and return a new address |
+
+`realloc` is useful when an array or string must grow. If the memory just behind the block is free, it can simply be extended. The course does not use `calloc` and `realloc` further.
+
+*(Added)* After `realloc`, use only the pointer it returns. The old one may no longer be valid.
+
+#### The size is your job
+
+The runtime knows the size of a block, but only so that `free` works. Your program cannot ask for it:
+
+- `sizeof(p)` gives the size of the *pointer*, 8 bytes, not of the array ([7.4](#74-examples-of-pointer-arithmetic) shows the same effect in functions).
+- No index is checked.
+
+> **Key Insight:** Keep the number of elements in a variable of your own, next to the pointer.
+
+### 9.3 Examples of Dynamic Memory Allocation - I
+
+Lectures: [9.3 Examples of Dynamic Memory Allocation - I](https://www.youtube.com/watch?v=tSxaHyukmIU)
+
+This section uses `malloc` and `free` from [9.2](#92-dynamic-memory-allocation-in-c) and prints addresses to show where everything lies.
+
+#### An uninitialised pointer
+
+`int *p;` creates a pointer with an **unknown** value, just as `int a;` creates an unknown number. In the lecture, printing it showed a large meaningless address.
+
+This is worse than `NULL`. Following `NULL` stops the program at once, so you notice the mistake. A random address may be valid by accident, and then the bug stays hidden until some other day. Give every variable a value when you declare it. *(Added)* For a pointer without a target yet, write `int *p = NULL;`.
+
+#### Request, use, release
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(void) {
+  int *p = (int *)malloc(20 * sizeof(int));
+  if (p == NULL) {
+    printf("Not enough memory\n");
+    return 1;
+  }
+  for (int i = 0; i < 20; i++) {
+    p[i] = 0;
+  }
+  p[0] = 20;
+  p[5] = 50;
+  for (int i = 0; i < 7; i++) {
+    printf("%d: %d\n", i, p[i]);   // p[i] is the same as *(p+i)
+  }
+  free(p);
+  return 0;
+}
+```
+
+Output:
+
+```text
+0: 20
+1: 0
+2: 0
+3: 0
+4: 0
+5: 50
+6: 0
+```
+
+- **`20 * sizeof(int)`** is $20 \times 4 = 80$ bytes. `malloc` counts bytes, not elements.
+- **`stdlib.h`** declares `malloc` and `free`.
+- **`(int *)`** turns the result into a pointer to `int`. `malloc` returns a `void *`, an address without a type. Pointer arithmetic ([7.3](#73-pointer-arithmetic)) needs the type to know the step size.
+- The block can then be used like an array.
+
+(The lecture's version does not set the elements to 0. Its other elements printed as 0, but that was luck. `malloc` promises nothing about the contents.)
+
+> **Correction:** The lecture says that the compiler complains without the cast. In C, a `void *` is converted automatically, so `int *p = malloc(80);` is correct too. The cast is needed in C++.
+
+#### Three mistakes the compiler does not catch
+
+| Mistake | In the lecture | In general |
+|---|---|---|
+| **Reading past the end:** printing 30 elements of 20 | Garbage values after the 20th | May also crash |
+| **Use after free:** `free(p); p[1] = 30;` | It worked, but other elements had changed, since another function had used the memory | Data is silently overwritten |
+| **Double free:** `free(p); free(p);` | The *runtime* stopped with "double free detected" | Can damage other data and open security holes |
+
+After `free(p)`, the pointer still holds the **old address**. The memory is just no longer yours.
+
+> **Note:** The lecture says that a double free is "not technically an error". The C standard calls it undefined behaviour, so treat it as an error always.
+
+*(Added)* Setting `p = NULL;` straight after `free(p);` helps. A later use then fails at once, and `free(NULL)` does nothing.
+
+> **Key Insight:** Keep it simple: request memory, use it, release it once when you are finished.
+
+#### Where does everything live?
+
+The lecture declares these inside one function and prints the addresses:
+
+```c
+int a[5];
+int *b;
+b = (int *)malloc(20);        // 20 bytes: room for 5 ints, not 20
+short c;
+char d;
+int e;
+char *s = "Hello";
+short *ss = malloc(10);
+```
+
+| Printed | What it is | Area | Address in the lecture |
+|---|---|---|---|
+| `a`, `&c`, `&d`, `&e` | Local variables | Stack | Close together: ends in …300, …2fe, …2fd, …2f8 |
+| `&b` | The pointer variable *itself* | Stack | 8 bytes below `a` |
+| `b`, `ss` | Memory from `malloc` | Heap | Both close together, far from the stack |
+| `s` | The text `"Hello"` | Constant data | Different from all the others |
+
+> **Critical Distinction:** `b` and `&b` are different addresses. `&b` is where the pointer is stored (stack). `b` is where it *points* (heap). Calling `malloc` changes `b`, but never `&b`.
+
+For the array, `a` and `&a` give the same address ([7.2](#72-introduction-to-arrays---part-ii)).
+
+`e` lies at …2f8, not directly below `d` at …2fd, because an `int` must start at a multiple of 4 ([6.3](#63-alignment)).
+
+> **Correction:** The lecture explains the falling order of the stack addresses by the little-endian system. Endianness ([6.2](#62-endianness)) only concerns the bytes *inside* one value. The order of variables is the compiler's choice, and it can change with other settings.
+
+<!-- visual: the table above as a memory map; clicking a variable shows its area and an arrow from b to the heap -->
+
+### 9.4 Examples of Dynamic Memory Allocation - II
+
+Lectures: [9.4 Examples of Dynamic Memory Allocation - II](https://www.youtube.com/watch?v=9COFiApM42U)
+
+The stack is limited in size. This section shows what happens when an array is too large for it, and what the heap of [9.2](#92-dynamic-memory-allocation-in-c) can do instead.
+
+#### Large arrays on the stack
+
+```c
+int A[1000000] = {0};
+int B[1000000];
+```
+
+Each array needs $10^6 \times 4 = 4$ million bytes. The lecture's program works, and the addresses of `A` and `B` differ by exactly 4,000,000.
+
+With **10 million** elements each, it prints nothing at all. Run in the shell with `./main`, it says:
+
+```text
+Segmentation fault (core dumped)
+```
+
+The stack was too small, and the program failed as soon as it entered the function, before the first `printf`. The limit depends on the operating system and its settings. *(Added)* On Linux it is usually 8 MB, which fits this result.
+
+#### The same array on the heap
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(void) {
+  const int Nmax = 10000000;
+  int *C = (int *)malloc(sizeof(int) * Nmax);
+  if (C == NULL) {
+    printf("Not enough memory\n");
+    return 1;
+  }
+  for (int i = 0; i < Nmax; i++) {
+    C[i] = i % 100;
+  }
+  printf("C[%d] = %d\n", Nmax - 1, C[Nmax - 1]);
+  free(C);
+  return 0;
+}
+```
+
+Output:
+
+```text
+C[9999999] = 99
+```
+
+> **Note:** The lecture stores `i * i`, which is too large for an `int` from $i = 46341$ on, so it prints strange values such as -729379967. These notes store `i % 100` to avoid that overflow ([2.2](#22-negative-number-and-hexadecimal-representation)). The memory result is the same.
+
+What the lecture found:
+
+| Elements | Memory | Stack | Heap |
+|---|---|---|---|
+| 1 million | 4 MB | Works | Works |
+| 10 million | 40 MB | Segmentation fault | Works |
+| 100 million | 400 MB | – | Works, with a noticeable pause for the calculation |
+| 1 billion | 4 GB | – | `malloc` succeeds, then the program is **Killed** while filling the array |
+
+#### Why did `malloc` succeed and the program still fail?
+
+Many operating systems **overcommit**: they promise more memory than they have. Programs often request large arrays and use only part, and other programs may finish in the meantime. The real memory is handed over only when you *use* it. If there is none left at that moment, the operating system ends the program, and the shell shows `Killed`.
+
+> **Key Insight:** A pointer that is not `NULL` means that the request was accepted. It does not guarantee that all of the memory can be used.
+
+<!-- visual: a slider for the number of elements with a stack bar and a heap bar, showing which one overflows -->
+
+### 9.5 Multidimensional Arrays in C
+
+Lectures: [9.5 Multidimensional Arrays in C](https://www.youtube.com/watch?v=C19W3F-p6YY)
+
+Memory is one long line of addresses, but a matrix has rows *and* columns. This section fits one into the other, using the pointer arithmetic of [7.3](#73-pointer-arithmetic).
+
+#### Row by row or column by column
+
+A matrix with 3 rows and 3 columns must be flattened:
+
+| Order | Sequence in memory | Used by |
+|---|---|---|
+| **Row-major** | $a_{00}\,a_{01}\,a_{02}\;\;a_{10}\,a_{11}\,a_{12}\;\;a_{20}\,a_{21}\,a_{22}$ | **C** |
+| **Column-major** | $a_{00}\,a_{10}\,a_{20}\;\;a_{01}\,a_{11}\,a_{21}\;\;a_{02}\,a_{12}\,a_{22}$ | Fortran |
+
+Neither is more correct. Problems come only when data or functions from one language are used with the other.
+
+#### The index formula
+
+With `C` columns in each row, and `A` as the address of the first element:
+
+$$\texttt{A[i][j]} \;=\; \texttt{*(A + i*C + j)}$$
+
+To reach row `i`, skip `i` full rows of `C` elements. Then move `j` further.
+
+**Example.** With 5 columns, element `[1][3]` is at position $1 \times 5 + 3 = 8$.
+
+The compiler needs `C` for this, so it must know the number of *columns*. The number of rows does not appear in the formula.
+
+<!-- visual: a grid beside a flat strip of memory; choosing i and j highlights the cell in both and shows i*C + j -->
+
+#### A two-dimensional array
+
+```c
+#include <stdio.h>
+
+int main(void) {
+  int A[2][5] = {{1, 2, 3, 4, 5}, {6, 7, 8, 9, 10}};
+  int *B = &A[0][0];
+  for (int i = 0; i < 2; i++) {
+    for (int j = 0; j < 5; j++) {
+      printf("[%d][%d]: %d %d\n", i, j, A[i][j], *(B + i * 5 + j));
+    }
+  }
+  return 0;
+}
+```
+
+Output:
+
+```text
+[0][0]: 1 1
+[0][1]: 2 2
+[0][2]: 3 3
+[0][3]: 4 4
+[0][4]: 5 5
+[1][0]: 6 6
+[1][1]: 7 7
+[1][2]: 8 8
+[1][3]: 9 9
+[1][4]: 10 10
+```
+
+Each row has its own braces inside the outer ones. Both ways of reading give the same values, so the formula is what C really uses.
+
+**The addresses in the lecture** end in 1552, 1556, 1560, 1564, 1568 for row 0, and row 1 starts at 1572. That is $1552 + 5 \times 4$, directly after row 0. The array is one continuous block.
+
+> **Note:** The lecture writes `int *B = &A;`, which gives a type warning, because `&A` is a pointer to the whole array. `&A[0][0]` has the right type and the same address.
+
+#### Three and more dimensions
+
+`int A[2][5][10];` can be seen as 2 planes, each with 5 rows ($R$) and 10 columns ($C$):
+
+$$\texttt{A[i][j][k]} \;=\; \texttt{*(A + i*R*C + j*C + k)}$$
+
+Skip `i` planes of $R \times C$ elements, then `j` rows of $C$ elements, then `k` elements.
+
+The lecture prints the addresses of `short s[3][3][3]`. They rise by 2 each time: …8752, …8754, …8756, then …8758 for `s[0][1][0]`. The **rightmost** index changes fastest, the leftmost slowest.
+
+#### When the size is not known in advance
+
+**Way 1: one block and your own formula.** Request `R*C` elements with one `malloc`, then use `A[i*C + j]`. This is the most efficient way for a normal matrix.
+
+**Way 2: an array of pointers.** `int **A` points to a list of pointers, and each of those points to one row.
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(void) {
+  int R = 2, C = 5;
+  int **A = (int **)malloc(R * sizeof(int *));   // R pointers
+  for (int i = 0; i < R; i++) {
+    A[i] = (int *)malloc(C * sizeof(int));       // one row of C ints
+    for (int j = 0; j < C; j++) {
+      A[i][j] = i * C + j;
+    }
+  }
+  printf("Size of A[0]: %zu\n", sizeof(A[0]));
+  printf("A[1][3] = %d\n", A[1][3]);
+
+  for (int i = 0; i < R; i++) {
+    free(A[i]);
+  }
+  free(A);
+  return 0;
+}
+```
+
+Output:
+
+```text
+Size of A[0]: 8
+A[1][3] = 8
+```
+
+- The first `malloc` uses `sizeof(int *)`, because it stores pointers. The second uses `sizeof(int)`.
+- `sizeof(A[0])` is 8: it is a pointer, not a row.
+- *(Added)* Release the rows first and then the list of pointers. The other way round, the row addresses would be lost. A finished program would also check each `malloc`.
+
+> **Critical Distinction:** `A[i][j]` looks the same in both cases but works differently. For `int A[2][5]` the compiler calculates `i*C + j`. For `int **A` it first reads the pointer `A[i]` and then moves `j` elements from there.
+
+| | One block | Array of pointers |
+|---|---|---|
+| Rows in memory | Directly one after another | Anywhere. In the lecture, row 1 did not follow row 0 |
+| Requests to `malloc` | 1 | R + 1 |
+| Rows of different lengths | No | Yes |
+| Best for | Ordinary matrices | Rows of varying size |
+
+<!-- visual: the two layouts side by side; following A[1][3] shows one calculation in the first and two jumps in the second -->
+
+### Week 9 check
+
+1. Which memory area holds a local variable, a `static` variable, the text `"Hi"` and memory from `malloc`? *([9.1](#91-heap-and-stack-frames))*
+2. What does `malloc` return when it fails, and what must a program do about it? *([9.2](#92-dynamic-memory-allocation-in-c))*
+3. Blocks of 100, 50 and 100 bytes lie next to each other. The middle one is released. Why might a request for 60 bytes not use the hole? What is this effect called? *([9.2](#92-dynamic-memory-allocation-in-c))*
+4. How many bytes does `malloc(20)` reserve, and how many `int` values fit? *([9.3](#93-examples-of-dynamic-memory-allocation---i))*
+5. What is the difference between `b` and `&b` after `b = malloc(20);`? *([9.3](#93-examples-of-dynamic-memory-allocation---i))*
+6. Name three heap mistakes that the compiler does not report. *([9.3](#93-examples-of-dynamic-memory-allocation---i))*
+7. A local array of 10 million `int` values crashes the program. Why, and what is the solution? *([9.4](#94-examples-of-dynamic-memory-allocation---ii))*
+8. `int A[4][6]` starts at address 1000. What is the address of `A[2][3]`? *([9.5](#95-multidimensional-arrays-in-c))*
+9. When would you choose `int **A` instead of one block? *([9.5](#95-multidimensional-arrays-in-c))*
 
 ---
