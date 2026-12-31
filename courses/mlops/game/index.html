@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The MLOps Line</title>
+<meta name="claude:search" content="A 3D train game for learning MLOps. Drive an electric locomotive through the Indian countryside, stop at stations, and repair the line by doing MLOps tasks: automating the ML lifecycle, versioning data with Git and DVC, and picking point-in-time features. Includes the full 12-week course notes as an in-game manual.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@500;600;700;800&family=Mukta:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./lib/addons/"}}</script>
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="3D view of the railway"></canvas>
+<div id="fade"></div>
+<div id="marks"></div>
+<div id="cross" hidden></div>
+
+<div id="hud" hidden>
+  <div id="speed"><b id="kmh">0</b><span>km/h</span></div>
+  <div id="next"><strong id="nx"></strong><span id="nd"></span></div>
+  <div id="tasks"></div>
+  <div id="corner"><div id="trust"><span>Trust</span><b id="tv">50</b><i><u id="tb"></u></i></div>
+    <canvas id="map" width="320" height="220" aria-hidden="true"></canvas>
+    <div class="row"><button id="bManual" type="button">Manual <kbd>M</kbd></button><button id="bHelp" type="button">Controls <kbd>?</kbd></button></div></div>
+  <div id="hint" role="status"></div>
+  <div id="prompt" hidden></div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<section id="stop" class="board" hidden aria-live="polite"></section>
+<section id="job" class="board" hidden></section>
+<div id="over" hidden><section id="dialog" class="board" role="dialog" aria-modal="true" tabindex="-1"></section></div>
+
+<div id="manual" hidden role="dialog" aria-modal="true" aria-label="Manual">
+  <nav id="mnav" aria-label="Weeks"></nav>
+  <main id="mbody" tabindex="-1"></main>
+  <button id="mclose" type="button">Close <kbd>Esc</kbd></button>
+</div>
+
+<div id="title">
+  <div>
+    <h1>The MLOps Line</h1>
+    <p>This railway carries models, code and data, and it has fallen into disrepair. Drive it, stop at each station and fix what broke. Every fix is something from your course.</p>
+    <div class="row"><button id="go" type="button" class="main" disabled>Loading</button><button id="again" type="button" hidden>Start from the beginning</button></div>
+    <label class="pre"><input type="checkbox" id="pre"> Load everything first, for a smoother drive</label>
+    <p class="small" id="tnote">Stations 1 to 3 are open. They cover weeks 1 to 3.</p>
+  </div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

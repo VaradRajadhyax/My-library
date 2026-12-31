@@ -1,0 +1,65 @@
+// Everything the player reads at a station. All of it comes from the notes (weeks 1 to 3).
+export const CONTENT = [
+{
+  name: 'MLOps Junction', sub: 'Week 1: Introduction to MLOps', jobSign: 'Signal cabin', job: 'Set the signal cabin',
+  trouble: 'Last night someone set every lever in the signal cabin to automatic. A new model promoted itself, and nobody can say who approved it.',
+  cards: [
+    { t: 'What MLOps manages', ref: 's1-1', b: '<p>MLOps is the set of processes that manage three things together: the <b>models</b>, the <b>code</b> that produces them and the <b>data</b> they rely on.</p><p>The aim is ML that is <b>reliable</b> and <b>trustworthy</b>. Your three coaches carry those three things.</p>' },
+    { t: 'Why you need a record', ref: 's1-2', b: '<p>A bank rejects a loan and the regulator asks why. The bank must name the variables, the model version and the time it ran.</p><p>So for every production run, log the <b>code</b>, the <b>hyperparameters</b> and the <b>data inputs</b>. A notebook is fine for development, but it is not proof.</p>' },
+    { t: 'DevOps and MLOps', ref: 's1-3', b: '<p>DevOps ships code. MLOps ships code, data, parameters and models, and adds <b>continuous training</b>.</p><p>DevOps watches logs and uptime. MLOps also watches accuracy, drift, bias and explainability. You need both.</p>' },
+    { t: 'Where a human decides', ref: 's1-6', b: '<p>Most of the lifecycle can run by itself. Three points keep a human:</p><ul><li>the <b>final model selection</b></li><li>the decision to <b>retrain</b></li><li><b>promoting</b> the challenger to champion</li></ul><p>The old champion is kept offline, not deleted.</p>' },
+  ],
+  after: 'The cabin is set. Routine work runs by itself, and people make the three decisions that matter.',
+  qs: [
+    { q: 'Which three things does MLOps manage together?', a: ['Models, code and data', 'Servers, networks and storage', 'Sprints, tickets and releases'], c: 0, ref: 's1-1', w: 'MLOps manages the models, the code that produces them and the data they rely on.' },
+    { q: 'A regulator asks how a loan was rejected six months ago. What gives you a provable answer?', a: ['The Jupyter notebook the model was built in', 'A log of the code, hyperparameters and data inputs for that run', 'The accuracy score of the current model'], c: 1, ref: 's1-2', w: 'Notebooks are good for iterating but are not a provable record. Log code, hyperparameters and data inputs for each run.' },
+    { q: 'What does MLOps add to the usual CI/CD?', a: ['Continuous training', 'Continuous billing', 'Nothing, the two are the same'], c: 0, ref: 's1-3', w: 'MLOps deployment is CI/CD for code, plus model deployment, plus continuous training.' },
+    { q: 'A challenger is promoted. What happens to the old champion?', a: ['It is deleted to save space', 'It is deprecated, and its version is kept offline', 'It goes on serving half the traffic'], c: 1, ref: 's1-6', w: 'The old champion is deprecated, not deleted. You may need that version again.' },
+    { q: 'Naive Bayes was trained on features that have since become correlated. What will you see?', a: ['It stops with an error', 'It still gives predictions, but its assumption is broken', 'It corrects itself'], c: 1, ref: 's1-2', w: 'A model can fail silently: the output is valid in form while the assumptions no longer hold.' },
+    { q: 'Are DevOps and MLOps alternatives?', a: ['Yes, choose one per project', 'No, they complement each other', 'Yes, MLOps replaced DevOps'], c: 1, ref: 's1-3', w: 'They are complementary. A good ML application needs both.' },
+    { q: 'You finish for the day in Vertex Workbench and want to keep your files. What do you do?', a: ['Stop the instance', 'Delete the instance', 'Leave it running'], c: 0, ref: 's1-7', w: 'Stopping ends the CPU and RAM charges and keeps the disk. Deleting removes your data for good.' },
+    { q: 'Which of these can safely run without a person?', a: ['Promoting the challenger', 'Deciding to retrain', 'Collecting metrics from champion and challenger'], c: 2, ref: 's1-6', w: 'Collecting metrics can be automated. Selection, retraining and promotion are human decisions.' },
+  ],
+},
+{
+  name: 'Versionpur', sub: 'Week 2: Data management and versioning', jobSign: 'Goods siding', job: 'Record the goods wagon',
+  trouble: 'A thousand extra photos were loaded into the goods wagon and nobody recorded them. The yard also wants the first version back for a check.',
+  cards: [
+    { t: 'Facts and dimensions', ref: 's2-5', b: '<p>A <b>fact</b> is something that happened: train 12456 left at 4:45 p.m. Facts are <b>append only</b>; you fix an error by adding a new fact.</p><p>A <b>dimension</b> gives it meaning: the train’s name and its coaches. Dimensions can be updated.</p>' },
+    { t: 'Keep the old row', ref: 's2-6', b: '<p>Overwrite a row and the old version is lost. Append a plain row and you cannot tell which one applied when.</p><p><b>SCD Type 2</b> fixes both: close the old row with an end date, then add a new row that starts on that date.</p>' },
+    { t: 'What DVC does', ref: 's2-10', b: '<p><code>dvc add data</code> moves the real files into DVC’s cache and writes a tiny pointer file, <code>data.dvc</code>.</p><p><b>Git stores the pointer. DVC stores the data.</b> So the repository stays small.</p>' },
+    { t: 'Going back takes two', ref: 's2-10', b: '<p>Rolling back needs two commands:</p><p><code>git checkout v1.0</code> restores the <b>pointer</b>.<br><code>dvc checkout</code> restores the matching <b>data</b>.</p><p>Run only the first and your label says one thing while the wagon holds another.</p>' },
+  ],
+  after: 'Both versions are on record, and you brought the first one back safely.',
+  qs: [
+    { q: 'After dvc add data, what does Git store?', a: ['The whole dataset', 'The small data.dvc pointer file', 'A compressed copy of the data'], c: 1, ref: 's2-10', w: 'Git stores only the .dvc pointer. DVC stores the data in its cache.' },
+    { q: 'You ran git checkout v1.0 but training still sees 2,000 images. What did you forget?', a: ['git push', 'dvc checkout', 'dvc add data'], c: 1, ref: 's2-10', w: 'git checkout restores the pointer. dvc checkout restores the data that the pointer names.' },
+    { q: 'Train 12456 was logged as leaving at 4:45, but it left at 5:00. How do you correct a fact?', a: ['Overwrite the old row', 'Delete the old row', 'Add a new fact that overrides it'], c: 2, ref: 's2-5', w: 'Facts are append only. Corrections are new facts.' },
+    { q: 'A customer changes city and you must keep the full history. Which update do you use?', a: ['SCD Type 2', 'In-place update', 'Plain append with no dates'], c: 0, ref: 's2-6', w: 'SCD Type 2 closes the old row and adds a new one, each with validity dates.' },
+    { q: 'You query a database every 30 minutes and rows are overwritten in between. What catches every change?', a: ['Change data capture', 'A larger query', 'A data mart'], c: 0, ref: 's2-8', w: 'CDC turns in-place updates into an append-only, timestamped stream.' },
+    { q: 'Must a CSV file use commas?', a: ['Yes, or it is not a CSV', 'No, other delimiters are fine if they are quoted or escaped in the data'], c: 1, ref: 's2-3', w: 'The delimiter is a comma by default, but others are used in practice.' },
+    { q: 'Which system suits live business software with many small records?', a: ['OLTP', 'OLAP', 'A data lake'], c: 0, ref: 's2-9', w: 'OLTP handles small records at very high velocity. OLAP is for large historical data.' },
+    { q: 'The ETL pipeline dropped the version information. Can you recover it from the lake?', a: ['Yes, the lake keeps everything', 'No, it is too late by then'], c: 1, ref: 's2-9', w: 'If ETL drops version information, it cannot be recovered after the lake.' },
+  ],
+},
+{
+  name: 'Feature Halt', sub: 'Week 3: Feature stores and Feast', jobSign: 'Feature store', job: 'Fill the trip tickets',
+  trouble: 'The model scored brilliantly in training and badly in service. Someone has been filling tickets with crates from the wrong hour.',
+  cards: [
+    { t: 'What a feature store is', ref: 's3-1', b: '<p>One place that <b>manages, stores and serves</b> features. Training (offline) and live predictions (online) use the same feature.</p><p>That prevents <b>training–serving skew</b>: a model being served something different from what it was trained on.</p>' },
+    { t: 'The right hour', ref: 's3-9', b: '<p>For each event, take the most recent feature row <b>at or before</b> the event time, and no older than the <b>TTL</b>.</p><p>This is a <b>point-in-time join</b>. A row from after the event leaks the future into training.</p>' },
+    { t: 'Filling the online shelf', ref: 's3-8', b: '<p><code>feast apply</code> only registers definitions. The online store is still empty.</p><p>Batch data must be <b>materialised</b> into it before fast reads. That is costly, so Feast does it only when you ask.</p>' },
+    { t: 'When you don’t need one', ref: 's3-7', b: '<p>Skip the feature store if one small team does everything, or if you call a hosted model with few transformations. It would only add complexity.</p><p>And the <b>model registry</b> is a separate thing, not part of the feature store.</p>' },
+  ],
+  after: 'Every ticket has the right hour, and the online shelf is stocked.',
+  qs: [
+    { q: 'A trip starts at 14:20. Which feature row may it use?', a: ['The 15:00 row, because it is closest to complete', 'The most recent row at or before 14:20, within the TTL', 'Any row from the same day'], c: 1, ref: 's3-9', w: 'Use the latest row at or before the event, inside the TTL window.' },
+    { q: 'What goes wrong if you train on a row from after the event?', a: ['Future information leaks into training', 'Training takes longer', 'The TTL expires'], c: 0, ref: 's3-9', w: 'The model sees information it will never have in real use.' },
+    { q: 'You ran feast apply, but online reads come back empty. Why?', a: ['The registry was deleted', 'Nothing has been materialised yet', 'Online stores hold no batch data'], c: 1, ref: 's3-10', w: 'feast apply only registers definitions. Materialising fills the online store.' },
+    { q: 'Is the model registry part of the feature store?', a: ['Yes', 'No, it is a separate, complementary component'], c: 1, ref: 's3-3', w: 'The registry for models is complementary. It is not part of the feature store.' },
+    { q: 'Two teams each compute “estimated income” in their own way. What is this called?', a: ['Feature duplication', 'Feature lineage', 'Materialisation'], c: 0, ref: 's3-2', w: 'Same name, different definitions: that is duplication.' },
+    { q: 'What must every Feast data source have?', a: ['A timestamp column', 'A GPU', 'A model version'], c: 0, ref: 's3-8', w: 'Without a timestamp, a point-in-time join is impossible.' },
+    { q: 'You need products similar to a search query. Which store is built for that?', a: ['Feature store', 'Vector database', 'Model registry'], c: 1, ref: 's3-6', w: 'Vector databases do similarity search. Feature stores look up by entity key.' },
+    { q: 'A two-person startup calls a hosted model with almost no transformations. Do they need a feature store?', a: ['Yes, always', 'No, it would only add complexity'], c: 1, ref: 's3-7', w: 'Small teams with few transformations do not need one.' },
+  ],
+}];

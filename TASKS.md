@@ -3,7 +3,7 @@
 The working list for My Library, in order. `docs/courses.md` has the details of each course.
 
 - Tick a task only when it is finished and, where it says so, approved by the owner.
-- A thread ticks its own tasks in the same pull request or commit as the work.
+- Whoever does a task ticks it, in the same commit or pull request as the work.
 - Add new tasks to the phase they belong to. Do not renumber or delete finished ones.
 
 ## Phase 0: Set up
@@ -12,13 +12,18 @@ The working list for My Library, in order. `docs/courses.md` has the details of 
 - [x] Collect the video lists for all 20 courses
 - [x] Check the lists for gaps, repeats and wrong order
 - [x] Write the rules, notes guide, course order and coordinator instructions
-- [ ] **Owner:** confirm C Programming as the pilot
+- [x] Start with C Programming as the pilot
 - [ ] **Owner:** decide whether notes need past-paper practice as well as week checks
-- [ ] **Owner:** confirm Astro for the website, and the name
+- [x] **Owner:** approve the website's technologies
+- [ ] **Owner:** choose the public name
 - [ ] **Owner:** ask IIT Madras about publishing notes based on their lectures
-- [ ] **Owner:** decide when the MLOps notes and page go on GitHub (they are public once pushed)
-- [ ] **Owner:** push the setup commits to GitHub
-- [ ] **Owner:** create the coordinator project and paste in its instructions
+- [x] **Owner:** put the MLOps notes and page on GitHub
+- [x] **Owner:** push the setup commits to GitHub
+- [x] **Owner:** create the coordinator project and paste in its instructions
+
+- [x] Save everything needed to continue without Claude (`START-HERE.md`)
+- [ ] Save the missing MLOps transcript, number 01 (`transcripts/README.md`)
+- [ ] **Owner:** after each course, download its transcripts from the coordinator project and back up `transcripts/`
 
 ## Phase 1: Transcript test
 
@@ -78,7 +83,7 @@ Answers needed before these four can start:
 ## Phase 4: Main website
 
 - [x] Agree what the site shows (`docs/website.md`)
-- [ ] **Owner:** approve the architecture and technologies
+- [x] **Owner:** approve the architecture (`docs/architecture.md`)
 - [ ] Propose the design
 - [ ] **Owner:** approve the design and the name
 - [ ] Set up the site in `site/`

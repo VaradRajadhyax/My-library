@@ -1,6 +1,6 @@
 # Website decisions
 
-Agreed with the owner on 1 January 2027. The architecture and technologies are not approved yet.
+Agreed with the owner on 1 January 2027. `docs/architecture.md` says how it is built.
 
 ## Who it is for
 

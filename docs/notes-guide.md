@@ -1,5 +1,7 @@
 # How to write a course's notes
 
+This works for a person or any AI assistant. Where it says "subagent", a new chat with another assistant does the same job. `docs/prompts.md` has ready-made messages.
+
 The reader is a degree student who may not have watched the lectures and will revise from these notes alone. Match the depth and style of `courses/mlops/notes.md`, but not its headings: it was written before each lecture had its own page. Never shorten a lecture to fit a page.
 
 ## 1. Prepare the list
@@ -12,7 +14,7 @@ The reader is a degree student who may not have watched the lectures and will re
 ## 2. Get the transcripts
 
 1. Open each video in the browser, open YouTube's transcript panel and read the whole transcript.
-2. Save it to `transcripts/<slug>/<order>.txt`, with the title and URL on the first two lines. In a cloud thread, also save each finished week's transcripts to the project's Context tab, because the thread's own files can be lost between turns. Keep all transcripts until the course's web page is approved, because the quizzes and flashcards need them again.
+2. Save it to `transcripts/<slug>/<order>.txt`, with the title and URL on the first two lines. In a Claude cloud thread, also save each finished week's transcripts to the project's Context tab, because the thread's own files can be lost between turns, and remind the owner to download them into this folder. Keep all transcripts until the course's web page is approved, because the quizzes and flashcards need them again.
 3. Check that it runs to the end of the video. Reload and retry once if it is empty or cut short.
 4. Go one video at a time, at a normal pace. If YouTube shows a sign-in, a CAPTCHA or a block, stop and tell the owner. Do not work around it.
 5. If a video has no transcript, mark it `no-transcript`, carry on and list it in the report.
