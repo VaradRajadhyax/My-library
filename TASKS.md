@@ -35,8 +35,8 @@ The working list for My Library, in order. `docs/courses.md` has the details of 
 ## Phase 2: Pilot, C Programming
 
 - [x] Write `course.json` with all 60 videos in order
-- [ ] Collect the transcripts. Weeks 1 to 10 done
-- [ ] Write the notes, one week at a time. Weeks 1 to 9 done, on branch `notes/c-programming`
+- [x] Collect the transcripts, all 60
+- [x] Write the notes for all 11 weeks and a quick reference, on branch `notes/c-programming`
 - [ ] Check coverage with a separate subagent, and compile and run the code samples
 - [ ] **Owner:** approve the notes
 - [ ] Make the quizzes, flashcards, graphs and diagrams, and check them
