@@ -353,7 +353,8 @@
       "label": "8.1",
       "title": "Introduction to Struct in C",
       "url": "https://www.youtube.com/watch?v=iC3-KAzHdcA",
-      "status": null
+      "page": "8.1",
+      "status": "done"
     },
     {
       "order": 40,
@@ -361,7 +362,8 @@
       "label": "8.2",
       "title": "Examples of Struct - I",
       "url": "https://www.youtube.com/watch?v=5pUSWyZwk3k",
-      "status": null
+      "page": "8.2",
+      "status": "done"
     },
     {
       "order": 41,
@@ -369,7 +371,8 @@
       "label": "8.3",
       "title": "Examples of Struct - II",
       "url": "https://www.youtube.com/watch?v=ftPM3sMTsio",
-      "status": null
+      "page": "8.3",
+      "status": "done"
     },
     {
       "order": 42,
@@ -377,7 +380,8 @@
       "label": "8.4",
       "title": "Typedef in C",
       "url": "https://www.youtube.com/watch?v=OUqwsQxciFk",
-      "status": null
+      "page": "8.4",
+      "status": "done"
     },
     {
       "order": 43,
@@ -385,7 +389,8 @@
       "label": "8.5",
       "title": "Union in C",
       "url": "https://www.youtube.com/watch?v=ezY1rQph94I",
-      "status": null
+      "page": "8.5",
+      "status": "done"
     },
     {
       "order": 44,
@@ -393,7 +398,8 @@
       "label": "8.6",
       "title": "Enum in C",
       "url": "https://www.youtube.com/watch?v=t0PNLfaQOw8",
-      "status": null
+      "page": "8.6",
+      "status": "done"
     },
     {
       "order": 45,

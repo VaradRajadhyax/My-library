@@ -28,6 +28,7 @@ The course teaches C by first explaining the machine that C runs on. The lecture
 | 5 | [Functions, Recursion and Scope](#week-5-functions-recursion-and-scope) |
 | 6 | [Pointers and Memory](#week-6-pointers-and-memory) |
 | 7 | [Arrays, Pointer Arithmetic and Strings](#week-7-arrays-pointer-arithmetic-and-strings) |
+| 8 | [Structures and Other Custom Types](#week-8-structures-and-other-custom-types) |
 
 ---
 
@@ -1893,7 +1894,7 @@ Final value = 3
 
 #### Returning more than one value
 
-Python can return `x, y` together. C returns one value. A better answer, `struct`, comes later in the course. Here the lecture shows a workaround: an extra argument says which value is wanted.
+Python can return `x, y` together. C returns one value. A better answer is a `struct` ([8.1](#81-introduction-to-struct-in-c)). Here the lecture shows a workaround: an extra argument says which value is wanted.
 
 ```c
 #include <stdio.h>
@@ -3430,5 +3431,672 @@ Full Unicode handling depends on the operating system and on libraries, and is b
 7. What are `sizeof` and `strlen` for `char s[20] = "cat";`? How many bytes does the text use? *([7.5](#75-strings-in-c), [7.6](#76-string-functions))*
 8. What is the difference between `char *s = "Hi";` and `char s[] = "Hi";`? *([7.5](#75-strings-in-c))*
 9. Why does `strlen` give 2 for the wide string? *([7.6](#76-string-functions))*
+
+---
+
+## Week 8: Structures and Other Custom Types
+
+*Lectures: [8.1 Introduction to Struct in C](https://www.youtube.com/watch?v=iC3-KAzHdcA) · [8.2 Examples of Struct - I](https://www.youtube.com/watch?v=5pUSWyZwk3k) · [8.3 Examples of Struct - II](https://www.youtube.com/watch?v=ftPM3sMTsio) · [8.4 Typedef in C](https://www.youtube.com/watch?v=OUqwsQxciFk) · [8.5 Union in C](https://www.youtube.com/watch?v=ezY1rQph94I) · [8.6 Enum in C](https://www.youtube.com/watch?v=t0PNLfaQOw8)*
+
+### 8.1 Introduction to Struct in C
+
+Lectures: [8.1 Introduction to Struct in C](https://www.youtube.com/watch?v=iC3-KAzHdcA)
+
+The built-in types ([3.3](#33-variables-in-c)) hold one value, and an array ([7.1](#71-introduction-to-arrays---part-i)) holds many values of the *same* type. A **structure** groups values of *different* types that belong together.
+
+#### Four keywords
+
+| Keyword | Purpose | Section |
+|---|---|---|
+| `struct` | Keep related data together | [8.1](#81-introduction-to-struct-in-c) to [8.3](#83-examples-of-struct---ii) |
+| `typedef` | Give a type a new name | [8.4](#84-typedef-in-c) |
+| `union` | See the same memory in different ways | [8.5](#85-union-in-c) |
+| `enum` | Give names to whole numbers | [8.6](#86-enum-in-c) |
+
+The last three are largely **syntactic sugar**: they add no new power, but make programs easier to write and read. That is worth a lot. Programming languages exist to spare us machine code.
+
+#### The problem: a fruit shop
+
+A fruit seller's stock list has three facts about each fruit:
+
+| Name | Quantity | Unit price |
+|---|---|---|
+| Apple | 10 | 12.5 |
+| Banana | 20 | 35 |
+| Mango | 5 | 17.3 |
+
+"Apple", 10 and 12.5 belong together. How can a program say so?
+
+**Way 1: separate arrays with a shared index**
+
+```c
+char* name[10];
+int quantity[10];
+float price[10];
+```
+
+`name[0]`, `quantity[0]` and `price[0]` all describe apples. Only the index connects them. This works, and some languages do it no other way. It can even suit the memory better. But a reader has to know that the three arrays belong together.
+
+**Way 2: a structure**
+
+```c
+struct Fruit {
+  char* name;
+  int quantity;
+  float price;
+};
+```
+
+This creates a **new type**, `struct Fruit`. Its parts are called **fields**. An array of such structures then keeps each fruit's facts side by side:
+
+| | name | quantity | price |
+|---|---|---|---|
+| Record 0 | address of "Apple" | 10 | 12.5 |
+| Record 1 | address of "Banana" | 20 | 35.0 |
+| Record 2 | address of "Mango" | 5 | 17.3 |
+
+`name` is only a pointer. The texts themselves, each with its `\0`, are kept in another part of memory with the program's constant data.
+
+> **Key Insight:** Structures are there mainly for the *programmer*: related data stays together and the code says what it means. They are not a promise of faster access.
+
+<!-- visual: the three separate arrays on the left and an array of structs on the right, with the same fruit highlighted in both -->
+
+#### Structures inside structures
+
+- **Nested.** A field may be another structure. A student record can hold a `struct Address` with house number, street, city, state and PIN code.
+- **Recursive.** A field may be a *pointer* to the same kind of structure. **Linked lists** and **trees** are built this way. They belong to a course on data structures and are only mentioned here.
+
+#### Three rules to know before you start
+
+1. **Size.** The size of a structure is *not* always the sum of its fields. The compiler may add unused bytes, called **padding**, so that each field is aligned ([6.3](#63-alignment)). Always ask `sizeof`. [8.2](#82-examples-of-struct---i) shows an example.
+2. **Copying.** `a = b;` is allowed for two structures of the same type. It copies every field.
+3. **Comparing.** `a == b` is **not** allowed. Write a function that compares field by field.
+
+**Shallow and deep copies.** If a field is a pointer, `a = b;` copies the *address*. Both structures then point to the same data, and a change made through one is seen through the other. That is a **shallow copy**. A **deep copy** also copies the data that is pointed to, and C does not do this for you. [8.3](#83-examples-of-struct---ii) returns to this point.
+
+### 8.2 Examples of Struct - I
+
+Lectures: [8.2 Examples of Struct - I](https://www.youtube.com/watch?v=5pUSWyZwk3k)
+
+This section uses the `struct Fruit` of [8.1](#81-introduction-to-struct-in-c) in real programs: creating, filling and measuring structures.
+
+#### Filling a structure
+
+```c
+#include <stdio.h>
+
+struct Fruit {
+  char *name;
+  int quantity;
+  float price;
+};
+
+int main(void) {
+  // 1. Field by field
+  struct Fruit apples;
+  apples.name = "Apple";
+  apples.quantity = 10;
+  apples.price = 25.9;
+  printf("There are %d of type %s costing %f each\n", apples.quantity,
+         apples.name, apples.price);
+
+  // 2. By position
+  struct Fruit bananas = {"Banana", 15, 30.0};
+  printf("There are %d of type %s costing %f each\n", bananas.quantity,
+         bananas.name, bananas.price);
+
+  // 3. By name, in any order
+  struct Fruit mangoes = {.price = 12.5, .name = "Mango", .quantity = 5};
+  printf("There are %d of type %s costing %f each\n", mangoes.quantity,
+         mangoes.name, mangoes.price);
+
+  // Later: new values for all fields
+  bananas = (struct Fruit){"B", 20, 15.0};
+  printf("There are %d of type %s costing %f each\n", bananas.quantity,
+         bananas.name, bananas.price);
+  return 0;
+}
+```
+
+Output:
+
+```text
+There are 10 of type Apple costing 25.900000 each
+There are 15 of type Banana costing 30.000000 each
+There are 5 of type Mango costing 12.500000 each
+There are 20 of type B costing 15.000000 each
+```
+
+- The **dot** picks a field: `variable.field`.
+- Each field is an ordinary variable with its own address, so `&apples.quantity` works.
+- The structure is declared *outside* all functions, so it has file scope ([5.5](#55-scopes-in-c)) and every function below can use it. The declaration ends with `;` and creates a type, not a variable.
+- Changing one field, such as `bananas.name = "B";`, leaves the others as they were.
+
+> **Exam Trap:** After the declaration, `bananas = {"B", 20, 15.0};` is an **error** (*expected expression*). Put the type in front: `bananas = (struct Fruit){"B", 20, 15.0};`.
+
+> **Note:** The lecture calls this a type cast, and the error a decision of the compiler's authors. It is a rule of the language: a list in braces may only initialise a new variable. A type in brackets followed by braces is called a *compound literal*. It looks like a cast, but it creates a new, unnamed structure, which is then copied.
+
+#### How big is a structure?
+
+`struct Fruit` has a pointer (8 bytes), an `int` (4) and a `float` (4). `sizeof` gives 16, the exact sum. That does not always happen:
+
+```c
+#include <stdio.h>
+
+int main(void) {
+  struct Dummy {
+    char a;
+    short b;
+    int c;
+    float d;
+    double e;
+  } x;
+  struct Reordered {
+    char a;
+    int c;
+    short b;
+    double e;
+    float d;
+  } y;
+  printf("Size of Dummy: %zu\n", sizeof(x));
+  printf("Size of Reordered: %zu\n", sizeof(y));
+  return 0;
+}
+```
+
+Output:
+
+```text
+Size of Dummy: 24
+Size of Reordered: 32
+```
+
+The fields add up to $1 + 2 + 4 + 4 + 8 = 19$ bytes. Each field must start at a multiple of its own size, so the compiler leaves gaps.
+
+**First order** (addresses counted from the start of the structure):
+
+| Field | Size | Starts at | Gap before it |
+|---|---|---|---|
+| `char a` | 1 | 0 | – |
+| `short b` | 2 | 2 | 1 |
+| `int c` | 4 | 4 | 0 |
+| `float d` | 4 | 8 | 0 |
+| `double e` | 8 | **16** | **4** (12 is not a multiple of 8) |
+| End | | 24 | |
+
+**Second order**
+
+| Field | Size | Starts at | Gap before it |
+|---|---|---|---|
+| `char a` | 1 | 0 | – |
+| `int c` | 4 | 4 | 3 |
+| `short b` | 2 | 8 | 0 |
+| `double e` | 8 | 16 | 6 |
+| `float d` | 4 | 24 | 0 |
+| End | | 28, filled up to **32** | 4 at the end |
+
+*(Added)* The 4 bytes at the end are needed because the structure's own size must be a multiple of 8. Otherwise the `double` in the next element of an array would be out of place.
+
+<!-- visual: drag the five fields into a different order and watch the gaps and the total size change -->
+
+> **Key Insight:** The order of the fields does not change what a program does, but it can change how much memory it uses. *(Added)* Putting the largest fields first usually wastes least.
+
+Think about readability first, and about field order only when memory or speed really matters. Never rely on exact positions, because another compiler or machine may choose differently.
+
+**The first field has the same address as the structure.** Here `&x` and `&x.a` are equal. Some programs use this to imitate object-oriented programming.
+
+> **Note:** The lecture advises against relying on it, since a compiler could store extra information first. In fact the C standard guarantees that there is no gap before the first field. The advice still holds for readability.
+
+### 8.3 Examples of Struct - II
+
+Lectures: [8.3 Examples of Struct - II](https://www.youtube.com/watch?v=ftPM3sMTsio)
+
+This section passes structures to functions, copies and compares them, and stores a function in one. It uses `struct Fruit` from [8.2](#82-examples-of-struct---i) and pass by value from [5.2](#52-functions-in-c).
+
+#### By value or by pointer
+
+```c
+#include <stdio.h>
+
+struct Fruit {
+  char *name;
+  int quantity;
+  float price;
+};
+
+void print_info(struct Fruit x) {
+  printf("There are %d of type %s costing %f each\n", x.quantity, x.name,
+         x.price);
+}
+
+void print_ptr_info(struct Fruit *x) {
+  printf("There are %d of type %s costing %f each\n", (*x).quantity, x->name,
+         x->price);
+}
+
+int main(void) {
+  struct Fruit apples = (struct Fruit){"Apples", 10, 25.9};
+  print_info(apples);
+  struct Fruit bananas = (struct Fruit){"Bananas", 20, 30.0};
+  print_ptr_info(&bananas);
+  return 0;
+}
+```
+
+Output:
+
+```text
+There are 10 of type Apples costing 25.900000 each
+There are 20 of type Bananas costing 30.000000 each
+```
+
+| | `print_info(apples)` | `print_ptr_info(&bananas)` |
+|---|---|---|
+| What is copied into the new stack frame | The **whole structure** | One **address** (8 bytes) |
+| Cost for a large structure | High: perhaps hundreds of bytes | Always small |
+| Can the function change the original? | No | Yes |
+
+A structure that contains an array can easily be hundreds of bytes long. Copying it only to print it is wasteful.
+
+**The arrow.** `(*x).quantity` means: follow the pointer, then take the field. The brackets are needed, because `*x.quantity` would be read as `*(x.quantity)`. This is so common that C has a shorter form:
+
+$$\texttt{x->quantity} \equiv \texttt{(*x).quantity}$$
+
+> **Exam Trap:** Use `.` with a structure and `->` with a *pointer* to a structure.
+
+*(Added)* If the function should only read, write `const struct Fruit *x`, so that the compiler rejects changes.
+
+Functions may also return structures. That is the clean way to return several values, which [5.2](#52-functions-in-c) lacked.
+
+#### Two types with one name
+
+If a function declares its own `struct Fruit` with exactly the same fields and passes one to `print_info`, the compiler reports:
+
+```text
+error: passing 'struct Fruit' to parameter of incompatible type 'struct Fruit'
+```
+
+The two have the same name but are **different types**. The inner declaration hides the outer one ([5.5](#55-scopes-in-c)), and `print_info` knows only the outer one. Declare each structure once, at file scope.
+
+#### Copying
+
+```c
+struct Fruit bananas = apples;    // copies all fields
+bananas.name = "Banana";
+bananas.quantity = 30;            // price stays as it was in apples
+```
+
+This is a handy way to start from one record and change a few fields. `apples` does not change.
+
+**An array inside a structure is copied too:**
+
+```c
+#include <stdio.h>
+
+int main(void) {
+  struct Dummy {
+    char a;
+    int b[4];
+  } x = {'A', {1, 2, 3, 4}};
+
+  struct Dummy y = x;
+  for (int i = 0; i < 4; i++) {
+    y.b[i] = i * i;
+  }
+  for (int i = 0; i < 4; i++) {
+    printf("x.b[%d] = %d, y.b[%d] = %d\n", i, x.b[i], i, y.b[i]);
+  }
+  return 0;
+}
+```
+
+Output:
+
+```text
+x.b[0] = 1, y.b[0] = 0
+x.b[1] = 2, y.b[1] = 1
+x.b[2] = 3, y.b[2] = 4
+x.b[3] = 4, y.b[3] = 9
+```
+
+| Field declared as | What `y = x` copies | Is the data shared afterwards? |
+|---|---|---|
+| `int b[4];` | All four numbers | No |
+| `int *b;` | Only the address | **Yes** |
+
+The second case becomes important once memory is requested with `malloc`.
+
+<!-- visual: copy a struct whose field is an array, then one whose field is a pointer; change y and see whether x changes -->
+
+#### Comparing
+
+`if (apples == bananas)` does not compile. Write a function that takes two structures, compares each field and returns 1 or 0.
+
+*(Added)* For `struct Fruit` it could be:
+
+```c
+int same_fruit(struct Fruit p, struct Fruit q) {
+  return strcmp(p.name, q.name) == 0 && p.quantity == q.quantity
+         && p.price == q.price;
+}
+```
+
+The names need `strcmp` ([7.6](#76-string-functions)), because `p.name == q.name` compares only addresses.
+
+#### Pointers to functions
+
+A function is a set of instructions stored in memory ([5.3](#53-what-is-a-runtime)), so it has an address too, and a pointer can hold it.
+
+```c
+#include <stdio.h>
+
+void meow() { printf("Meow\n"); }
+void bark() { printf("Bark\n"); }
+
+int main(void) {
+  struct animal {
+    char *name;
+    void (*speak)();
+  } cat, dog;
+
+  cat.name = "Cat";
+  dog.name = "Dog";
+  cat.speak = meow;
+  dog.speak = bark;
+
+  cat.speak();
+  dog.speak();
+  return 0;
+}
+```
+
+Output:
+
+```text
+Meow
+Bark
+```
+
+- `void (*speak)();` declares `speak` as a pointer to a function.
+- `cat.speak = meow;` has **no** brackets after `meow`: it stores the address. `meow()` would *call* the function.
+- `cat.speak();` calls whichever function is stored there.
+
+> **Correction:** The lecture describes `speak` as a "void star" pointer that says nothing about the return value. Its type does say something: `void (*speak)()` points to a function that **returns nothing**. `void *` is a different type.
+
+The same call, `speak()`, now behaves differently for each animal. This is the basic idea of **object-oriented programming**. The lecturer advises against building C programs this way, since readers do not expect it. If you need objects, use a language made for them.
+
+### 8.4 Typedef in C
+
+Lectures: [8.4 Typedef in C](https://www.youtube.com/watch?v=OUqwsQxciFk)
+
+Writing `struct Fruit` every time ([8.2](#82-examples-of-struct---i)) is long. **`typedef`** gives a type a new name.
+
+#### Three ways to write it
+
+```c
+#include <stdio.h>
+
+int main(void) {
+  // In two steps
+  struct D1 {
+    int x;
+  };
+  typedef struct D1 D1;
+  D1 x = (D1){10};
+  printf("inside x: %d\n", x.x);
+
+  // In one step
+  typedef struct D2 {
+    int x;
+  } D2;
+  D2 y = {20};
+  printf("inside y: %d\n", y.x);
+
+  // Without a structure name: an anonymous struct
+  typedef struct {
+    int x;
+  } D3;
+  D3 z = (D3){30};
+  printf("inside z: %d\n", z.x);
+  return 0;
+}
+```
+
+Output:
+
+```text
+inside x: 10
+inside y: 20
+inside z: 30
+```
+
+**The pattern:** `typedef` *existing type* *new name* `;`. The new name is always the last word.
+
+- `D1 x` now replaces `struct D1 x`.
+- `x.x` is allowed. The variable `x` and its field `x` are different things.
+- `D2 y = 20;` is an error. `y` is a structure, so its value needs braces, even with only one field.
+
+*(Added)* The anonymous form cannot contain a pointer to its own type, because it has no name to refer to. Linked lists need a named structure.
+
+#### Where to put it
+
+Inside a function, only that function can use the new name. Usually a `typedef` belongs at file scope or in a header, so that the whole program shares one definition. This also avoids the "two types with one name" problem of [8.3](#83-examples-of-struct---ii).
+
+`typedef` can be used well or badly:
+
+- `Fruit x;` tells the reader something. `D1 x;` tells nothing.
+- Document your types and follow one naming style.
+
+#### Renaming a basic type
+
+```c
+typedef int my_number;
+my_number a = 10;
+```
+
+This works, and `a` behaves like an `int`. But it makes the program *harder* to read. Is `my_number` whole or fractional? Can it be negative? How large may it get? The reader has to look it up.
+
+It helps in one case: when the type may have to change later. If a program uses `typedef double my_number;` throughout, one edited line switches everything to `float`, or to the 16-bit floats of some graphics processors.
+
+> **Exam Trap:** `typedef` creates a new *name*, not a new kind of data. The compiler treats `my_number` and `int` as the same type.
+
+*(Added)* Changing the type does not change format codes such as `%d`, so check those too.
+
+### 8.5 Union in C
+
+Lectures: [8.5 Union in C](https://www.youtube.com/watch?v=ezY1rQph94I)
+
+A structure ([8.1](#81-introduction-to-struct-in-c)) gives each field its own place. A **union** gives all its fields the **same** place.
+
+#### The idea
+
+Four bytes in memory could be an `int`, a `float`, four characters or two `short` values. Nothing in memory says which. [6.4](#64-pointers--variables) switched between such views with pointer casts. A union does it more neatly.
+
+```c
+union foo2 {
+  int x;
+  short y;
+} b;
+```
+
+| | `struct` | `union` |
+|---|---|---|
+| Fields | One after another | On top of each other |
+| Size | At least the sum of the fields | *(Added)* That of the largest field, plus any padding |
+| Writing one field | Leaves the others alone | Changes the others |
+
+(`foo` and `bar` are old in-jokes among programmers: names used when the name does not matter.)
+
+With `union { int x; int y; } a;`, setting `a.x` also sets `a.y`. The addresses `&a.x` and `&a.y` are equal: it is one place with two names.
+
+<!-- visual: four bytes shown as int, short, char[4] and float at once; edit one view and see the others change -->
+
+#### An `int` and a `short`
+
+```c
+#include <stdio.h>
+
+int main(void) {
+  union foo2 {
+    int x;
+    short y;
+  } b;
+  b.x = 0x12345678;
+  printf("b.x = %#x and b.y = %#x\n", b.x, b.y);
+  b.y = 0xabcd;
+  printf("b.x = %#x and b.y = %#x\n", b.x, b.y);
+  return 0;
+}
+```
+
+Output:
+
+```text
+b.x = 0x12345678 and b.y = 0x5678
+b.x = 0x1234abcd and b.y = 0xffffabcd
+```
+
+- **First line.** The machine is little endian ([6.2](#62-endianness)), so the lowest two bytes hold `78` and `56`. As a `short` they are `0x5678`.
+- **Second line.** Writing `y` replaced those two bytes. The top half of `x` is untouched.
+- **Why `0xffffabcd`?** `0xabcd` as a signed 16-bit number starts with a 1 bit, so it is negative. When `printf` receives it, it is widened to 32 bits, and the sign bit is copied into the new places (**sign extension**).
+- `%#x` prints hex with `0x` in front.
+
+#### Text and an integer
+
+```c
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+  union foo3 {
+    int x;
+    char c[4];
+  } c;
+  strcpy(c.c, "Hol");
+  printf("c = %s and x = %#x\n", c.c, c.x);
+  return 0;
+}
+```
+
+Output:
+
+```text
+c = Hol and x = 0x6c6f48
+```
+
+Read the number from the right: `48` = H, `6f` = o, `6c` = l, and the `\0` is the top byte, 00.
+
+> **Exam Trap:** The lecture first copies `"Hola"`, and the compiler warns that this always overflows. The text has 4 letters **plus** the `\0`, which is 5 bytes, and the array has 4.
+
+#### Looking inside a `float`
+
+```c
+#include <stdio.h>
+
+int main(void) {
+  union foo4 {
+    int x;
+    float y;
+  } d;
+  d.y = 3.14159;
+  printf("y = %f and x = %#x\n", d.y, d.x);
+  return 0;
+}
+```
+
+Output:
+
+```text
+y = 3.141590 and x = 0x40490fd0
+```
+
+`x` shows the sign, exponent and mantissa bits of [2.3](#23-floating-point-representation) directly. *(Added)* C allows this use of a union, while the pointer cast in [6.4](#64-pointers--variables) is not guaranteed to work.
+
+> **Key Insight:** A union does not convert anything. It lets you read the same bits under another type.
+
+### 8.6 Enum in C
+
+Lectures: [8.6 Enum in C](https://www.youtube.com/watch?v=t0PNLfaQOw8)
+
+An **enumerated type** gives names to a set of whole numbers. Its purpose is readable code.
+
+#### Names for numbers
+
+```c
+#include <stdio.h>
+
+int main(void) {
+  typedef enum { MON, TUE, WED, THU, FRI, SAT, SUN } DaysOfWeek;
+  DaysOfWeek x, y;
+  x = MON;
+  y = FRI;
+  printf("x is %d, y is %d\n", x, y);
+  return 0;
+}
+```
+
+Output:
+
+```text
+x is 0, y is 4
+```
+
+- The compiler numbers the names from 0: `MON` = 0, `TUE` = 1, and so on to `SUN` = 6.
+- `MON` is **not a string**. It has no quotes, and capitals matter.
+- `printf` can show only the number. The word is not in the finished program, though a *debugger* can usually show it.
+- `typedef` ([8.4](#84-typedef-in-c)) is optional here.
+
+#### Choosing the numbers
+
+| Declaration | MON | TUE | WED | THU | FRI | SAT | SUN |
+|---|---|---|---|---|---|---|---|
+| `{ MON, TUE, WED, THU, FRI, SAT, SUN }` | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
+| `{ MON, TUE, WED=20, THU, FRI, … }` | 0 | 1 | 20 | 21 | 22 | 23 | 24 |
+| `{ MON, TUE, WED=20, THU, FRI=0, … }` | 0 | 1 | 20 | 21 | **0** | 1 | 2 |
+
+Counting continues from the last number given. In the third row `FRI == MON` is true, which is legal and surely a mistake.
+
+**Nothing is checked.** `x = 200;` is accepted, although no day has that number.
+
+#### Where it helps: `switch`
+
+```c
+switch (x) {
+case MON:
+  printf("Back to work...\n");
+  break;
+case TUE:
+  printf("Only 4 days to the weekend\n");
+  break;
+case FRI:
+  printf("Party time!\n");
+  break;
+}
+```
+
+`case FRI:` is far clearer than `case 4:`, and simpler than comparing strings. The compiler also warns that `WED`, `THU`, `SAT` and `SUN` are not handled, which can show that you forgot a case.
+
+> **Exam Trap:** An `enum` improves readability. It does not protect you from wrong values.
+
+#### The four custom types compared
+
+| | Use it when |
+|---|---|
+| `struct` | Several facts belong to one thing |
+| `typedef` | A type needs a shorter or clearer name |
+| `union` | The same memory must be read in different ways |
+| `enum` | A value is one of a small set of named options |
+
+### Week 8 check
+
+1. What advantage has an array of structures over three separate arrays? *([8.1](#81-introduction-to-struct-in-c))*
+2. Give the size of `struct { char p; double q; char r; }` on a typical 64-bit machine, and explain the gaps. How would you make it smaller? *([8.2](#82-examples-of-struct---i))*
+3. Why is `apples = {"Apple", 5, 20.0};` an error after the declaration? Give two ways to do it. *([8.2](#82-examples-of-struct---i))*
+4. When is it better to pass a structure by pointer? What does `->` mean? *([8.3](#83-examples-of-struct---ii))*
+5. After `y = x;`, when does changing `y` also affect data seen through `x`? *([8.3](#83-examples-of-struct---ii))*
+6. What is the difference between `cat.speak = meow;` and `cat.speak();`? *([8.3](#83-examples-of-struct---ii))*
+7. Write a `typedef` for an anonymous structure `Point` with two `float` fields. *([8.4](#84-typedef-in-c))*
+8. A union has an `int` and a `char[4]`. What happens to the `int` when the text changes? *([8.5](#85-union-in-c))*
+9. What are the values of `C` and `D` in `enum { A, B=5, C, D=2, E }`? And of `E`? *([8.6](#86-enum-in-c))*
 
 ---
