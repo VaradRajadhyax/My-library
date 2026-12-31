@@ -497,7 +497,8 @@
       "label": "11.1",
       "title": "Introduction to Macros in C",
       "url": "https://www.youtube.com/watch?v=uzPDh6dfkxs",
-      "status": null
+      "page": "11.1",
+      "status": "done"
     },
     {
       "order": 56,
@@ -505,7 +506,8 @@
       "label": "11.2",
       "title": "Examples of Macros - I",
       "url": "https://www.youtube.com/watch?v=PyNb6l2d1LM",
-      "status": null
+      "page": "11.2",
+      "status": "done"
     },
     {
       "order": 57,
@@ -513,7 +515,8 @@
       "label": "11.3",
       "title": "Examples of Macros - II",
       "url": "https://www.youtube.com/watch?v=8OMrDwJ6o-M",
-      "status": null
+      "page": "11.3",
+      "status": "done"
     },
     {
       "order": 58,
@@ -521,7 +524,8 @@
       "label": "11.4",
       "title": "Include File in C",
       "url": "https://www.youtube.com/watch?v=5bSpysATt10",
-      "status": null
+      "page": "11.4",
+      "status": "done"
     },
     {
       "order": 59,
@@ -529,7 +533,8 @@
       "label": "11.5",
       "title": "Multifile Projects in C",
       "url": "https://www.youtube.com/watch?v=SzJpousu_c0",
-      "status": null
+      "page": "11.5",
+      "status": "done"
     },
     {
       "order": 60,
@@ -537,7 +542,8 @@
       "label": "11.6",
       "title": "Compilation Process of C Programs",
       "url": "https://www.youtube.com/watch?v=d3rhPqci9zo",
-      "status": null
+      "page": "11.6",
+      "status": "done"
     }
   ]
 }

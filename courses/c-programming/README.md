@@ -4,7 +4,7 @@ For whoever continues this course, with or without Claude. The rules are in `AGE
 
 ## State
 
-`course.json` shows which videos are `done`. `null` means not written yet. `TASKS.md`, Phase 2, has the remaining steps.
+All 60 lectures are written. `TASKS.md`, Phase 2, has the remaining steps.
 
 | Item | Where |
 |---|---|
@@ -59,7 +59,11 @@ Each one is marked in the notes as a Correction or Note.
 | 9.5 | `int *B = &A;` has the wrong type; `&A[0][0]` is right |
 | 10.2 | `gets` and `puts` are not the same as `fgets` and `fputs`. `getc` does the same as `fgetc`. The result of `fgetc` must be stored in an `int` |
 | 10.5 | The lecture's comments count bits from 1; the notes count from 0 |
+| 11.1 | The slide replaces text inside quotation marks. C does not |
+| 11.2 | ARM is normally little endian. `*` and `/` have equal precedence, and so have `+` and `-` |
+| 11.3 | `__func__` is not strictly a macro |
+| 11.6 | `sqrt` is in the C standard, but its code is in a separate library file on Linux |
 
 ## Not captured
 
-- 1.1: its slides were not viewed. The transcript describes them.
+Nothing. All 60 transcripts run to the end of the video, and the slides or code of every lecture were viewed in 12 or more frames.

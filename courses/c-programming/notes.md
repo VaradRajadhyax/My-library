@@ -31,6 +31,8 @@ The course teaches C by first explaining the machine that C runs on. The lecture
 | 8 | [Structures and Other Custom Types](#week-8-structures-and-other-custom-types) |
 | 9 | [Dynamic Memory and Multidimensional Arrays](#week-9-dynamic-memory-and-multidimensional-arrays) |
 | 10 | [Files and Bit Manipulation](#week-10-files-and-bit-manipulation) |
+| 11 | [The Preprocessor and Multi-file Projects](#week-11-the-preprocessor-and-multi-file-projects) |
+| – | [Quick reference](#quick-reference) |
 
 ---
 
@@ -54,6 +56,8 @@ The week builds a CPU up from the simplest task, adding two numbers. Two things 
 
 1. Numbers can be **represented** as electrical signals, in the form of **bits** (binary digits, 0 or 1).
 2. A circuit exists that takes two such signals and outputs their sum.
+
+The circuit also needs wires to the outside world, to bring numbers in, take results out and choose what it should do ([1.5](#15-communication-between-computer-memory-and-outside-world)).
 
 | Term | Meaning | In S = A + B |
 |---|---|---|
@@ -469,7 +473,7 @@ If 5 used 3 bits, 27 used 5 and 956 used 10, nobody could tell where one number 
 
 **Why this matters in C.** C offers a basic number type, `int`, so programs do not depend on the register size of one processor. Today an `int` is usually **32 bits**. On older systems it was 16.
 
-> **Exam Trap:** "An `int` is 32 bits" is a common convention, not a rule. The C standard only guarantees at least 16 bits. When the size matters, use the exact-width types that come later in the course.
+> **Exam Trap:** "An `int` is 32 bits" is a common convention, not a rule. The C standard only guarantees at least 16 bits. When the size matters, use exact-width types such as `int32_t` ([6.1](#61-introduction-to-pointers)).
 
 ### 2.2 Negative Number and Hexadecimal Representation
 
@@ -995,7 +999,7 @@ In a shared project, follow the project's style. Newer compilers accept some Uni
 | `float` | 4 bytes | Real number |
 | `double` | 8 bytes | Real number, more accurate |
 
-- A variable's type cannot change once it is declared. (The same name can be declared again in a different *scope*: see Week 5.)
+- A variable's type cannot change once it is declared. (The same name can be declared again in a different *scope*: see [5.5](#55-scopes-in-c).)
 - **Assignment** (`sum = 0`) stores a value in the variable's location.
 - C **converts** between number types automatically. This is convenient, but it can quietly lose information.
 
@@ -2022,7 +2026,7 @@ This is also why [5.2](#52-functions-in-c)'s `increment` could not change its ca
 2. Jump to the function and let it run.
 3. When it returns, restore the saved registers and carry on.
 
-Python Tutor also shows an area called the **heap**. It is explained when the course reaches memory management.
+Python Tutor also shows an area called the **heap**. [6.4](#64-pointers--variables) and [9.1](#91-heap-and-stack-frames) explain it.
 
 ### 5.4 Recursion
 
@@ -2671,7 +2675,7 @@ A running program gets part of the computer's memory. It is used for:
 | Area | Holds | Created | Removed |
 |---|---|---|---|
 | **Stack** | One frame per function call, with its local variables ([5.3](#53-what-is-a-runtime)) | When the function is called | When it returns |
-| **Heap** | Memory requested while running with `malloc` (later in the course) | On request | When it is released |
+| **Heap** | Memory requested while running with `malloc` ([9.2](#92-dynamic-memory-allocation-in-c)) | On request | When it is released |
 | Global data | Global and static variables | When the program starts | When it ends |
 | Code | The instructions | When the program starts | When it ends |
 
@@ -2957,7 +2961,7 @@ With `int A[Nmax] = {0};` the sum is 0. With `{10}` it is 10. With `{10, 20, [5]
 
 The language sets no limit. With 10 million elements (40 MB) the lecture's program **compiles** but stops at once when run. 40 MB is small for a computer, but the array is a local variable, so it must fit on the **stack**, and the operating system limits the stack's size.
 
-*(Added)* On Linux the usual limit is 8 MB. Large arrays should be global, or created with `malloc` later in the course.
+*(Added)* On Linux the usual limit is 8 MB. Large arrays should be global, or created with `malloc` ([9.4](#94-examples-of-dynamic-memory-allocation---ii)).
 
 #### Giving only some values
 
@@ -4240,7 +4244,7 @@ After many such steps the free memory is broken into small pieces. This is **fra
 
 The runtime knows the size of a block, but only so that `free` works. Your program cannot ask for it:
 
-- `sizeof(p)` gives the size of the *pointer*, 8 bytes, not of the array ([7.4](#74-examples-of-pointer-arithmetic) shows the same effect in functions).
+- `sizeof(p)` gives the size of the *pointer*, 8 bytes, not of the array ([7.5](#75-strings-in-c) shows the same effect with strings).
 - No index is checked.
 
 > **Key Insight:** Keep the number of elements in a variable of your own, next to the pointer.
@@ -5235,3 +5239,721 @@ The lecturer advises **against** bit fields unless you have a clear reason. How 
 9. Write statements that set bit 3, clear bit 6 and toggle bit 0 of `x`. *([10.5](#105-bit-manipulation))*
 
 ---
+
+## Week 11: The Preprocessor and Multi-file Projects
+
+*Lectures: [11.1 Introduction to Macros in C](https://www.youtube.com/watch?v=uzPDh6dfkxs) · [11.2 Examples of Macros - I](https://www.youtube.com/watch?v=PyNb6l2d1LM) · [11.3 Examples of Macros - II](https://www.youtube.com/watch?v=8OMrDwJ6o-M) · [11.4 Include File in C](https://www.youtube.com/watch?v=5bSpysATt10) · [11.5 Multifile Projects in C](https://www.youtube.com/watch?v=SzJpousu_c0) · [11.6 Compilation Process of C Programs](https://www.youtube.com/watch?v=d3rhPqci9zo)*
+
+### 11.1 Introduction to Macros in C
+
+Lectures: [11.1 Introduction to Macros in C](https://www.youtube.com/watch?v=uzPDh6dfkxs)
+
+This final week explains what happens to C source code *before* it is compiled, and how a large program is split into files. [3.2](#32-structure-of-a-c-program) already used the two main tools, `#include` and `#define`.
+
+#### Why the preprocessor exists
+
+Any programming language can do what any other can. They differ in how *easy* things are.
+
+- **C** stays close to the hardware and gives fine control over memory, but offers few conveniences.
+- **Higher-level languages**, such as Python, save the programmer time but run more slowly. That is often a good exchange, because only some parts of a program need to be fast. Python also calls libraries written in faster languages.
+
+**Macros** add some convenience to C. They let you create new ways of writing code. Many languages have macros in some form. In the Lisp family, much of the language is built with them.
+
+#### Text replacement
+
+```c
+#define some_text some_other_text
+```
+
+From here on, wherever `some_text` appears in the code, it is replaced by `some_other_text`. This is called **macro expansion**.
+
+- The **preprocessor** does it, a separate program called `cpp`. It runs before the real compiler.
+- It only replaces text. It calculates nothing and knows nothing about types.
+- It repeats: if the new text contains another macro, that is replaced too.
+- It happens at **compile time** only. The finished program contains no macros.
+- The name cannot contain a space. Everything after the name is the replacement.
+- There is no semicolon at the end. It would become part of the replacement.
+
+`#define` and `#include` are not C statements. A valid C program can do without them, but almost none does.
+
+> **Note:** The slide shows the replacement inside quotation marks. In real C, text inside a string is **not** replaced ([11.2](#112-examples-of-macros---i)).
+
+#### Macros with arguments
+
+```c
+#define ABS(x) ((x) < 0 ? -(x) : (x))
+```
+
+`ABS(n)` is replaced by the text on the right, with `n` in place of every `x`. The `? :` operator picks `-(x)` for negative numbers and `(x)` otherwise. [11.2](#112-examples-of-macros---i) shows why it needs so many brackets.
+
+- **Capital letters** for macro names are a convention, not a rule. They warn the reader that this is a macro.
+- **There are no types.** `ABS` works for `int`, `float`, `double`, `short` and `char`: for anything that can be compared and negated.
+- Several arguments are separated by commas and matched by position, as in `MAX(a, b)`.
+- The opening bracket must follow the name directly, without a space. *(Added)* `#define ABS (x)` would define a macro without arguments.
+
+#### Macro or function?
+
+| | Macro | Function ([5.2](#52-functions-in-c)) |
+|---|---|---|
+| Processed | At compile time, as text | Called at run time |
+| Code | **Copied** to every place where it is used | Exists once |
+| Cost of a call | None | Copying arguments, new stack frame |
+| Types | Any | Fixed |
+| Type checking | None | By the compiler |
+| Recursion | Not possible in a useful way | Yes |
+| Can create new code | Yes (**code generation**) | No |
+
+**Inline functions** lie between the two. They are real functions with types, but the compiler may put their code directly in place of the call. This suits very small functions.
+
+Use macros with care. With too many of them you invent a private language that nobody else can read. For code that is shared or reused, write functions.
+
+<!-- visual: type an argument into SQR(x) or ABS(x) and see the expanded text step by step -->
+
+### 11.2 Examples of Macros - I
+
+Lectures: [11.2 Examples of Macros - I](https://www.youtube.com/watch?v=PyNb6l2d1LM)
+
+This section tries out the macros of [11.1](#111-introduction-to-macros-in-c), and shows the classic mistake with missing brackets.
+
+#### Simple definitions
+
+```c
+#include <stdio.h>
+#define PI 3.14159
+#define HW "Hello world"
+#define NOTHING
+
+int main(void) {
+  printf("%s %g\n", HW, PI);
+  return 0;
+}
+```
+
+Output:
+
+```text
+Hello world 3.14159
+```
+
+- `HW` is replaced by the whole string, with its quotation marks.
+- `PI` is replaced only where it stands **alone**. It is not replaced inside a string or inside a longer name such as `PIN`.
+- `NOTHING` is defined, but as empty text. That is useful below.
+
+**Why not a variable?** `const double PI = 3.14159;` works too. But a variable has a place in memory, and its value may have to be loaded each time. A macro leaves no trace: the number itself is in the code.
+
+#### Choosing code at compile time
+
+```c
+#ifdef NOTHING
+  printf("Nothing was defined\n");
+#else
+  printf("NOTHING was NOT defined\n");
+#endif
+```
+
+With the definition above, this prints `Nothing was defined`. After `#undef NOTHING`, or without the `#define`, it prints the other line.
+
+| Directive | Meaning |
+|---|---|
+| `#ifdef X` or `#if defined X` | Keep the following code if `X` is defined |
+| `#ifndef X` or `#if !defined X` | Keep it if `X` is **not** defined |
+| `#else`, `#endif` | Otherwise, end |
+| `#undef X` | Remove the definition |
+
+> **Critical Distinction:** An ordinary `if` decides while the program runs, and both branches are in the program. `#ifdef` decides before compiling. The branch that is not chosen is **not compiled at all**.
+
+**What is it for?** Such a name is called a **flag**. For example, one source file can contain code for little-endian and for big-endian machines ([6.2](#62-endianness)), and a flag for the processor picks one. The program becomes smaller and compiles faster.
+
+> **Note:** The lecture names Intel as a little-endian example and ARM as a big-endian one. ARM processors can work either way, and today they are almost always used as little endian.
+
+#### The missing brackets
+
+```c
+#include <stdio.h>
+#define SQR1(x) x * x
+#define SQR2(x) (x) * (x)
+#define SQR(x) ((x) * (x))
+
+int main(void) {
+  printf("%d\n", SQR1(7));
+  printf("%d\n", SQR1(2 + 4));
+  printf("%d\n", SQR2(2 + 4));
+  printf("%g\n", 20.0 / SQR1(2 + 3));
+  printf("%g\n", 20.0 / SQR2(2 + 3));
+  printf("%g\n", 20.0 / SQR(2 + 3));
+  return 0;
+}
+```
+
+Output:
+
+```text
+49
+14
+36
+19
+20
+0.8
+```
+
+The macro does not calculate $2+4$ first. It copies the text `2 + 4`:
+
+| Call | Becomes | Evaluated as | Result | Wanted |
+|---|---|---|---|---|
+| `SQR1(2 + 4)` | `2 + 4 * 2 + 4` | $2 + 8 + 4$ | 14 | 36 |
+| `SQR2(2 + 4)` | `(2 + 4) * (2 + 4)` | $6 \times 6$ | 36 | 36 |
+| `20.0 / SQR1(2 + 3)` | `20.0 / 2 + 3 * 2 + 3` | $10 + 6 + 3$ | 19 | 0.8 |
+| `20.0 / SQR2(2 + 3)` | `20.0 / (2 + 3) * (2 + 3)` | $(20/5) \times 5$ | 20 | 0.8 |
+| `20.0 / SQR(2 + 3)` | `20.0 / ((2 + 3) * (2 + 3))` | $20 / 25$ | 0.8 | 0.8 |
+
+> **Exam Trap:** Put brackets around **every argument** and around the **whole expression**: `#define SQR(x) ((x) * (x))`.
+
+> **Correction:** The lecture explains the 20 by saying that division comes before multiplication (BODMAS). In C, `*` and `/` have the **same** precedence and are done from left to right ([3.4](#34-operators-in-c)). In `20.0 / 5 * 5` the division comes first only because it stands further left. In the same way, `+` and `-` are equal.
+
+*(Added)* Brackets do not solve everything. `SQR(i++)` becomes `((i++) * (i++))`, which changes `i` twice and is undefined. Do not pass anything with side effects to a macro.
+
+<!-- visual: the three versions of SQR side by side with an input box; brackets light up in the expanded text -->
+
+### 11.3 Examples of Macros - II
+
+Lectures: [11.3 Examples of Macros - II](https://www.youtube.com/watch?v=8OMrDwJ6o-M)
+
+This section shows macros with several arguments and several lines, and the special abilities that functions do not have. It continues [11.2](#112-examples-of-macros---i).
+
+#### Two arguments
+
+```c
+#define MAX(x, y) (((x) > (y)) ? (x) : (y))
+```
+
+`MAX(7, 9)` gives 9. The brackets follow the same rule as before. One definition works for every numeric type. In `printf("MAX(7, 9) = %d\n", MAX(7, 9));` only the second one is replaced, because the first is inside a string.
+
+The extra brackets are right for arithmetic. For other things, such as strings, they can change the meaning, so think before adding them.
+
+#### A macro over several lines
+
+```c
+#include <stdio.h>
+
+#define PRINTALL(A)                              \
+  {                                              \
+    int len = sizeof(A) / sizeof(int);           \
+    printf("Name of the variable: %s\n", #A);    \
+    printf("Length of the array: %d\n", len);    \
+    for (int i = 0; i < len; i++) {              \
+      printf("%d ", A[i]);                       \
+    }                                            \
+    printf("\n");                                \
+  }
+
+int main(void) {
+  int A1[5] = {1, 2, 3, 4, 5};
+  int B[7] = {7};
+  PRINTALL(A1);
+  PRINTALL(B);
+  return 0;
+}
+```
+
+Output:
+
+```text
+Name of the variable: A1
+Length of the array: 5
+1 2 3 4 5 
+Name of the variable: B
+Length of the array: 7
+7 0 0 0 0 0 0 
+```
+
+- **`\` at the end of a line** joins it to the next. It must be the very last character, without even a space after it.
+- **The outer braces** make a block, so `len` is local each time ([5.5](#55-scopes-in-c)).
+- **`sizeof` works here.** In a function, an array parameter is only a pointer, so `sizeof` would give 8 and the length is lost. The macro is copied to the place where the real array is known.
+- **`#A`** turns the argument into a string, here `"A1"`. This is called **stringification**.
+
+> **Key Insight:** A normal function cannot print the *name* of a variable. After compiling, names are only addresses. A macro can, because it works on the source text. This is very handy for debugging.
+
+#### Joining names with `##`
+
+```c
+#include <stdio.h>
+#define H Hello
+#define W World
+#define HW "Hello world"
+#define CAT(A, B) A##B
+
+int main(void) {
+  printf("%s\n", CAT(H, W));
+  return 0;
+}
+```
+
+Output:
+
+```text
+Hello world
+```
+
+`##` joins two pieces into one name. `CAT(H, W)` becomes `HW`, and `HW` is itself a macro for `"Hello world"`. The small `w` in the output is the proof: the separate macros `H` and `W` were never used.
+
+#### Built-in names
+
+| Name | Replaced by |
+|---|---|
+| `__func__` | Name of the current function |
+| `__FILE__` | Name of the source file |
+| `__LINE__` | Current line number |
+| `__DATE__`, `__TIME__` | When the file was compiled |
+| `__STDC_VERSION__` | Version of the C standard in use, such as 201710 for C17 |
+
+```c
+printf("Error in %s, line %d\n", __FILE__, __LINE__);
+```
+
+They are filled in at compile time, and most of this information no longer exists in a finished program. `__FILE__` and `__LINE__` are the most useful, because they show where a message comes from.
+
+> **Note:** `__func__` is strictly not a macro. The compiler provides it as a hidden string variable in each function. You use it in the same way.
+
+Writing programs that write code is called **metaprogramming**.
+
+### 11.4 Include File in C
+
+Lectures: [11.4 Include File in C](https://www.youtube.com/watch?v=5bSpysATt10)
+
+`#define` replaces a word ([11.1](#111-introduction-to-macros-in-c)). **`#include`** replaces a line with a **whole file**.
+
+#### Why include files?
+
+A book is easier to edit with one file per chapter. LaTeX, a program for scientific documents, works this way: a main file includes the chapters and pictures. Code is the same. Nobody wants a single file with 100,000 lines.
+
+#### Watching the preprocessor
+
+The lecture uses three small text files, which are not C at all:
+
+| File | Content |
+|---|---|
+| `inctest.cc` | `#include "something.txt"` |
+| `something.txt` | A few lines of text, then `#include "another.txt"` |
+| `another.txt` | `This is some more blah` |
+
+The command `cpp inctest.cc` runs only the preprocessor. Shortened, it prints:
+
+```text
+# 1 "inctest.cc"
+# 1 "something.txt" 1
+There is some text here.
+And more text. This has nothing to do with C.
+But I can also include other files.
+# 1 "another.txt" 1
+This is some more blah
+# 2 "inctest.cc" 2
+```
+
+1. Each `#include` line is replaced by the content of that file.
+2. If that file has an `#include` too, it is replaced as well.
+3. Lines that begin with `#` and a number only record which file and line the text came from. The compiler treats them as information.
+
+To hide those lines: `cpp inctest.cc | grep -v '^#'`. `grep` searches for a pattern. `^#` means "starts with #", and `-v` means "show the lines that do *not* match".
+
+After adding `#define And But` at the top of `inctest.cc`, every separate word `And` comes out as `But`, also in the included files.
+
+<!-- visual: three stacked files; stepping through the preprocessor pulls each one into the output -->
+
+> **Key Insight:** `#include <stdio.h>` works in exactly the same way. A four-line "Hello world" becomes a file of hundreds of lines before the compiler sees it.
+
+#### Endless inclusion
+
+The lecture's file `recur.cc` includes *itself*. The preprocessor goes on until it reaches its limit, 200 levels, and then stops with an error. There is no exit condition, unlike in good recursion ([5.4](#54-recursion)).
+
+#### What to include, and what not
+
+Include **header files** (`.h`). They hold things that several source files need:
+
+| In a header | Example |
+|---|---|
+| Function declarations | `printf` in `stdio.h`, `sqrt` in `math.h` |
+| Type definitions | A `struct` with its `typedef` ([8.4](#84-typedef-in-c)) |
+| Shared fixed values | `#define PI 3.14159`, or the number of channels in a radio system |
+
+A change in the header then takes effect everywhere.
+
+> **Exam Trap:** Never include one `.c` file in another. It is possible, but it leads to trouble later, such as the same function or variable being defined twice ([11.5](#115-multifile-projects-in-c)).
+
+### 11.5 Multifile Projects in C
+
+Lectures: [11.5 Multifile Projects in C](https://www.youtube.com/watch?v=SzJpousu_c0)
+
+This section splits a real program into files. It uses headers from [11.4](#114-include-file-in-c) and declarations from [5.2](#52-functions-in-c).
+
+#### Why split a program?
+
+**Refactoring** means reorganising code without changing what it does:
+
+1. Move repeated code into a **function**, such as the distance $\sqrt{x^2+y^2}$. The code exists once, so a mistake is corrected once.
+2. Collect useful functions in a **library**, such as the one with `printf` or the one with `sqrt`. Libraries can be tested separately. For larger jobs, such as networks, use an existing library instead of writing your own.
+
+#### The problem: calling a function from another file
+
+`quad1`, in `arith.c`, returns one root of a quadratic equation. `main.c` calls `quad1(1, 2, 1)`. The equation $x^2+2x+1=0$ has the root $-1$.
+
+**Without a declaration**, the lecture's program printed `0.000000`. Each `.c` file is compiled alone. While compiling `main.c`, the compiler knew nothing about `quad1` and *assumed* that it returns an `int`. So arguments and result were passed in the wrong way. There was only a warning.
+
+**With a declaration** above the call, the result is right:
+
+```c
+float quad1(float, float, float);
+```
+
+This is a **function prototype**. It gives the function's **signature**: its name, its parameter types and its return type. Parameter names are optional.
+
+> **Exam Trap:** Never ignore the warning "implicit declaration of function". *(Added)* C99 made it an error in the language, and new versions of GCC (14) and Clang (16) refuse to compile it. The option `-Werror` turns all warnings into errors.
+
+#### The solution: a header file
+
+Ten files that use `quad1` would need ten copies of the prototype. Put it in a header once instead. The complete project:
+
+```c
+// file: arith.h
+#ifndef ARITH_H
+#define ARITH_H
+
+extern float evar;
+float add(float, float);
+float quad1(float, float, float);
+float func1(float);
+float func2(float);
+float func3(float);
+
+#endif
+```
+
+```c
+// file: arith.c
+#include "arith.h"
+#include <math.h>
+
+float evar = 42.0;
+static float localvar = 23;
+
+float add(float a, float b) { return a + b; }
+
+float quad1(float a, float b, float c) {
+  float d = b * b - 4 * a * c;
+  return (-b + sqrt(d)) / (2.0 * a);
+}
+
+float func1(float a) { return a + evar; }
+float func2(float a) { return a + localvar; }
+float func3(float a) { return a * localvar; }
+```
+
+```c
+// file: main.c
+#include "arith.h"
+#include <stdio.h>
+
+int main(void) {
+  printf("Solution 1 = %f\n", quad1(1, 2, 1));
+  printf("func1: %f\n", func1(10.0));
+  printf("evar = %f\n", evar);
+  printf("%f %f\n", func2(10.0), func3(10.0));
+  return 0;
+}
+```
+
+Output:
+
+```text
+Solution 1 = -1.000000
+func1: 52.000000
+evar = 42.000000
+33.000000 230.000000
+```
+
+`arith.c` includes its own header too. *(Added)* The compiler then checks that the prototypes and the real functions agree.
+
+**Two kinds of brackets:**
+
+| Form | Used for |
+|---|---|
+| `#include <math.h>` | Standard headers, from the system's folders |
+| `#include "arith.h"` | Your own headers, in the project folder |
+
+#### Include guards
+
+A header may be included twice by accident, for example through another header. The three lines `#ifndef ARITH_H`, `#define ARITH_H` and `#endif` prevent any harm:
+
+1. **First time:** `ARITH_H` is not defined. Define it and keep the content.
+2. **Second time:** it is defined, so everything up to `#endif` is skipped.
+
+Almost every header has such a guard.
+
+#### Sharing a variable: `extern`
+
+`evar` should be visible in both files. The obvious attempt is to write `float evar = 42;` in the header. Each file then compiles, but the **linker** reports *multiple definition of evar*. The header's text was copied into both files, so each one created its own `evar`.
+
+The solution has two parts:
+
+| Where | Code | Meaning |
+|---|---|---|
+| In exactly one `.c` file | `float evar = 42.0;` | **Definition**: creates the variable |
+| In the header | `extern float evar;` | **Declaration**: it exists somewhere, with this type |
+
+> **Key Insight:** Never define a variable in a header.
+
+#### Keeping a variable private: `static`
+
+`static float localvar = 23;` outside all functions is visible in **this file only**. `func2` and `func3` can use it, but `main.c` cannot. Using `localvar` there gives *undeclared identifier*. Adding `extern float localvar;` to the header does not help: compiling `arith.c` then fails, because `static` and `extern` contradict each other.
+
+> **Critical Distinction:** `static` has two meanings.
+>
+> | Position | Effect |
+> |---|---|
+> | Inside a function ([5.5](#55-scopes-in-c), [9.1](#91-heap-and-stack-frames)) | The variable **keeps its value** between calls |
+> | Outside all functions | The variable or function is **visible only in this file** |
+
+<!-- visual: two file boxes and a header between them; toggling extern or static shows which file can see each variable -->
+
+### 11.6 Compilation Process of C Programs
+
+Lectures: [11.6 Compilation Process of C Programs](https://www.youtube.com/watch?v=d3rhPqci9zo)
+
+The last section shows how several source files become one program, and how `make` avoids unnecessary work. The basic steps were in [2.6](#26-program-compilation).
+
+#### Compile, then link
+
+```mermaid
+flowchart LR
+  A["arith.c"] -->|compile| B["arith.o"]
+  C["main.c"] -->|compile| D["main.o"]
+  B -->|link| E["main (executable)"]
+  D -->|link| E
+  L["Libraries"] -->|link| E
+```
+
+| Step | Command | What happens |
+|---|---|---|
+| **Compile** | `gcc -c arith.c` | Turns *one* C file into an **object file**, `arith.o`: machine code that cannot run alone |
+| **Compile** | `gcc -c main.c` | Creates `main.o` |
+| **Link** | `gcc main.o arith.o -lm -o main` | Joins object files and libraries, and sets their addresses |
+
+- **`-c`** means compile only.
+- **`-o main`** names the result. Without it, the file is called `a.out`. Run it with `./main`.
+- **`-lm`** adds the math library: `-l` for library, `m` for math. Without it, the linker reported *undefined reference to `sqrt`*.
+- `gcc` does not link by itself. It calls another program, `ld`, the linker.
+- An object file can be larger than its source. In the lecture, 390 bytes of `arith.c` became about 2 KB.
+- The parts may even come from different programming languages.
+
+> **Note:** The lecture says that `sqrt` is not part of the C standard library. It is part of the *standard*, in `math.h`. On Linux its code has traditionally been kept in a separate library file, which is why `-lm` is needed.
+
+> **Exam Trap:** A header is not a library. `#include <math.h>` only *declares* `sqrt`. `-lm` adds its code.
+
+#### A shell script
+
+The three commands can be saved in a file, `comp.sh`, and run together with `bash comp.sh`:
+
+```bash
+gcc -c arith.c
+gcc -c main.c
+gcc main.o arith.o -lm -o main
+```
+
+This is fine for small projects. In a project with 1,000 files, changing one of them would compile all 1,000 again.
+
+#### Incremental compilation with `make`
+
+**Incremental compilation** keeps the object files and compiles only what has changed. For one changed file out of 1,000, that is 1 compilation and 1 link instead of 1,001 steps.
+
+**How is a change noticed?** By comparing times. If a `.c` file is newer than its `.o` file, it must be compiled again. The program **`make`** does this for you. It reads its rules from a file called `Makefile`.
+
+*(Added)* The lecture shows a Makefile made by its editor. This is a simpler one for the same project:
+
+```make
+all: main
+
+main: main.o arith.o
+	gcc main.o arith.o -lm -o main
+
+main.o: main.c arith.h
+	gcc -c main.c
+
+arith.o: arith.c arith.h
+	gcc -c arith.c
+
+clean:
+	rm -f main main.o arith.o
+```
+
+| Part | Example | Meaning |
+|---|---|---|
+| **Target** | `main:` | What to create |
+| **Dependencies** | `main.o arith.o` | What it is made from. If one is newer, the target is made again |
+| **Command** | `gcc …` | How to make it. The line must begin with a **tab** |
+
+| You type | What happens |
+|---|---|
+| `make main` | Builds `main`, running only the steps needed |
+| `make main` again | *'main' is up to date*: nothing to do |
+| `make` | Uses the first target, `all`, which needs `main` |
+| `make clean` | Deletes the created files. No file named `clean` is made |
+| `make abc` | *No rule to make target 'abc'* |
+
+**State the dependencies carefully.** The lecture's Makefile says that `main` depends on *all* source and header files. This is simple and safe, but every change then compiles everything. In a large project, list only what each file really needs. If you forget one, `make` will not notice that change.
+
+`make` can also run independent steps in parallel, and it is not limited to C. Newer build systems have more features, but `make` is available on almost every Linux system.
+
+<!-- visual: the dependency graph of the project; clicking a file "changes" it and highlights what make will rebuild -->
+
+### Week 11 check
+
+1. When are macros replaced, and by which program? *([11.1](#111-introduction-to-macros-in-c))*
+2. Name two advantages of a function over a macro and one of a macro over a function. *([11.1](#111-introduction-to-macros-in-c))*
+3. With `#define DOUBLE(x) x + x`, what is `3 * DOUBLE(2)`? Correct the macro. *([11.2](#112-examples-of-macros---i))*
+4. How does `#ifdef` differ from `if`? *([11.2](#112-examples-of-macros---i))*
+5. What do `#A` and `A##B` do in a macro? *([11.3](#113-examples-of-macros---ii))*
+6. What may a header file contain, and what should it not contain? *([11.4](#114-include-file-in-c), [11.5](#115-multifile-projects-in-c))*
+7. How does an include guard work? *([11.5](#115-multifile-projects-in-c))*
+8. What do `extern` and `static` mean for a variable outside all functions? *([11.5](#115-multifile-projects-in-c))*
+9. A project has 50 `.c` files and you change one. How many compile and link steps does `make` need? *([11.6](#116-compilation-process-of-c-programs))*
+
+---
+
+## Quick reference
+
+### Key terms
+
+| Term | Meaning | Section |
+|---|---|---|
+| CPU | The chip that executes instructions, one after another | [1.1](#11-how-a-computer-works) |
+| Program counter | Holds the address of the next instruction | [1.4](#14-loops-conditions--branches) |
+| Two's complement | Usual way to store negative whole numbers: invert all bits and add 1 | [2.2](#22-negative-number-and-hexadecimal-representation) |
+| Mantissa and exponent | The two parts of a floating point number, besides the sign | [2.3](#23-floating-point-representation) |
+| Compiler, assembler, linker | C to assembly, assembly to object code, object files to executable | [2.6](#26-program-compilation), [11.6](#116-compilation-process-of-c-programs) |
+| Declaration | States the name and types of something | [5.2](#52-functions-in-c) |
+| Definition | Creates it: the function's code or the variable's storage | [5.2](#52-functions-in-c), [11.5](#115-multifile-projects-in-c) |
+| Pass by value | A function receives copies of its arguments | [5.2](#52-functions-in-c) |
+| Stack frame | Memory for one function call. Gone when the function returns | [5.3](#53-what-is-a-runtime) |
+| Base case | The case that ends a recursion | [5.4](#54-recursion) |
+| Scope | The part of a program where a name can be used | [5.5](#55-scopes-in-c) |
+| Pointer | A variable that holds an address | [6.1](#61-introduction-to-pointers) |
+| Endianness | The order of the bytes inside one value | [6.2](#62-endianness) |
+| Alignment | An N-byte value starts at a multiple of N | [6.3](#63-alignment) |
+| Undefined behaviour | The C standard promises nothing: the program may crash, or seem to work | [3.4](#34-operators-in-c), [6.3](#63-alignment) |
+| Null terminator | The byte `\0` at the end of every string | [7.5](#75-strings-in-c) |
+| Padding | Unused bytes inside a structure | [8.2](#82-examples-of-struct---i) |
+| Heap | Memory requested while the program runs | [9.1](#91-heap-and-stack-frames) |
+| Memory leak | Requested memory that is never released | [9.2](#92-dynamic-memory-allocation-in-c) |
+| Stream | A file seen as a sequence of bytes | [10.1](#101-introduction-to-file-handling-in-c) |
+| Mask | A number that selects certain bits | [10.5](#105-bit-manipulation) |
+| Macro | A name replaced by text before compiling | [11.1](#111-introduction-to-macros-in-c) |
+| Prototype | A function's name, parameter types and return type | [11.5](#115-multifile-projects-in-c) |
+
+### Types on a typical 64-bit machine
+
+| Type | Bytes | Range or precision | `printf` code |
+|---|---|---|---|
+| `char` | 1 | -128 to 127 (usually) | `%c`, `%d` |
+| `short` | 2 | -32,768 to 32,767 | `%hd` |
+| `int` | 4 | about ±2.1 billion | `%d` |
+| `unsigned int` | 4 | 0 to about 4.3 billion | `%u`, `%x` |
+| `long` (Linux) | 8 | about ±9.2 × 10¹⁸ | `%ld` |
+| `float` | 4 | about 7 digits | `%f`, `%g` |
+| `double` | 8 | about 15 to 16 digits | `%f`, `%g` |
+| Any pointer | 8 | | `%p` |
+| String | | | `%s` |
+| Result of `sizeof` | 8 | | `%zu` |
+
+`scanf` needs `%lf` for a `double`.
+
+### Formulas
+
+| For | Formula | Section |
+|---|---|---|
+| Values in $N$ bits, unsigned | $0$ to $2^N-1$ | [2.1](#21-number-representation-in-a-computer) |
+| Values in $N$ bits, two's complement | $-2^{N-1}$ to $2^{N-1}-1$ | [2.2](#22-negative-number-and-hexadecimal-representation) |
+| Roots of $ax^2+bx+c=0$ | $x = \dfrac{-b \pm \sqrt{b^2-4ac}}{2a}$ | [1.6](#16-what-is-programming), [4.3](#43-control-flow-in-c---examples) |
+| Array element | `A[i]` is `*(A + i)` | [7.3](#73-pointer-arithmetic) |
+| Its address in bytes | start + $i \times$ `sizeof` one element | [7.3](#73-pointer-arithmetic) |
+| Number of elements | `sizeof(A) / sizeof(A[0])` | [7.2](#72-introduction-to-arrays---part-ii) |
+| Element of a matrix with $C$ columns | `A[i][j]` is at position $i \times C + j$ | [9.5](#95-multidimensional-arrays-in-c) |
+| Element in three dimensions | $i \times R \times C + j \times C + k$ | [9.5](#95-multidimensional-arrays-in-c) |
+| Field through a pointer | `p->x` is `(*p).x` | [8.3](#83-examples-of-struct---ii) |
+
+### Bit operations
+
+| Task | Code |
+|---|---|
+| Set bit n | `x = x \| (1 << n)` |
+| Clear bit n | `x = x & ~(1 << n)` |
+| Toggle bit n | `x = x ^ (1 << n)` |
+| Check bit n | `if (x & (1 << n))` |
+
+### Library functions
+
+| Header | Functions | Section |
+|---|---|---|
+| `stdio.h` | `printf`, `scanf` | [3.3](#33-variables-in-c) |
+| `stdio.h` | `fopen`, `fclose`, `fgetc`, `fgets`, `fscanf`, `fputc`, `fputs`, `fprintf`, `fread`, `fwrite` | [10.1](#101-introduction-to-file-handling-in-c) to [10.4](#104-file-handling-in-binary-mode) |
+| `stdlib.h` | `malloc`, `calloc`, `realloc`, `free` | [9.2](#92-dynamic-memory-allocation-in-c) |
+| `string.h` | `strlen`, `strcpy`, `strcmp`, `strcat` and their "n" versions | [7.6](#76-string-functions) |
+| `math.h` | `sqrt` (link with `-lm`) | [4.3](#43-control-flow-in-c---examples), [11.6](#116-compilation-process-of-c-programs) |
+
+| File mode | Meaning |
+|---|---|
+| `"r"`, `"rb"` | Read text, read binary |
+| `"w"`, `"wb"` | Write text, write binary. **Empties an existing file** |
+| `"a"` *(added)* | Add to the end |
+
+### Commands
+
+| Command | What it does |
+|---|---|
+| `gcc hello.c -o hello` | Compile and link one file |
+| `./hello` | Run it |
+| `gcc -c arith.c` | Compile only: creates `arith.o` |
+| `gcc main.o arith.o -lm -o main` | Link object files and the math library |
+| `cpp file.c` | Show the result of the preprocessor |
+| `make`, `make clean` | Build what has changed, delete created files |
+| `./main > out.txt`, `./main 2> err.txt` | Save normal output, save error messages |
+| `hd file` or `xxd file` | Show a file's bytes in hex |
+
+### Pairs that are easy to confuse
+
+| Pair | Difference |
+|---|---|
+| `=` and `==` | Assign, compare |
+| `&` and `&&` | Bit by bit, true or false |
+| `5 / 2` and `5.0 / 2` | 2, 2.5 |
+| `i++` and `++i` | Value before the increase, value after it |
+| `while` and `do … while` | May run zero times, runs at least once |
+| `break` and `continue` | Leave the loop, go to the next round |
+| `*p` and `&x` | The value at an address, the address of a variable |
+| `'a'` and `"a"` | One character, a string of two bytes |
+| `sizeof(s)` and `strlen(s)` | Bytes of storage, characters before `\0` |
+| `char s[] = "Hi"` and `char *s = "Hi"` | Own copy that may be changed, pointer to a constant that must not be |
+| `struct` and `union` | Fields one after another, fields in the same place |
+| Stack and heap | Automatic and small, by request and large |
+| `NULL` and an uninitialised pointer | Points to nothing, points anywhere |
+| `"text"` and `<text>` after `#include` | Your folder, the system's folders |
+| `static` inside and outside a function | Keeps its value, visible in this file only |
+| Text mode and binary mode | Characters and lines, exact bytes |
+| Macro and function | Copied text, called code |
+| `if` and `#ifdef` | Decided at run time, decided before compiling |
+
+### Common mistakes
+
+| Mistake | Section |
+|---|---|
+| Leaving out braces, so that `if` controls only one statement | [4.3](#43-control-flow-in-c---examples) |
+| Writing `=` where `==` is meant *(added)* | [3.4](#34-operators-in-c) |
+| Forgetting `break` in a `switch` | [4.4](#44-loops-in-c) |
+| Using a variable before giving it a value | [4.3](#43-control-flow-in-c---examples), [5.5](#55-scopes-in-c) |
+| Forgetting `&` in `scanf` | [3.3](#33-variables-in-c) |
+| Going past the end of an array | [7.3](#73-pointer-arithmetic) |
+| Leaving no room for `\0` | [7.5](#75-strings-in-c) |
+| Comparing strings with `==` | [7.6](#76-string-functions) |
+| Not checking `malloc` or `fopen` for `NULL` | [9.2](#92-dynamic-memory-allocation-in-c), [10.1](#101-introduction-to-file-handling-in-c) |
+| Using memory after `free`, or releasing it twice | [9.3](#93-examples-of-dynamic-memory-allocation---i) |
+| Storing the result of `fgetc` in a `char` | [10.2](#102-file-handling-in-text-mode---i) |
+| Macros without enough brackets | [11.2](#112-examples-of-macros---i) |
+| Defining a variable in a header | [11.5](#115-multifile-projects-in-c) |
