@@ -27,6 +27,7 @@ The course teaches C by first explaining the machine that C runs on. The lecture
 | 4 | [Structured Programming and Control Flow](#week-4-structured-programming-and-control-flow) |
 | 5 | [Functions, Recursion and Scope](#week-5-functions-recursion-and-scope) |
 | 6 | [Pointers and Memory](#week-6-pointers-and-memory) |
+| 7 | [Arrays, Pointer Arithmetic and Strings](#week-7-arrays-pointer-arithmetic-and-strings) |
 
 ---
 
@@ -1521,7 +1522,7 @@ Enter the number of values to add: 10
 Sum of first 10 numbers is 45
 ```
 
-It adds 0 to 9. For 1 to 10 (total 55), write `for (i = 1; i <= N; i++)`. Both run 10 times. C programmers prefer `i = 0; i < N`, because arrays are numbered from 0 (Week 7).
+It adds 0 to 9. For 1 to 10 (total 55), write `for (i = 1; i <= N; i++)`. Both run 10 times. C programmers prefer `i = 0; i < N`, because arrays are numbered from 0 ([7.1](#71-introduction-to-arrays---part-i)).
 
 > **Exam Trap:** `<=` is one symbol. `i < = N`, with a space, is a syntax error.
 
@@ -2493,7 +2494,7 @@ Char[3] = 12
 ```
 
 - `&a` is the address of `a`. `(char *)` tells the compiler to treat it as the address of a character. This is **type casting** ([6.4](#64-pointers--variables)).
-- `c[i]` is the byte `i` places after that address (see arrays in Week 7).
+- `c[i]` is the byte `i` places after that address (see arrays, [7.1](#71-introduction-to-arrays---part-i)).
 - `%02X` prints in hex with at least two digits.
 - Byte 0 is `78`, the least significant one, so this machine is little endian.
 
@@ -2565,7 +2566,7 @@ p (7FFFFC7A590A) = 5678ABCD
 **Step by step**
 
 1. `a` is at …0C and `b` at …08, four bytes lower. Variables in a stack frame were placed from high addresses to low.
-2. `c` treats the address of `b` as the address of a character, so `c + 2` moves **2 bytes** on, to …0A. (Adding 2 to an `int *` would move two whole integers. Pointer arithmetic comes in Week 7.)
+2. `c` treats the address of `b` as the address of a character, so `c + 2` moves **2 bytes** on, to …0A. (Adding 2 to an `int *` would move two whole integers. Pointer arithmetic is explained in [7.3](#73-pointer-arithmetic).)
 3. `p` treats …0A as the address of an `int`, and `*p` reads four bytes from there.
 
 | Address | …08 | …09 | **…0A** | **…0B** | **…0C** | **…0D** | …0E | …0F |
@@ -2799,5 +2800,635 @@ If the compiler decides that it need not read the address again, the program nev
 7. Where do a local variable, a global variable and memory from `malloc` live? *([6.4](#64-pointers--variables))*
 8. Why does the recursive `func` print a different address each time? *([6.4](#64-pointers--variables))*
 9. How can taking the address of a variable slow a program down? *([6.5](#65-compiler-optimizations))*
+
+---
+
+## Week 7: Arrays, Pointer Arithmetic and Strings
+
+*Lectures: [7.1 Introduction to Arrays - Part I](https://www.youtube.com/watch?v=QeEHp8Xe8vI) · [7.2 Introduction to Arrays - Part II](https://www.youtube.com/watch?v=89JZIMiGkE0) · [7.3 Pointer Arithmetic](https://www.youtube.com/watch?v=gTw8n8VARU0) · [7.4 Examples of Pointer Arithmetic](https://www.youtube.com/watch?v=VOAnRvqHXuw) · [7.5 Strings in C](https://www.youtube.com/watch?v=cWRpV52eDw8) · [7.6 String Functions](https://www.youtube.com/watch?v=omXPrhA9CQI)*
+
+### 7.1 Introduction to Arrays - Part I
+
+Lectures: [7.1 Introduction to Arrays - Part I](https://www.youtube.com/watch?v=QeEHp8Xe8vI)
+
+A variable is one named place in memory, and a pointer holds its address ([6.1](#61-introduction-to-pointers), [6.4](#64-pointers--variables)). An **array** is a whole row of such places under one name.
+
+#### Why arrays
+
+Many tasks work on lists: the prices on a bill, a student's marks, the names in a class. You *could* declare `iApple`, `iOrange`, `iBanana` and so on, but this soon becomes impossible to manage, and no loop can go through such names. With one array `I`, the counts are `I[0]`, `I[1]`, `I[2]`, and a `for` loop handles any number of them.
+
+The data must be **homogeneous**, which means all of the same type.
+
+To use a list, the program must know where it starts, how many entries it has, and how to get from one entry to the next.
+
+#### What an array is
+
+```c
+int A[10];
+```
+
+This reserves space for 10 integers, $10 \times 4 = 40$ bytes. Two things are guaranteed:
+
+1. The elements are in **consecutive** memory locations.
+2. Every element has the **same size**.
+
+So the place of any element can be calculated. If `A[0]` is at address 60:
+
+| Element | A[0] | A[1] | A[2] | … | A[8] | A[9] | (past the end) |
+|---|---|---|---|---|---|---|---|
+| Address | 60 | 64 | 68 | … | 92 | 96 | 100 |
+
+$$\text{address of } A[i] = \text{address of } A[0] + i \times \text{size of one element}$$
+
+<!-- visual: a row of ten boxes with addresses 60 to 96; choose i and see the address calculation -->
+
+> **Key Insight:** Reaching element 9 takes no longer than reaching element 0: one multiplication and one addition. Lists in some other languages do not promise this, though they have other advantages.
+
+**Counting starts at 0.** The first element is `A[0]` because its distance from the start is 0. With 10 elements the last is `A[9]`.
+
+> **Exam Trap:** `int A[10];` has no element `A[10]`. That address lies just past the end.
+
+An array of strings also needs equal-sized entries, so each string gets the same *maximum* length.
+
+**Where arrays are kept.** An array declared inside a function lives in that function's stack frame ([5.3](#53-what-is-a-runtime)), just like a single variable. `int A[1000];` takes 4,000 bytes there. The compiler only says how much space is needed. The address is settled when the program runs.
+
+> **Correction:** The lecture says that on a big-endian machine an array might run the other way, with `A[0]` at the highest address. It never does. In C, `A[1]` always has a higher address than `A[0]`, on every machine. Endianness ([6.2](#62-endianness)) concerns only the bytes *inside* one element.
+
+#### Declaring and initialising
+
+```c
+int A[10];                                    // 10 integers, values unknown
+const int N = 1000;
+int B[N];                                     // 1000 integers
+short C[4] = {0};                             // 4 short values, all 0
+float D[20] = {1, 2, [5]=3.14, 7, 8.2};       // some values given
+```
+
+**Rule:** if at least one value is given, all elements without a value become **0**.
+
+For `D`, `[5]=3.14` jumps to element 5, and the following values continue from there:
+
+| Element | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 to 19 |
+|---|---|---|---|---|---|---|---|---|---|
+| Value | 1.0 | 2.0 | 0 | 0 | 0 | 3.14 | 7.0 | 8.2 | 0 |
+
+If you are unsure about the notation, declare the array first and fill it with a `for` loop. That takes one more step and leaves no doubt.
+
+> **Exam Trap:** `int A[5] = {10};` does **not** fill the array with 10. It sets `A[0]` to 10 and the rest to 0.
+
+### 7.2 Introduction to Arrays - Part II
+
+Lectures: [7.2 Introduction to Arrays - Part II](https://www.youtube.com/watch?v=89JZIMiGkE0)
+
+This section tests the claims of [7.1](#71-introduction-to-arrays---part-i) by running programs: where elements lie, how `sizeof` works on arrays, and what limits their size.
+
+#### Consecutive addresses
+
+```c
+#include <stdio.h>
+
+int main(void) {
+  int A[10];
+  printf("Starting location of A: %lX\n", (unsigned long)A);
+  for (int i = 0; i < 10; i++) {
+    printf("Address of A[%d] = %lu\n", i, (unsigned long)&A[i]);
+  }
+  return 0;
+}
+```
+
+In the lecture's run, the addresses of the first elements ended in …776, …780 and …784. Three things to see:
+
+- The name **`A` by itself gives the address of `A[0]`**.
+- The addresses go up by 4, the size of an `int`.
+- The numbers change on every run. They are virtual addresses made up by the operating system, partly so that one program cannot guess where another keeps its data.
+
+Changing the element type changes the step:
+
+| Type | `char` | `short` | `int`, `unsigned int` | `float` | `double` | `long double` |
+|---|---|---|---|---|---|---|
+| Step in bytes | 1 | 2 | 4 | 4 | 8 | 16 |
+
+`long double` is meant for very precise scientific work and is usually slow. *(Added)* Its size differs between systems.
+
+> **Exam Trap:** `%X` prints only 32 bits, so an address looks cut short. Use `%lX` with a value of type `unsigned long`.
+
+#### Counting elements with `sizeof`
+
+```c
+#include <stdio.h>
+
+int main(void) {
+  const int Nmax = 1000;
+  int A[Nmax];
+  printf("Size of int: %zu\n", sizeof(int));
+  printf("Size of int array: %zu\n", sizeof(A));
+  printf("Num elements in A: %zu\n", sizeof(A) / sizeof(int));
+  return 0;
+}
+```
+
+Output:
+
+```text
+Size of int: 4
+Size of int array: 4000
+Num elements in A: 1000
+```
+
+$$\text{number of elements} = \frac{\texttt{sizeof(A)}}{\texttt{sizeof(int)}}$$
+
+*(Added)* `sizeof(A) / sizeof(A[0])` is safer, because it stays right if the type of `A` changes.
+
+**Changing `Nmax` afterwards.** Without `const`, a line `Nmax = 10;` after the declaration is accepted, but the array keeps its 1000 elements. Its size was fixed when it was declared. With `const`, the compiler rejects the change: *cannot assign to variable 'Nmax' with const-qualified type*.
+
+#### Uninitialised arrays
+
+Adding up an array that was never filled gives nonsense. With 10,000 elements the lecture's program printed a large negative sum, although nothing had been stored. The array holds whatever was in that memory before, and C does not clear it, in order to save time.
+
+With `int A[Nmax] = {0};` the sum is 0. With `{10}` it is 10. With `{10, 20, [5]=100}` it is 130.
+
+> **Note:** The lecture's compiler (Clang) accepts `const int Nmax = 10000; int A[Nmax] = {0};` but rejects it without `const`: *variable-sized object may not be initialized*. In standard C, a `const int` does not count as a true constant, and **GCC rejects both forms**. The version that works everywhere is `#define NMAX 10000`.
+
+#### How big can an array be?
+
+The language sets no limit. With 10 million elements (40 MB) the lecture's program **compiles** but stops at once when run. 40 MB is small for a computer, but the array is a local variable, so it must fit on the **stack**, and the operating system limits the stack's size.
+
+*(Added)* On Linux the usual limit is 8 MB. Large arrays should be global, or created with `malloc` later in the course.
+
+#### Giving only some values
+
+```c
+#include <stdio.h>
+
+int main(void) {
+  int A[4] = {1, 2, 3, 4};
+  int B[4] = {[2]=7, 8};
+  for (int i = 0; i < 4; i++) {
+    printf("A[%d] = %d, B[%d] = %d\n", i, A[i], i, B[i]);
+  }
+  return 0;
+}
+```
+
+Output:
+
+```text
+A[0] = 1, B[0] = 0
+A[1] = 2, B[1] = 0
+A[2] = 3, B[2] = 7
+A[3] = 4, B[3] = 8
+```
+
+### 7.3 Pointer Arithmetic
+
+Lectures: [7.3 Pointer Arithmetic](https://www.youtube.com/watch?v=gTw8n8VARU0)
+
+An address is a number ([6.1](#61-introduction-to-pointers)), and array elements lie at regular distances ([7.1](#71-introduction-to-arrays---part-i)). So it makes sense to calculate with addresses. This is **pointer arithmetic**.
+
+#### Base and offset
+
+Every element is found from a **base** (the address of the first element) and an **offset** (how far to go).
+
+$$\texttt{A[i]} \equiv \texttt{*(A + i)}$$
+
+Read it as: start at `A`, move forward `i` elements, and take what is there. The two forms mean exactly the same.
+
+> **Critical Distinction:** The offset counts **elements, not bytes**. The compiler knows the type and multiplies by its size.
+
+| Declaration | `p++` or `p + 1` moves by |
+|---|---|
+| `int *p` | 4 bytes |
+| `short *p` | 2 bytes |
+| `char *p` | 1 byte |
+
+The step depends on what the pointer points to. The type of `i` does not matter.
+
+<!-- visual: an int pointer and a char pointer at the same address; press p++ and see how far each one moves -->
+
+**Zero-based addressing.** Because `i` is a distance from the start, the first element is number 0. Python also counts from 0. Matlab and Julia count from 1. In speech, "first element" can be unclear, so say `A[0]`.
+
+You can add to a pointer and subtract from it. Multiplying pointers has no meaning. `A[-1]` is legal to write and goes *backwards*, usually to memory that is not yours.
+
+*(Added)* Subtracting two pointers into the same array gives the number of elements between them.
+
+#### One piece of memory, two types
+
+```c
+int A[10];
+short *B = (short *)A;
+```
+
+`B` points to the same address as `A`, but now the compiler reads 2 bytes at a time:
+
+| Bytes | 0–1 | 2–3 | 4–5 | 6–7 |
+|---|---|---|---|---|
+| As `int` | A[0] | A[0] | A[1] | A[1] |
+| As `short` | B[0] | B[1] | B[2] | B[3] |
+
+This splits each integer into two halves. The reverse is possible too: fill memory through a `char *` and read it as integers.
+
+> **Key Insight:** A pointer only marks a place. The *type* of the pointer decides how many bytes are taken from there and how they are read.
+
+#### Array bounds
+
+For `int A[10];`, what happens with `A[10]`, `A[11]` or `A[25]`?
+
+`A[11]` means `*(A + 11)`: go 44 bytes past the start and read an `int`. That is outside the array, but **C does not check**.
+
+| Possible result | How bad is it? |
+|---|---|
+| The program crashes: *segmentation fault*, *segmentation violation* or *bus error* | The better case, because you notice |
+| It continues with wrong data | Worse: the bug is hidden |
+| It reveals data that should stay private, such as a password | Worst: a **security hole** |
+
+Declaring more space than you use is fine. If you do not know how many numbers a user will enter, choose a maximum such as 100, and make sure the program never goes past it.
+
+**Arrays next to each other.** After
+
+```c
+int A[10];
+int B[10];
+```
+
+the two are often neighbours in memory. Then `A[10]` may really be `B[0]`. There is no crash, because the memory belongs to your program, but the result depends on the other array. Such bugs come and go in a confusing way. The order and the position of the arrays are **not guaranteed**.
+
+**How to stay safe**
+
+- Use as little pointer arithmetic as you can.
+- Be systematic about where arrays are declared and how long they are.
+- Some languages check every access. Where safety matters more than closeness to the hardware, they may be the better choice.
+
+### 7.4 Examples of Pointer Arithmetic
+
+Lectures: [7.4 Examples of Pointer Arithmetic](https://www.youtube.com/watch?v=VOAnRvqHXuw)
+
+This section runs the ideas of [7.3](#73-pointer-arithmetic) and shows what really happens at the edges of an array.
+
+#### `A[i]` and `*(A + i)` are the same
+
+```c
+#include <stdio.h>
+
+int main(void) {
+  int A[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+  for (int i = 0; i < 3; i++) {
+    printf("A[%d] = %d\n", i, A[i]);
+    printf("*(A+%d) = %d\n", i, *(A + i));
+  }
+  return 0;
+}
+```
+
+Output:
+
+```text
+A[0] = 1
+*(A+0) = 1
+A[1] = 2
+*(A+1) = 2
+A[2] = 3
+*(A+2) = 3
+```
+
+(The lecture prints all ten.) In the same way, `&A[i]` and `A + i` are the same address. The compiler will most likely produce identical machine code for both forms.
+
+**Why did an address come out negative?** When the lecture prints these addresses with `%d`, some runs show numbers such as −1614277584. Addresses are never negative. `%d` takes only the lower 32 of the 64 bits and reads them as a signed number, and if the top one of those bits is 1, the result is negative ([2.2](#22-negative-number-and-hexadecimal-representation)).
+
+**Warnings.** The compiler warns about this use of `%d`. The lecturer's advice: an *error* stops you, but a *warning* lets the program run and may well mean that the result is wrong. Do not get used to ignoring warnings. Understand each one and remove its cause.
+
+#### Reading integers one byte at a time
+
+```c
+#include <stdio.h>
+
+int main(void) {
+  int A[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+  char *B = (char *)A;
+  for (int i = 0; i < 12; i++) {
+    printf("B[%d] = %d\n", i, B[i]);
+  }
+  return 0;
+}
+```
+
+Output:
+
+```text
+B[0] = 1
+B[1] = 0
+B[2] = 0
+B[3] = 0
+B[4] = 2
+B[5] = 0
+B[6] = 0
+B[7] = 0
+B[8] = 3
+B[9] = 0
+B[10] = 0
+B[11] = 0
+```
+
+(The lecture prints all 40 bytes.) `A[0]` is 1, which is `0x00000001`. On a little-endian machine the least significant byte, `01`, comes first ([6.2](#62-endianness)). `B[4]` is the first byte of `A[1]`, and so on.
+
+#### Going past the ends
+
+The lecture declares
+
+```c
+int A[4] = {1, 2, 3, 4};
+int B[4] = {5, 6, 7, 8};
+```
+
+and prints the addresses. The last four digits in one run were:
+
+| Address | 2080 | 2084 | 2088 | 2092 | 2096 | 2100 | 2104 | 2108 |
+|---|---|---|---|---|---|---|---|---|
+| Element | B[0] | B[1] | B[2] | B[3] | A[0] | A[1] | A[2] | A[3] |
+| Value | 5 | 6 | 7 | 8 | 1 | 2 | 3 | 4 |
+
+`A` was declared first and was placed higher. `B` was placed 16 bytes below it. Inside each array the addresses still go **up**.
+
+Then the program reads outside both arrays:
+
+| Expression | Goes to | Result in the lecture |
+|---|---|---|
+| `B[4]` to `B[7]` | A[0] to A[3] | 1, 2, 3, 4 |
+| `A[-4]` to `A[-1]` | B[0] to B[3] | 5, 6, 7, 8 |
+| `A[4]`, `A[5]` | Unknown memory above `A` | 0, 0 |
+| `A[6]`, `A[7]` | Unknown memory | Strange numbers, different on each run |
+| `B[-4]` to `B[-1]` | Unknown memory below `B` | Junk values |
+
+<!-- visual: the eight boxes of B and A in a row; move an index from -4 to 7 and see which box B[i] or A[i] reads -->
+
+No error message appears. The 0 in `A[4]` looks harmless, but nothing guarantees it.
+
+> **Exam Trap:** `B[4]` giving 1 is an accident of this compiler and machine. Another one may place the arrays differently. *(Added)* Reading outside an array is *undefined behaviour* in C, so even a crash is allowed.
+
+### 7.5 Strings in C
+
+Lectures: [7.5 Strings in C](https://www.youtube.com/watch?v=cWRpV52eDw8)
+
+C has no special type for text. A **string** is an array of characters ([7.1](#71-introduction-to-arrays---part-i)), usually one byte each ([2.4](#24-character-representation-and-encoding)).
+
+#### Where does a string end?
+
+Strings have different lengths, so the end must be marked. C puts a byte with the value **0**, the **null character** `'\0'`, after the last character. Such strings are called **null-terminated**.
+
+`"Hello"` therefore takes 6 bytes:
+
+| H | e | l | l | o | \0 |
+|---|---|---|---|---|---|
+| `48` | `65` | `6C` | `6C` | `6F` | `00` |
+
+> **Exam Trap:** The null character is the *number* 0. The character `'0'` is something else, with the code 48 (`0x30`).
+
+**Escape codes.** Some characters cannot be typed or seen, so C writes them with a backslash. Each of these is **one** character:
+
+| Code | Meaning |
+|---|---|
+| `\n` | New line |
+| `\t` | Tab |
+| `\0` | Null character |
+
+The names *line feed* (LF) and *carriage return* (CR) come from typewriters: one moves the paper up a line, and the other returns to the start of the line. Files made on different systems end their lines with LF or with CR LF.
+
+#### Three ways to declare a string
+
+```c
+char s1[100];                 // 100 bytes, no value yet
+char *s2 = "Hello";           // a pointer to text stored elsewhere
+char s3[] = "Goodbye C!";     // an array, just long enough
+```
+
+(The slide writes the first as `char[100] s1`. That is not valid C; the brackets go after the name.)
+
+The lecture's program compares three strings:
+
+```c
+#include <stdio.h>
+
+int main(void) {
+  char *s1 = "Hello world 1\n";
+  char s2[] = "Hello world 2\n";
+  char s3[10] = "Hello world 3\n";    // too long: compiler warning
+  printf("%zu %zu %zu\n", sizeof(s1), sizeof(s2), sizeof(s3));
+  return 0;
+}
+```
+
+Output:
+
+```text
+8 15 10
+```
+
+| String | What `sizeof` measures | Result |
+|---|---|---|
+| `s1` | A **pointer** | 8 bytes on a 64-bit machine, however long the text is |
+| `s2` | An array sized by the compiler | 11 letters and space + a space + `2` + `\n` + `\0` = 15 |
+| `s3` | An array of the stated size | 10 |
+
+> **Critical Distinction:** A pointer and an array can be used in much the same way. `s1[0]` and `s2[0]` both work. But `sizeof` shows that `s1` is only an address, while `s2` is the storage itself.
+
+*(Added)* The compiler copies only the first 10 characters into `s3`, with no room for the `\0`.
+
+#### A string without an end
+
+`printf` with **`%s`** prints characters until it meets a 0 byte. Printing `s3`:
+
+- One run showed `Hello worl` followed by strange characters. `printf` had gone past the array and printed whatever came next.
+- Later runs showed a clean `Hello worl`. By luck, the next byte in memory was 0.
+
+`s3` holds `H e l l o (space) w o r l`, exactly 10 characters. If no 0 byte were nearby, `printf` would carry on for a long time.
+
+Printing each byte in hex and as a character shows this clearly. For `s1`, byte 13 is `0A` (the new line) and byte 14 is `00`.
+
+#### Changing a string
+
+```c
+#include <stdio.h>
+
+int main(void) {
+  char s2[] = "Hello world 2";
+  s2[0] = 'Y';
+  printf("S2: %s\n", s2);
+  return 0;
+}
+```
+
+Output:
+
+```text
+S2: Yello world 2
+```
+
+This works because `s2` is an array and holds its own copy. In the lecture, the same change through the pointer `s1` had no effect, and there was no error message.
+
+> **Correction:** The lecture calls this a quirk of the compiler. The C standard is clear that a string written in quotes must not be changed through a pointer. The result is *undefined behaviour*. On many systems the program stops with a segmentation fault. If text must change, declare an **array**. If it must not, write `const char *s1 = "…";` and the compiler will catch mistakes.
+
+#### Why this is a security problem
+
+Most programs are used by people who did not write them. Someone may enter a text that is far too long on purpose, to crash the program or to make it reveal secrets. C's strings make this possible because bounds are not checked and a missing 0 byte is not noticed. Many well-known security holes have this cause, and newer languages were designed to avoid it.
+
+### 7.6 String Functions
+
+Lectures: [7.6 String Functions](https://www.youtube.com/watch?v=omXPrhA9CQI)
+
+Strings are arrays that end in a 0 byte ([7.5](#75-strings-in-c)). C cannot copy or compare arrays with `=` and `==`, so the standard library has functions for it. They are declared in `<string.h>`.
+
+| Function | What it does |
+|---|---|
+| `strlen(s)` | Counts the characters before the `\0` |
+| `strcpy(to, from)` | Copies `from` over the start of `to`, with the `\0` |
+| `strcat(to, from)` | Adds `from` at the end of `to` (**concatenates**) |
+| `strcmp(a, b)` | Compares. **0 means equal** |
+
+All of them trust the `\0`. If it is missing, they run past the end of the array. Most have a safer version that also takes a maximum length, such as `strnlen`, `strncpy`, `strncat` and `strncmp`.
+
+> **Note:** *(Added)* The "n" versions need care. `strncpy` does not add a `\0` if the text fills the space. None of the copying functions checks whether the destination is large enough, so you must.
+
+#### Length
+
+```c
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+  char s[50] = "Hello world";
+  printf("String: '%s' - Size: %zu, length: %zu\n", s, sizeof(s), strlen(s));
+
+  s[5] = 0;
+  printf("String: '%s' - Size: %zu, length: %zu\n", s, sizeof(s), strlen(s));
+
+  printf("Remaining: '%s' - len: %zu\n", &s[6], strlen(&s[6]));
+  return 0;
+}
+```
+
+Output:
+
+```text
+String: 'Hello world' - Size: 50, length: 11
+String: 'Hello' - Size: 50, length: 5
+Remaining: 'world' - len: 5
+```
+
+- **Size** is the space reserved. **Length** is the text now in it. "Hello world" has length 11 but *uses* 12 bytes, because of the `\0`.
+- Writing 0 over the space at `s[5]` cuts the string short. "world" is still in memory.
+- `&s[6]` is the address of the `w`. Any address of a character can be treated as the start of a string.
+
+<!-- visual: the boxes of "Hello world" with the end marker; put a 0 in any box and see what strlen and %s give -->
+
+#### Copying, comparing and joining
+
+```c
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+  char s1[100], s2[100];
+
+  strcpy(s1, "Hello there");
+  printf("S1 = '%s'\n", s1);
+
+  strcpy(s2, s1);
+  printf("Equality check: %d\n", strcmp(s1, s2));
+
+  s2[0] = 'Y';
+  printf("Equal now? %s\n", strcmp(s1, s2) == 0 ? "yes" : "no");
+
+  strcat(s2, "This is something new. ");
+  printf("S2 = '%s' - len %zu\n", s2, strlen(s2));
+
+  strcpy(s2, "This is something new. ");
+  printf("S2 = '%s' - len %zu\n", s2, strlen(s2));
+  return 0;
+}
+```
+
+Output:
+
+```text
+S1 = 'Hello there'
+Equality check: 0
+Equal now? no
+S2 = 'Yello thereThis is something new. ' - len 34
+S2 = 'This is something new. ' - len 23
+```
+
+- `s1 = "Hello there";` is an **error** after the declaration: *array type 'char[100]' is not assignable*. Use `strcpy`.
+- `strcat` starts writing on the old `\0`. It adds no space between the two texts.
+- `strcpy` starts again from the beginning and replaces what was there.
+
+> **Exam Trap:** `strcmp` returns 0 when the strings are **equal**, and 0 counts as *false*. So `if (strcmp(a, b))` is true when they **differ**. Write `strcmp(a, b) == 0`.
+
+*(Added)* If the strings differ, the result is negative when `a` comes first in character-code order and positive when `b` does. The lecture's second comparison gave −17, which is `'H'` (72) − `'Y'` (89). Do not rely on the exact number.
+
+#### Beyond ASCII
+
+8 bits are not enough for the world's scripts, so **Unicode** gives every character a number, which may take several bytes to store ([2.4](#24-character-representation-and-encoding)).
+
+**As an ordinary string**
+
+```c
+char cs[] = "नमस्ते India";
+printf("String = '%s'\n", cs);
+```
+
+This prints correctly. C just passes the bytes on, and the console draws them. The editor and the console may draw joined letters slightly differently.
+
+**As a wide string.** A **wide character** (`wchar_t`) uses the same number of bytes for every character. The `L` before the quotes marks a wide string:
+
+```c
+#include <stdio.h>
+#include <string.h>
+#include <wchar.h>
+
+int main(void) {
+  wchar_t s[] = L"नमस्ते India";
+  char *ss = (char *)s;
+  printf("strlen of string: %zu\n", strlen(ss));
+  printf("wcslen of string: %zu\n", wcslen(s));
+  printf("Size of string: %zu\n", sizeof(s));
+  return 0;
+}
+```
+
+Output:
+
+```text
+strlen of string: 2
+wcslen of string: 12
+Size of string: 52
+```
+
+| Result | Why |
+|---|---|
+| `strlen` gives **2** (wrong) | The first character is stored as the bytes `28 09 00 00`. `strlen` stops at the first 0 byte |
+| `wcslen` gives **12** | 6 codes for नमस्ते, 1 space and 5 letters |
+| `sizeof` gives **52** | 12 characters + 1 wide null character = 13, times 4 bytes |
+
+The six codes are `0928` (न), `092E` (म), `0938` (स), `094D` (the sign that joins स to त), `0924` (त) and `0947` (the vowel sign े). So what looks like four letters is six codes.
+
+ASCII letters take 4 bytes here as well: `I` is `49 00 00 00`.
+
+A character can also be written by its code: `"\U00000928"` prints न. After `\U` come eight hex digits. *(Added)* `\u` takes four.
+
+> **Note:** *(Added)* `wchar_t` has 4 bytes on Linux and macOS, but only 2 on Windows.
+
+Full Unicode handling depends on the operating system and on libraries, and is beyond this course.
+
+### Week 7 check
+
+1. `double D[8];` starts at address 1000. What is the address of `D[5]`? Which is the last valid element? *([7.1](#71-introduction-to-arrays---part-i))*
+2. List all elements of `int A[6] = {4, [3]=9, 1};`. *([7.1](#71-introduction-to-arrays---part-i))*
+3. How do you find the number of elements in an array with `sizeof`? *([7.2](#72-introduction-to-arrays---part-ii))*
+4. Why does a local array of 10 million integers compile but crash when run? *([7.2](#72-introduction-to-arrays---part-ii))*
+5. Rewrite `A[3]` with pointer arithmetic. How many bytes does the pointer move if `A` is an array of `short`? *([7.3](#73-pointer-arithmetic))*
+6. Why is reading `A[25]` in an array of 10 dangerous, even if the program does not crash? *([7.3](#73-pointer-arithmetic), [7.4](#74-examples-of-pointer-arithmetic))*
+7. What are `sizeof` and `strlen` for `char s[20] = "cat";`? How many bytes does the text use? *([7.5](#75-strings-in-c), [7.6](#76-string-functions))*
+8. What is the difference between `char *s = "Hi";` and `char s[] = "Hi";`? *([7.5](#75-strings-in-c))*
+9. Why does `strlen` give 2 for the wide string? *([7.6](#76-string-functions))*
 
 ---

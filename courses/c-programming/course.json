@@ -299,7 +299,8 @@
       "label": "7.1",
       "title": "Introduction to Arrays - Part I",
       "url": "https://www.youtube.com/watch?v=QeEHp8Xe8vI",
-      "status": null
+      "page": "7.1",
+      "status": "done"
     },
     {
       "order": 34,
@@ -307,7 +308,8 @@
       "label": "7.2",
       "title": "Introduction to Arrays - Part II",
       "url": "https://www.youtube.com/watch?v=89JZIMiGkE0",
-      "status": null
+      "page": "7.2",
+      "status": "done"
     },
     {
       "order": 35,
@@ -315,7 +317,8 @@
       "label": "7.3",
       "title": "Pointer Arithmetic",
       "url": "https://www.youtube.com/watch?v=gTw8n8VARU0",
-      "status": null
+      "page": "7.3",
+      "status": "done"
     },
     {
       "order": 36,
@@ -323,7 +326,8 @@
       "label": "7.4",
       "title": "Examples of Pointer Arithmetic",
       "url": "https://www.youtube.com/watch?v=VOAnRvqHXuw",
-      "status": null
+      "page": "7.4",
+      "status": "done"
     },
     {
       "order": 37,
@@ -331,7 +335,8 @@
       "label": "7.5",
       "title": "Strings in C",
       "url": "https://www.youtube.com/watch?v=cWRpV52eDw8",
-      "status": null
+      "page": "7.5",
+      "status": "done"
     },
     {
       "order": 38,
@@ -339,7 +344,8 @@
       "label": "7.6",
       "title": "String Functions",
       "url": "https://www.youtube.com/watch?v=omXPrhA9CQI",
-      "status": null
+      "page": "7.6",
+      "status": "done"
     },
     {
       "order": 39,
