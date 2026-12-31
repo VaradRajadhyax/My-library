@@ -1,0 +1,489 @@
+{
+  "slug": "c-programming",
+  "title": "Introduction to C Programming",
+  "instructor": null,
+  "playlistTitle": "Introduction to C Programming",
+  "status": "listed",
+  "videos": [
+    {
+      "order": 1,
+      "week": 1,
+      "label": "1.1",
+      "title": "How a Computer works",
+      "url": "https://www.youtube.com/watch?v=9wqvDPfjGvo",
+      "status": null
+    },
+    {
+      "order": 2,
+      "week": 1,
+      "label": "1.2",
+      "title": "Generalized Memory and Computations",
+      "url": "https://www.youtube.com/watch?v=hdtqc7-0l4U",
+      "status": null
+    },
+    {
+      "order": 3,
+      "week": 1,
+      "label": "1.3",
+      "title": "Split Memory Architecture",
+      "url": "https://www.youtube.com/watch?v=RLcZ_YHLw74",
+      "status": null
+    },
+    {
+      "order": 4,
+      "week": 1,
+      "label": "1.4",
+      "title": "Loops, Conditions & Branches",
+      "url": "https://www.youtube.com/watch?v=NMpHjyxbxPE",
+      "status": null
+    },
+    {
+      "order": 5,
+      "week": 1,
+      "label": "1.5",
+      "title": "Communication between Computer Memory and Outside World",
+      "url": "https://www.youtube.com/watch?v=CSbL-EQwUM8",
+      "status": null
+    },
+    {
+      "order": 6,
+      "week": 1,
+      "label": "1.6",
+      "title": "What is Programming?",
+      "url": "https://www.youtube.com/watch?v=1rF20ho8XaU",
+      "status": null
+    },
+    {
+      "order": 7,
+      "week": 1,
+      "label": "1.7",
+      "title": "Introduction to C Language",
+      "url": "https://www.youtube.com/watch?v=SpE0zpWZp2w",
+      "status": null
+    },
+    {
+      "order": 8,
+      "week": 2,
+      "label": "2.1",
+      "title": "Number Representation in a Computer",
+      "url": "https://www.youtube.com/watch?v=tDPXMnXrq-c",
+      "status": null
+    },
+    {
+      "order": 9,
+      "week": 2,
+      "label": "2.2",
+      "title": "Negative Number and Hexadecimal Representation",
+      "url": "https://www.youtube.com/watch?v=93WWfR_9zJs",
+      "status": null
+    },
+    {
+      "order": 10,
+      "week": 2,
+      "label": "2.3",
+      "title": "Floating Point Representation",
+      "url": "https://www.youtube.com/watch?v=ubaynZnDMA8",
+      "status": null
+    },
+    {
+      "order": 11,
+      "week": 2,
+      "label": "2.4",
+      "title": "Character Representation and Encoding",
+      "url": "https://www.youtube.com/watch?v=w2MiuRz960E",
+      "status": null
+    },
+    {
+      "order": 12,
+      "week": 2,
+      "label": "2.5",
+      "title": "Instructions Encoding",
+      "url": "https://www.youtube.com/watch?v=dbSztDmtCEQ",
+      "status": null
+    },
+    {
+      "order": 13,
+      "week": 2,
+      "label": "2.6",
+      "title": "Program Compilation",
+      "url": "https://www.youtube.com/watch?v=kXRAgDAvQOk",
+      "status": null
+    },
+    {
+      "order": 14,
+      "week": 2,
+      "label": "2.7",
+      "title": "Role of Operating System in a Computer",
+      "url": "https://www.youtube.com/watch?v=uWRDJjtKsnA",
+      "status": null
+    },
+    {
+      "order": 15,
+      "week": 3,
+      "label": "3.1",
+      "title": "Writing First C Program",
+      "url": "https://www.youtube.com/watch?v=m7d2z6FJ2tk",
+      "status": null
+    },
+    {
+      "order": 16,
+      "week": 3,
+      "label": "3.2",
+      "title": "Structure of a C program",
+      "url": "https://www.youtube.com/watch?v=7sXNH0lZsMU",
+      "status": null
+    },
+    {
+      "order": 17,
+      "week": 3,
+      "label": "3.3",
+      "title": "Variables in C",
+      "url": "https://www.youtube.com/watch?v=2MCz0tuGtpI",
+      "status": null
+    },
+    {
+      "order": 18,
+      "week": 3,
+      "label": "3.4",
+      "title": "Operators in C",
+      "url": "https://www.youtube.com/watch?v=uC-LSJnjt7g",
+      "status": null
+    },
+    {
+      "order": 19,
+      "week": 4,
+      "label": "4.1",
+      "title": "Structured Programming",
+      "url": "https://www.youtube.com/watch?v=7JG8FHBsfvs",
+      "status": null
+    },
+    {
+      "order": 20,
+      "week": 4,
+      "label": "4.2",
+      "title": "Introduction to Control Flow in C",
+      "url": "https://www.youtube.com/watch?v=Le3kXqlKG0o",
+      "status": null
+    },
+    {
+      "order": 21,
+      "week": 4,
+      "label": "4.3",
+      "title": "Control Flow in C - Examples",
+      "url": "https://www.youtube.com/watch?v=FYhBZ2D7_FI",
+      "status": null
+    },
+    {
+      "order": 22,
+      "week": 4,
+      "label": "4.4",
+      "title": "Loops in C",
+      "url": "https://www.youtube.com/watch?v=aMdnav33Jns",
+      "status": null
+    },
+    {
+      "order": 23,
+      "week": 5,
+      "label": "5.1",
+      "title": "Why Functions?",
+      "url": "https://www.youtube.com/watch?v=oDQ_DJku0iU",
+      "status": null
+    },
+    {
+      "order": 24,
+      "week": 5,
+      "label": "5.2",
+      "title": "Functions in C",
+      "url": "https://www.youtube.com/watch?v=tkNOz7RY81w",
+      "status": null
+    },
+    {
+      "order": 25,
+      "week": 5,
+      "label": "5.3",
+      "title": "What is a Runtime",
+      "url": "https://www.youtube.com/watch?v=_F60bmId1RA",
+      "status": null
+    },
+    {
+      "order": 26,
+      "week": 5,
+      "label": "5.4",
+      "title": "Recursion",
+      "url": "https://www.youtube.com/watch?v=zijXoNIQbpY",
+      "status": null
+    },
+    {
+      "order": 27,
+      "week": 5,
+      "label": "5.5",
+      "title": "Scopes in C",
+      "url": "https://www.youtube.com/watch?v=D9JiFNNNSMg",
+      "status": null
+    },
+    {
+      "order": 28,
+      "week": 6,
+      "label": "6.1",
+      "title": "Introduction to Pointers",
+      "url": "https://www.youtube.com/watch?v=XZXJfnwQi30",
+      "status": null
+    },
+    {
+      "order": 29,
+      "week": 6,
+      "label": "6.2",
+      "title": "Endianness",
+      "url": "https://www.youtube.com/watch?v=ZWI4ha4JqTw",
+      "status": null
+    },
+    {
+      "order": 30,
+      "week": 6,
+      "label": "6.3",
+      "title": "Alignment",
+      "url": "https://www.youtube.com/watch?v=95tBsqFTZys",
+      "status": null
+    },
+    {
+      "order": 31,
+      "week": 6,
+      "label": "6.4",
+      "title": "Pointers & Variables",
+      "url": "https://www.youtube.com/watch?v=wqAkkwLRy80",
+      "status": null
+    },
+    {
+      "order": 32,
+      "week": 6,
+      "label": "6.5",
+      "title": "Compiler Optimizations",
+      "url": "https://www.youtube.com/watch?v=SLyTtM7rEDA",
+      "status": null
+    },
+    {
+      "order": 33,
+      "week": 7,
+      "label": "7.1",
+      "title": "Introduction to Arrays - Part I",
+      "url": "https://www.youtube.com/watch?v=QeEHp8Xe8vI",
+      "status": null
+    },
+    {
+      "order": 34,
+      "week": 7,
+      "label": "7.2",
+      "title": "Introduction to Arrays - Part II",
+      "url": "https://www.youtube.com/watch?v=89JZIMiGkE0",
+      "status": null
+    },
+    {
+      "order": 35,
+      "week": 7,
+      "label": "7.3",
+      "title": "Pointer Arithmetic",
+      "url": "https://www.youtube.com/watch?v=gTw8n8VARU0",
+      "status": null
+    },
+    {
+      "order": 36,
+      "week": 7,
+      "label": "7.4",
+      "title": "Examples of Pointer Arithmetic",
+      "url": "https://www.youtube.com/watch?v=VOAnRvqHXuw",
+      "status": null
+    },
+    {
+      "order": 37,
+      "week": 7,
+      "label": "7.5",
+      "title": "Strings in C",
+      "url": "https://www.youtube.com/watch?v=cWRpV52eDw8",
+      "status": null
+    },
+    {
+      "order": 38,
+      "week": 7,
+      "label": "7.6",
+      "title": "String Functions",
+      "url": "https://www.youtube.com/watch?v=omXPrhA9CQI",
+      "status": null
+    },
+    {
+      "order": 39,
+      "week": 8,
+      "label": "8.1",
+      "title": "Introduction to Struct in C",
+      "url": "https://www.youtube.com/watch?v=iC3-KAzHdcA",
+      "status": null
+    },
+    {
+      "order": 40,
+      "week": 8,
+      "label": "8.2",
+      "title": "Examples of Struct - I",
+      "url": "https://www.youtube.com/watch?v=5pUSWyZwk3k",
+      "status": null
+    },
+    {
+      "order": 41,
+      "week": 8,
+      "label": "8.3",
+      "title": "Examples of Struct - II",
+      "url": "https://www.youtube.com/watch?v=ftPM3sMTsio",
+      "status": null
+    },
+    {
+      "order": 42,
+      "week": 8,
+      "label": "8.4",
+      "title": "Typedef in C",
+      "url": "https://www.youtube.com/watch?v=OUqwsQxciFk",
+      "status": null
+    },
+    {
+      "order": 43,
+      "week": 8,
+      "label": "8.5",
+      "title": "Union in C",
+      "url": "https://www.youtube.com/watch?v=ezY1rQph94I",
+      "status": null
+    },
+    {
+      "order": 44,
+      "week": 8,
+      "label": "8.6",
+      "title": "Enum in C",
+      "url": "https://www.youtube.com/watch?v=t0PNLfaQOw8",
+      "status": null
+    },
+    {
+      "order": 45,
+      "week": 9,
+      "label": "9.1",
+      "title": "Heap and Stack Frames",
+      "url": "https://www.youtube.com/watch?v=ruHSOURbGiM",
+      "status": null
+    },
+    {
+      "order": 46,
+      "week": 9,
+      "label": "9.2",
+      "title": "Dynamic Memory Allocation in C",
+      "url": "https://www.youtube.com/watch?v=eUSzDTn3dVw",
+      "status": null
+    },
+    {
+      "order": 47,
+      "week": 9,
+      "label": "9.3",
+      "title": "Examples of Dynamic Memory Allocation - I",
+      "url": "https://www.youtube.com/watch?v=tSxaHyukmIU",
+      "status": null
+    },
+    {
+      "order": 48,
+      "week": 9,
+      "label": "9.4",
+      "title": "Examples of Dynamic Memory Allocation - II",
+      "url": "https://www.youtube.com/watch?v=9COFiApM42U",
+      "status": null
+    },
+    {
+      "order": 49,
+      "week": 9,
+      "label": "9.5",
+      "title": "Multidimensional Arrays in C",
+      "url": "https://www.youtube.com/watch?v=C19W3F-p6YY",
+      "status": null
+    },
+    {
+      "order": 50,
+      "week": 10,
+      "label": "10.1",
+      "title": "Introduction to File Handling in C",
+      "url": "https://www.youtube.com/watch?v=irn29Wp1-I4",
+      "status": null
+    },
+    {
+      "order": 51,
+      "week": 10,
+      "label": "10.2",
+      "title": "File Handling in Text Mode - I",
+      "url": "https://www.youtube.com/watch?v=Amxdt5PX0DM",
+      "status": null
+    },
+    {
+      "order": 52,
+      "week": 10,
+      "label": "10.3",
+      "title": "File Handling in Text Mode - II",
+      "url": "https://www.youtube.com/watch?v=Ml9CmSF75Rk",
+      "status": null
+    },
+    {
+      "order": 53,
+      "week": 10,
+      "label": "10.4",
+      "title": "File Handling in Binary Mode",
+      "url": "https://www.youtube.com/watch?v=duMTAG3dj88",
+      "status": null
+    },
+    {
+      "order": 54,
+      "week": 10,
+      "label": "10.5",
+      "title": "Bit Manipulation",
+      "url": "https://www.youtube.com/watch?v=L04QHh3o92A",
+      "status": null
+    },
+    {
+      "order": 55,
+      "week": 11,
+      "label": "11.1",
+      "title": "Introduction to Macros in C",
+      "url": "https://www.youtube.com/watch?v=uzPDh6dfkxs",
+      "status": null
+    },
+    {
+      "order": 56,
+      "week": 11,
+      "label": "11.2",
+      "title": "Examples of Macros - I",
+      "url": "https://www.youtube.com/watch?v=PyNb6l2d1LM",
+      "status": null
+    },
+    {
+      "order": 57,
+      "week": 11,
+      "label": "11.3",
+      "title": "Examples of Macros - II",
+      "url": "https://www.youtube.com/watch?v=8OMrDwJ6o-M",
+      "status": null
+    },
+    {
+      "order": 58,
+      "week": 11,
+      "label": "11.4",
+      "title": "Include File in C",
+      "url": "https://www.youtube.com/watch?v=5bSpysATt10",
+      "status": null
+    },
+    {
+      "order": 59,
+      "week": 11,
+      "label": "11.5",
+      "title": "Multifile Projects in C",
+      "url": "https://www.youtube.com/watch?v=SzJpousu_c0",
+      "status": null
+    },
+    {
+      "order": 60,
+      "week": 11,
+      "label": "11.6",
+      "title": "Compilation Process of C Programs",
+      "url": "https://www.youtube.com/watch?v=d3rhPqci9zo",
+      "status": null
+    }
+  ]
+}
