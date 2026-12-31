@@ -11,6 +11,7 @@
       "label": "1.1",
       "title": "How a Computer works",
       "url": "https://www.youtube.com/watch?v=9wqvDPfjGvo",
+      "page": "1.1",
       "status": "done"
     },
     {
@@ -19,6 +20,7 @@
       "label": "1.2",
       "title": "Generalized Memory and Computations",
       "url": "https://www.youtube.com/watch?v=hdtqc7-0l4U",
+      "page": "1.2",
       "status": "done"
     },
     {
@@ -27,6 +29,7 @@
       "label": "1.3",
       "title": "Split Memory Architecture",
       "url": "https://www.youtube.com/watch?v=RLcZ_YHLw74",
+      "page": "1.3",
       "status": "done"
     },
     {
@@ -35,6 +38,7 @@
       "label": "1.4",
       "title": "Loops, Conditions & Branches",
       "url": "https://www.youtube.com/watch?v=NMpHjyxbxPE",
+      "page": "1.4",
       "status": "done"
     },
     {
@@ -43,6 +47,7 @@
       "label": "1.5",
       "title": "Communication between Computer Memory and Outside World",
       "url": "https://www.youtube.com/watch?v=CSbL-EQwUM8",
+      "page": "1.5",
       "status": "done"
     },
     {
@@ -51,6 +56,7 @@
       "label": "1.6",
       "title": "What is Programming?",
       "url": "https://www.youtube.com/watch?v=1rF20ho8XaU",
+      "page": "1.6",
       "status": "done"
     },
     {
@@ -59,6 +65,7 @@
       "label": "1.7",
       "title": "Introduction to C Language",
       "url": "https://www.youtube.com/watch?v=SpE0zpWZp2w",
+      "page": "1.7",
       "status": "done"
     },
     {
@@ -67,6 +74,7 @@
       "label": "2.1",
       "title": "Number Representation in a Computer",
       "url": "https://www.youtube.com/watch?v=tDPXMnXrq-c",
+      "page": "2.1",
       "status": "done"
     },
     {
@@ -75,6 +83,7 @@
       "label": "2.2",
       "title": "Negative Number and Hexadecimal Representation",
       "url": "https://www.youtube.com/watch?v=93WWfR_9zJs",
+      "page": "2.2",
       "status": "done"
     },
     {
@@ -83,6 +92,7 @@
       "label": "2.3",
       "title": "Floating Point Representation",
       "url": "https://www.youtube.com/watch?v=ubaynZnDMA8",
+      "page": "2.3",
       "status": "done"
     },
     {
@@ -91,6 +101,7 @@
       "label": "2.4",
       "title": "Character Representation and Encoding",
       "url": "https://www.youtube.com/watch?v=w2MiuRz960E",
+      "page": "2.4",
       "status": "done"
     },
     {
@@ -99,6 +110,7 @@
       "label": "2.5",
       "title": "Instructions Encoding",
       "url": "https://www.youtube.com/watch?v=dbSztDmtCEQ",
+      "page": "2.5",
       "status": "done"
     },
     {
@@ -107,6 +119,7 @@
       "label": "2.6",
       "title": "Program Compilation",
       "url": "https://www.youtube.com/watch?v=kXRAgDAvQOk",
+      "page": "2.6",
       "status": "done"
     },
     {
@@ -115,6 +128,7 @@
       "label": "2.7",
       "title": "Role of Operating System in a Computer",
       "url": "https://www.youtube.com/watch?v=uWRDJjtKsnA",
+      "page": "2.7",
       "status": "done"
     },
     {
@@ -123,6 +137,7 @@
       "label": "3.1",
       "title": "Writing First C Program",
       "url": "https://www.youtube.com/watch?v=m7d2z6FJ2tk",
+      "page": "3.1",
       "status": "done"
     },
     {
@@ -131,6 +146,7 @@
       "label": "3.2",
       "title": "Structure of a C program",
       "url": "https://www.youtube.com/watch?v=7sXNH0lZsMU",
+      "page": "3.2",
       "status": "done"
     },
     {
@@ -139,6 +155,7 @@
       "label": "3.3",
       "title": "Variables in C",
       "url": "https://www.youtube.com/watch?v=2MCz0tuGtpI",
+      "page": "3.3",
       "status": "done"
     },
     {
@@ -147,6 +164,7 @@
       "label": "3.4",
       "title": "Operators in C",
       "url": "https://www.youtube.com/watch?v=uC-LSJnjt7g",
+      "page": "3.4",
       "status": "done"
     },
     {
@@ -155,6 +173,7 @@
       "label": "4.1",
       "title": "Structured Programming",
       "url": "https://www.youtube.com/watch?v=7JG8FHBsfvs",
+      "page": "4.1",
       "status": "done"
     },
     {
@@ -163,6 +182,7 @@
       "label": "4.2",
       "title": "Introduction to Control Flow in C",
       "url": "https://www.youtube.com/watch?v=Le3kXqlKG0o",
+      "page": "4.2",
       "status": "done"
     },
     {
@@ -171,6 +191,7 @@
       "label": "4.3",
       "title": "Control Flow in C - Examples",
       "url": "https://www.youtube.com/watch?v=FYhBZ2D7_FI",
+      "page": "4.3",
       "status": "done"
     },
     {
@@ -179,6 +200,7 @@
       "label": "4.4",
       "title": "Loops in C",
       "url": "https://www.youtube.com/watch?v=aMdnav33Jns",
+      "page": "4.4",
       "status": "done"
     },
     {

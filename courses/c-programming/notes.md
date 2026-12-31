@@ -10,20 +10,21 @@ The course teaches C by first explaining the machine that C runs on. The lecture
 
 ## How to use these notes
 
+- **One section per lecture.** Section 3.2 covers lecture 3.2. Each can be read on its own; its first lines say what it builds on.
 - **Exam Trap**: a point that is easy to mix up.
 - **Key Insight / Critical Distinction**: the idea to remember.
 - **Correction / Note**: the lecture's wording differs from standard usage, or has been overtaken by events. Both versions are given, so you can recognise the lecture's version in an exam.
 - **Week check**: questions to answer from memory. The section numbers show where the answers are.
-- Examples marked *(added)* are not from the lectures.
+- Material marked *(added)* is not from the lectures.
 
 ## Contents
 
 | Week | Topic |
 |---|---|
-| 1 | How a computer works, and why C |
-| 2 | Representing data and programs |
-| 3 | First C programs, variables and operators |
-| 4 | Structured programming and control flow |
+| 1 | [How a Computer Works, and Why C](#week-1-how-a-computer-works-and-why-c) |
+| 2 | [Representing Data and Programs](#week-2-representing-data-and-programs) |
+| 3 | [First C Programs, Variables and Operators](#week-3-first-c-programs-variables-and-operators) |
+| 4 | [Structured Programming and Control Flow](#week-4-structured-programming-and-control-flow) |
 
 ---
 
@@ -31,7 +32,13 @@ The course teaches C by first explaining the machine that C runs on. The lecture
 
 *Lectures: [1.1 How a Computer works](https://www.youtube.com/watch?v=9wqvDPfjGvo) · [1.2 Generalized Memory and Computations](https://www.youtube.com/watch?v=hdtqc7-0l4U) · [1.3 Split Memory Architecture](https://www.youtube.com/watch?v=RLcZ_YHLw74) · [1.4 Loops, Conditions & Branches](https://www.youtube.com/watch?v=NMpHjyxbxPE) · [1.5 Communication between Computer Memory and Outside World](https://www.youtube.com/watch?v=CSbL-EQwUM8) · [1.6 What is Programming?](https://www.youtube.com/watch?v=1rF20ho8XaU) · [1.7 Introduction to C Language](https://www.youtube.com/watch?v=SpE0zpWZp2w)*
 
-### 1.1 Starting point: a machine that adds
+### 1.1 How a Computer works
+
+Lectures: [1.1 How a Computer works](https://www.youtube.com/watch?v=9wqvDPfjGvo)
+
+This is the starting point of the course, so nothing is assumed except school arithmetic.
+
+#### A machine that adds
 
 A computer is, first of all, a machine for **computation**. During the Second World War, large calculations (missile guidance, nuclear physics) were done by hand by people, and those people were called *computers*. The machines were built to do their job faster.
 
@@ -48,7 +55,7 @@ The week builds a CPU up from the simplest task, adding two numbers. Two things 
 | **Operation** | The function performed | Addition |
 | **Result** | The output | S |
 
-### 1.2 Memory
+#### Memory
 
 To add two whole sequences pair by pair ($S_1 = A_1 + B_1$, $S_2 = A_2 + B_2$, …), one adder is enough. What is missing is a place to keep the values and hand them out one at a time. That place is **memory**.
 
@@ -67,7 +74,13 @@ To add two whole sequences pair by pair ($S_1 = A_1 + B_1$, $S_2 = A_2 + B_2$, �
 - *A filing cabinet*: better, because "third row, fourth column" works like an address.
 - *A shop's bag counter*: you hand over your bag, get a token, and the token gets the same bag back. The token is the address.
 
-### 1.3 From an adder to a stored-program computer
+<!-- visual: a memory drawn as numbered rows; choose an address, then read or write its word -->
+
+### 1.2 Generalized Memory and Computations
+
+Lectures: [1.2 Generalized Memory and Computations](https://www.youtube.com/watch?v=hdtqc7-0l4U)
+
+This builds on the adder and the memory of [1.1](#11-how-a-computer-works). The aim is to turn them into a machine that can follow a program.
 
 **Step 1: make the operation changeable.** Replace the fixed "+" by a general operation, *Op*:
 
@@ -97,11 +110,17 @@ Instructions can sit in the same memory because they are also just numbers. Give
 
 > **Key Insight:** A **stored-program computer** keeps the program and its data in the same memory. When the hardware meets a certain bit pattern as an instruction, its circuits carry out the matching operation. It does not "understand" anything.
 
-Mixing instructions and data at random would work, but it is hard to follow. In a typical layout the code is grouped together, the data is grouped together, and the remaining space is used by other programs and by peripherals (1.6).
+Mixing instructions and data at random would work, but it is hard to follow. In a typical layout the code is grouped together, the data is grouped together, and the remaining space is used by other programs and by peripherals ([1.5](#15-communication-between-computer-memory-and-outside-world)).
 
 Once A, B and S are all simply "data", a result can feed the next instruction: S1 can be an input to the next step, or can overwrite A1.
 
-### 1.4 Registers, load and store
+<!-- visual: one memory holding code, data and free space; an instruction is fetched, its operands are read, and the result is written back -->
+
+### 1.3 Split Memory Architecture
+
+Lectures: [1.3 Split Memory Architecture](https://www.youtube.com/watch?v=RLcZ_YHLw74)
+
+The stored-program computer of [1.2](#12-generalized-memory-and-computations) needs one large memory. This section explains why that is too slow on its own, and how registers solve the problem.
 
 Physics now gets in the way.
 
@@ -137,7 +156,13 @@ A machine with 4 GB of memory can hold about 4 billion 8-bit values, against rou
 
 C usually hides the difference between memory and registers, but it is close enough to the hardware that you may sometimes need to know it.
 
-### 1.5 Control flow: loops, conditions and branches
+<!-- visual: load A, load B, add, store S, moving values between memory, registers and the ALU -->
+
+### 1.4 Loops, Conditions & Branches
+
+Lectures: [1.4 Loops, Conditions & Branches](https://www.youtube.com/watch?v=NMpHjyxbxPE)
+
+So far the ALU, registers and memory ([1.3](#13-split-memory-architecture)) carry out instructions in order. This section lets the machine repeat steps and make choices.
 
 A program is a sequence of steps. The CPU keeps its place with the **program counter (PC)**, which holds the position of the next instruction and normally moves on by one after each step.
 
@@ -174,7 +199,13 @@ A loop is one use of a branch. Any condition can trigger a jump to any instructi
 
 A computer looks clever only because it does very simple things extremely fast, on a scale of nanoseconds, while human thought takes milliseconds or more.
 
-### 1.6 Talking to the outside world
+<!-- visual: the program counter stepping down a short program and jumping back until the loop counter reaches K -->
+
+### 1.5 Communication between Computer Memory and Outside World
+
+Lectures: [1.5 Communication between Computer Memory and Outside World](https://www.youtube.com/watch?v=CSbL-EQwUM8)
+
+The machine built in [1.1](#11-how-a-computer-works) to [1.4](#14-loops-conditions--branches) can compute, but it has no way to hear from us or to answer.
 
 The CPU computes and memory stores. How do key presses get in, and pictures and sound get out?
 
@@ -210,7 +241,11 @@ Run each program for 10 ms in turn, and a person (whose blink takes about 100 ms
 
 **On a real motherboard.** The board is a printed circuit board (PCB) whose traces join sockets and connectors. Most of what you see on an empty board is connectors, not working chips. It has a CPU socket, memory (DIMM) sockets, audio, keyboard, mouse and USB ports, and PCI slots for cards such as graphics cards. A graphics card does one kind of work faster than the CPU can.
 
-### 1.7 What programming is
+### 1.6 What is Programming?
+
+Lectures: [1.6 What is Programming?](https://www.youtube.com/watch?v=1rF20ho8XaU)
+
+This puts the pieces together: memory ([1.1](#11-how-a-computer-works)), registers ([1.3](#13-split-memory-architecture)) and branches ([1.4](#14-loops-conditions--branches)) are used to write two complete programs, before any C.
 
 **Programming** is giving the processor a sequence of instructions that solves a problem.
 
@@ -293,7 +328,15 @@ The numbers are in `M[0]` to `M[N-1]`. N may be a million and may not be known i
 
 Niklaus Wirth, the creator of Pascal, called his 1976 book *Algorithms + Data Structures = Programs*. The lecturer's point is that clear steps and clear data organisation matter more than clever syntax.
 
-### 1.8 Where C came from
+<!-- visual: step through the sum program with the values of r[0], r[1], r[2] and the current memory cell -->
+
+### 1.7 Introduction to C Language
+
+Lectures: [1.7 Introduction to C Language](https://www.youtube.com/watch?v=SpE0zpWZp2w)
+
+Writing programs step by step for one machine, as in [1.6](#16-what-is-programming), is tedious and ties them to that machine. C was made to solve this.
+
+#### Where C came from
 
 - **The people:** Ken Thompson and Dennis Ritchie at Bell Labs created the **Unix** operating system. Ritchie is credited with inventing C.
 - **The machine shown:** a PDP-7 minicomputer (PDP = Programmed Data Processor) made by Digital Equipment Corporation.
@@ -312,7 +355,7 @@ Linux and macOS both follow the Unix design. macOS descends from the BSD branch,
 
 > **Key Insight:** A new processor needs only a small amount of starting work before all existing C code can be compiled for it. That is why C is usually the first language, after assembly, on new hardware, and has been for about 50 years.
 
-### 1.9 The character of C
+#### The character of C
 
 | Property | Meaning | Consequence |
 |---|---|---|
@@ -337,14 +380,14 @@ C keeps gaining features, so check online sources by writing a small test progra
 
 ### Week 1 check
 
-1. What makes a computer a *stored-program* computer, and why can instructions sit in the same memory as data? *(1.3)*
-2. Why does a CPU have registers instead of working directly on a large memory? *(1.4)*
-3. Name the three classes of instruction, with an example of each. *(1.5)*
-4. How does a loop change the program counter? *(1.5)*
-5. You write 7 to an address and read back 21. Give a possible reason. *(1.6)*
-6. Write the steps that compute $(a + b)^2 / c$, using only two-input operations. *(1.7)*
-7. In the sum program, what goes wrong if step 6 tests `r[0] < N - 1`? *(1.7)*
-8. What is bootstrapping, and why did it help C to spread? *(1.8)*
+1. What makes a computer a *stored-program* computer, and why can instructions sit in the same memory as data? *([1.2](#12-generalized-memory-and-computations))*
+2. Why does a CPU have registers instead of working directly on a large memory? *([1.3](#13-split-memory-architecture))*
+3. Name the three classes of instruction, with an example of each. *([1.4](#14-loops-conditions--branches))*
+4. How does a loop change the program counter? *([1.4](#14-loops-conditions--branches))*
+5. You write 7 to an address and read back 21. Give a possible reason. *([1.5](#15-communication-between-computer-memory-and-outside-world))*
+6. Write the steps that compute $(a + b)^2 / c$, using only two-input operations. *([1.6](#16-what-is-programming))*
+7. In the sum program, what goes wrong if step 6 tests `r[0] < N - 1`? *([1.6](#16-what-is-programming))*
+8. What is bootstrapping, and why did it help C to spread? *([1.7](#17-introduction-to-c-language))*
 
 ---
 
@@ -352,7 +395,13 @@ C keeps gaining features, so check online sources by writing a small test progra
 
 *Lectures: [2.1 Number Representation in a Computer](https://www.youtube.com/watch?v=tDPXMnXrq-c) · [2.2 Negative Number and Hexadecimal Representation](https://www.youtube.com/watch?v=93WWfR_9zJs) · [2.3 Floating Point Representation](https://www.youtube.com/watch?v=ubaynZnDMA8) · [2.4 Character Representation and Encoding](https://www.youtube.com/watch?v=w2MiuRz960E) · [2.5 Instructions Encoding](https://www.youtube.com/watch?v=dbSztDmtCEQ) · [2.6 Program Compilation](https://www.youtube.com/watch?v=kXRAgDAvQOk) · [2.7 Role of Operating System in a Computer](https://www.youtube.com/watch?v=uWRDJjtKsnA)*
 
-### 2.1 Bits mean nothing without a convention
+### 2.1 Number Representation in a Computer
+
+Lectures: [2.1 Number Representation in a Computer](https://www.youtube.com/watch?v=tDPXMnXrq-c)
+
+Week 1 assumed that numbers can be held as bits ([1.1](#11-how-a-computer-works)). This section shows how.
+
+#### Bits mean nothing without a convention
 
 People use many symbols; a computer has two, 0 and 1. So `0110101110110001` could be one number, two numbers, some text or an instruction. The bits do not say which, and memory has no spaces or commas to show where one value ends.
 
@@ -360,7 +409,9 @@ The answer is a **convention**: an agreement about where a value starts, how man
 
 > **Key Insight:** The lecturer's phrase for the whole week is **interpretation through convention**. Memory holds only bits, and an agreed context turns them into numbers, text or programs.
 
-### 2.2 Whole numbers in binary
+#### Whole numbers in binary
+
+Integers come first, because everything else is built from them. The lecturer quotes the saying that God made the integers, and all else is the work of man.
 
 Decimal uses **place values** that are powers of 10:
 
@@ -398,7 +449,9 @@ $$0 \text{ to } 2^N - 1$$
 
 For 8 bits that is 0 to 255. Adding 1 to `11111111` gives `1 00000000` (256), which needs a ninth bit. The leftmost bit is the **most significant bit (MSB)** and the rightmost is the **least significant bit (LSB)**.
 
-### 2.3 Choosing a width
+<!-- visual: eight switches, one per bit, showing the place values and the decimal total -->
+
+#### Choosing a width
 
 If 5 used 3 bits, 27 used 5 and 956 used 10, nobody could tell where one number ends. So all numbers get the **same fixed width**. Which width is an **engineering trade-off**:
 
@@ -412,7 +465,13 @@ If 5 used 3 bits, 27 used 5 and 956 used 10, nobody could tell where one number 
 
 > **Exam Trap:** "An `int` is 32 bits" is a common convention, not a rule. The C standard only guarantees at least 16 bits. When the size matters, use the exact-width types that come later in the course.
 
-### 2.4 Negative numbers
+### 2.2 Negative Number and Hexadecimal Representation
+
+Lectures: [2.2 Negative Number and Hexadecimal Representation](https://www.youtube.com/watch?v=93WWfR_9zJs)
+
+This extends the binary numbers of [2.1](#21-number-representation-in-a-computer) to values below zero, then gives a shorter way to write any bit pattern.
+
+#### Negative numbers
 
 There is no minus sign in binary, so another convention is needed.
 
@@ -459,7 +518,9 @@ In general, $N$ bits of two's complement cover $-2^{N-1}$ to $2^{N-1} - 1$.
 
 > **Note:** A signed 32-bit `int` stops at 2,147,483,647, so 4 billion would not fit in one at all. An unsigned 32-bit value goes up to 4,294,967,295. In C, unsigned arithmetic wraps around in a defined way, while signed overflow is *undefined behaviour*: the language promises nothing about the result.
 
-### 2.5 Hexadecimal
+<!-- visual: a number circle for 4-bit two's complement, showing where adding 1 rolls over from +7 to -8 -->
+
+#### Hexadecimal
 
 Binary is hard for people to read, and converting it to decimal hides the bit pattern. **Hexadecimal** (base 16) solves this because $16 = 2^4$, so **one hex digit is exactly four bits**.
 
@@ -492,9 +553,13 @@ As 32-bit two's complement:
 | `0x80000000` | Most negative number |
 | `0xFFFFFFFF` | −1 |
 
-### 2.6 Real numbers
+### 2.3 Floating Point Representation
 
-Kronecker said that God made the integers and all else is the work of man. Real numbers such as π = 3.1415…, the speed of light ($3 \times 10^8$ m/s) and Boltzmann's constant ($1.38 \times 10^{-23}$ J/K) need a further convention.
+Lectures: [2.3 Floating Point Representation](https://www.youtube.com/watch?v=ubaynZnDMA8)
+
+Whole numbers are covered by [2.1](#21-number-representation-in-a-computer) and [2.2](#22-negative-number-and-hexadecimal-representation). Fractions, and very large or very small values, need another convention.
+
+Real numbers such as π = 3.1415…, the speed of light ($3 \times 10^8$ m/s) and Boltzmann's constant ($1.38 \times 10^{-23}$ J/K) need a further convention.
 
 One idea is to store the whole part and the fraction separately, but arithmetic then becomes awkward.
 
@@ -529,7 +594,13 @@ The scale is a power of 2, not of 10.
 
 Machine learning tolerates rough values, so it often uses half precision: fewer bits mean smaller and faster circuits.
 
-### 2.7 Characters
+<!-- visual: the 32 bits of a float with the sign, exponent and mantissa coloured; change the bits and see the value -->
+
+### 2.4 Character Representation and Encoding
+
+Lectures: [2.4 Character Representation and Encoding](https://www.youtube.com/watch?v=w2MiuRz960E)
+
+Numbers are encoded as bits by agreement ([2.1](#21-number-representation-in-a-computer)). Text works the same way.
 
 Text is stored by giving each character a number. This map is called a **character encoding**. Capital letters and digits make 36 symbols, small letters add 26, and punctuation brings the total to somewhere between 100 and 200, so 8 bits (256 values) are enough for English.
 
@@ -544,7 +615,11 @@ Text is stored by giving each character a number. This map is called a **charact
 
 In UTF-8 a byte may be a whole character or only part of one, so use the standard libraries instead of writing your own decoder, and save your files as UTF-8.
 
-### 2.8 Instructions are numbers too
+### 2.5 Instructions Encoding
+
+Lectures: [2.5 Instructions Encoding](https://www.youtube.com/watch?v=dbSztDmtCEQ)
+
+This returns to the idea that instructions are stored in memory as numbers ([1.2](#12-generalized-memory-and-computations)) and shows real encodings. It uses hexadecimal ([2.2](#22-negative-number-and-hexadecimal-representation)).
 
 Instructions can also be encoded as bits, which is what makes a stored program possible.
 
@@ -596,7 +671,11 @@ Result: `0000 0000 0000 0011 1010 0001 0000 0011` = **`0x0003A103`**.
 
 Nothing physical separates code from data. The boundary is a convention, and you can move it to suit the program.
 
-### 2.9 Compilation
+### 2.6 Program Compilation
+
+Lectures: [2.6 Program Compilation](https://www.youtube.com/watch?v=kXRAgDAvQOk)
+
+A processor runs only encoded instructions ([2.5](#25-instructions-encoding)), but people write text. A compiler connects the two.
 
 The lecture's example program:
 
@@ -632,7 +711,7 @@ flowchart LR
 
 > **Key Insight:** The compiler's output is **data and code at the same time**. It is data while the compiler writes it, and becomes a running program when the program counter is pointed at it.
 
-Who compiles the first compiler? In the worst case, a person translates it by hand (see bootstrapping, 1.8).
+Who compiles the first compiler? In the worst case, a person translates it by hand (see bootstrapping, [1.7](#17-introduction-to-c-language)).
 
 **Reading a disassembly.** The lecture shows the compiled program for RISC-V, with the C source beside it. The registers are written `x0`, `x1`, and so on. The part for `sum = sum + i`:
 
@@ -658,7 +737,11 @@ You will rarely write assembly, but it is worth being able to read it, above all
 3. **Code generation**: write the machine code.
 4. **Optimisation** (most compilers): make it faster or smaller, for example by using two instructions in place of three. This often depends on the CPU.
 
-### 2.10 The operating system
+### 2.7 Role of Operating System in a Computer
+
+Lectures: [2.7 Role of Operating System in a Computer](https://www.youtube.com/watch?v=uWRDJjtKsnA)
+
+A compiled program ([2.6](#26-program-compilation)) still has to get into memory and be started. That is one of the jobs of the operating system.
 
 Writing and running one program already needs many others: a file manager, a browser, a **code editor** and a compiler. (App, application and program all mean the same kind of thing. The lecturer advises against Windows Notepad for code, and the course uses Replit.)
 
@@ -686,15 +769,15 @@ The name comes from "pulling yourself up by your own bootstraps". Phones, laptop
 
 ### Week 2 check
 
-1. Why does the same pattern of bits have no meaning on its own? *(2.1)*
-2. Convert 100 to 8-bit binary and to hex. *(2.2, 2.5)*
-3. Write −5 in 8-bit two's complement. What range do 8 bits cover? *(2.4)*
-4. What decimal value is `0xFFFFFFFF` as an unsigned number, and as a 32-bit two's complement number? *(2.5)*
-5. How do fixed point and floating point differ? Name the three parts of a `float`. *(2.6)*
-6. What is the difference between Unicode and UTF-8? *(2.7)*
-7. Encode `addi r1, r0, 0` in 32 bits and give its hex value. *(2.8)*
-8. In what sense is a compiler's output both data and code? *(2.9)*
-9. List the steps from power-on to a running application. *(2.10)*
+1. Why does the same pattern of bits have no meaning on its own? *([2.1](#21-number-representation-in-a-computer))*
+2. Convert 100 to 8-bit binary and to hex. *([2.1](#21-number-representation-in-a-computer), [2.2](#22-negative-number-and-hexadecimal-representation))*
+3. Write −5 in 8-bit two's complement. What range do 8 bits cover? *([2.2](#22-negative-number-and-hexadecimal-representation))*
+4. What decimal value is `0xFFFFFFFF` as an unsigned number, and as a 32-bit two's complement number? *([2.2](#22-negative-number-and-hexadecimal-representation))*
+5. How do fixed point and floating point differ? Name the three parts of a `float`. *([2.3](#23-floating-point-representation))*
+6. What is the difference between Unicode and UTF-8? *([2.4](#24-character-representation-and-encoding))*
+7. Encode `addi r1, r0, 0` in 32 bits and give its hex value. *([2.5](#25-instructions-encoding))*
+8. In what sense is a compiler's output both data and code? *([2.6](#26-program-compilation))*
+9. List the steps from power-on to a running application. *([2.7](#27-role-of-operating-system-in-a-computer))*
 
 ---
 
@@ -702,7 +785,13 @@ The name comes from "pulling yourself up by your own bootstraps". Phones, laptop
 
 *Lectures: [3.1 Writing First C Program](https://www.youtube.com/watch?v=m7d2z6FJ2tk) · [3.2 Structure of a C program](https://www.youtube.com/watch?v=7sXNH0lZsMU) · [3.3 Variables in C](https://www.youtube.com/watch?v=2MCz0tuGtpI) · [3.4 Operators in C](https://www.youtube.com/watch?v=uC-LSJnjt7g)*
 
-### 3.1 From an idea to a running program
+### 3.1 Writing First C Program
+
+Lectures: [3.1 Writing First C Program](https://www.youtube.com/watch?v=m7d2z6FJ2tk)
+
+Weeks 1 and 2 explained the machine. This section goes from an idea to a first C program that runs. Compilation itself is explained in [2.6](#26-program-compilation).
+
+#### The steps, from idea to working program
 
 | Step | Question it answers | Tools |
 |---|---|---|
@@ -732,7 +821,7 @@ The course uses **Replit**, a website that gives you a small virtual computer wi
 
 > **Note:** The lecturer asks students not to use AI helpers (such as Ghostwriter, Copilot or ChatGPT) for this course's work, because they do not teach you to write code. He suggests them only after you can write the program yourself. Replit's screens have also changed since the recording.
 
-### 3.2 Hello World
+#### Hello World
 
 ```c
 #include <stdio.h>
@@ -765,7 +854,13 @@ In the shell, `ls` lists the files in a folder, `~` is your home folder, and `/`
 
 *(Added)* On your own computer with GCC installed, `gcc main.c -o main` followed by `./main` does the same.
 
-### 3.3 The parts of a C program
+### 3.2 Structure of a C program
+
+Lectures: [3.2 Structure of a C program](https://www.youtube.com/watch?v=7sXNH0lZsMU)
+
+Hello World ([3.1](#31-writing-first-c-program)) used only a few parts of C. This section names all the parts of a slightly larger program.
+
+#### The parts of a program, one by one
 
 ```c
 #include <stdio.h>
@@ -824,7 +919,7 @@ Sum = 42
 
 > **Exam Trap:** `N` is **not a variable**. The *preprocessor* replaces it with 10 before the compiler proper runs, so it cannot be changed while the program runs.
 
-**Statement or expression?** A statement *does* something and an expression *has a value*. In C the line is blurred. `sum = 0` is an expression with the value 0, and adding `;` makes it a statement. This fact causes the bug in 3.6.
+**Statement or expression?** A statement *does* something and an expression *has a value*. In C the line is blurred. `sum = 0` is an expression with the value 0, and adding `;` makes it a statement. This fact causes a famous bug ([3.3](#33-variables-in-c)).
 
 **Syntax and semantics**
 
@@ -836,7 +931,7 @@ Sum = 42
 
 C compilers sometimes give confusing messages. If the reported line looks fine, look for the mistake **earlier** in the file.
 
-### 3.4 Comments and style
+#### Comments and style
 
 **Comments** explain a program to other people, including you in six months.
 
@@ -854,7 +949,13 @@ The `//` style became official C with the C99 standard. `/* */` is older and can
 - Short names such as `i` and `j` are fine for loop counters.
 - **Split** the work into functions with clear boundaries.
 
-### 3.5 Variables
+### 3.3 Variables in C
+
+Lectures: [3.3 Variables in C](https://www.youtube.com/watch?v=2MCz0tuGtpI)
+
+The machine-level programs of [1.6](#16-what-is-programming) used numbered registers. C uses names. The sizes and number formats come from [2.1](#21-number-representation-in-a-computer) to [2.4](#24-character-representation-and-encoding).
+
+#### Names, types and storage
 
 In Week 1 we wrote `r[0]` for the counter and `r[1]` for the sum, and had to remember which was which. A **variable** is a readable name for a storage location.
 
@@ -894,7 +995,9 @@ In a shared project, follow the project's style. Newer compilers accept some Uni
 
 **Who chooses the address?** The compiler and the operating system together, not the programmer. You ask for "space for an `int` called `sum`". This is what makes the program portable.
 
-### 3.6 True and false
+<!-- visual: memory cells with name labels; an assignment changes the value and leaves the label where it is -->
+
+#### True and false
 
 C treats numbers as conditions:
 
@@ -927,14 +1030,20 @@ a is 3
 
 > **Correction:** The lecture says C has no separate Boolean type. That was true of early C. Since C99 there is a type `_Bool`, usually written `bool` after `#include <stdbool.h>`, and in C23 `bool`, `true` and `false` are part of the language itself. It behaves as a small integer holding 0 or 1, as the lecture says.
 
-### 3.7 Input and output
+#### Input and output
 
 - `printf` sends text to the console.
 - `scanf` does the opposite: it reads what the user types into variables.
 
 Both use a **format string**, in which codes beginning with `%` describe the values. There are many codes, and the lecturer refers you to the documentation for them.
 
-### 3.8 Arithmetic operators and assignment
+### 3.4 Operators in C
+
+Lectures: [3.4 Operators in C](https://www.youtube.com/watch?v=uC-LSJnjt7g)
+
+Variables ([3.3](#33-variables-in-c)) hold values. Operators combine and change them.
+
+#### Arithmetic operators and assignment
 
 An **operator** performs a computation and builds expressions. Most are symbols, and a few are words (`sizeof`). They behave much like functions, but their meaning in C is fixed: you cannot redefine `+`, as you could in C++ (*operator overloading*).
 
@@ -954,7 +1063,7 @@ An **operator** performs a computation and builds expressions. Most are symbols,
 
 If a processor has no multiply or divide instruction, the compiler's library supplies the operation as code. Square root, sine and cosine are **functions** in the maths library, not operators.
 
-### 3.9 Increment, conditional and comma operators
+#### Increment, conditional and comma operators
 
 **Increment and decrement.** `i++` and `++i` both add 1 to `i`; `i--` and `--i` subtract 1. They differ only when the value is used at the same time:
 
@@ -1011,7 +1120,9 @@ If the condition is true the value is −3, otherwise +5. It is a short form of 
 
 Avoid it, except when setting up several variables at the start of a `for` loop.
 
-### 3.10 Comparisons, logic and sizeof
+<!-- visual: j = i++ and j = ++i side by side, one step at a time -->
+
+#### Comparisons, logic and sizeof
 
 | Operator | Meaning |
 |---|---|
@@ -1039,15 +1150,15 @@ the comparisons come first and `&&` last, so it means `(x > 10) && (y < 30)`. It
 
 ### Week 3 check
 
-1. List the steps from an idea to a working program. *(3.1)*
-2. What do `#include <stdio.h>` and `#define N 10` each do, and why is `N` not a variable? *(3.3)*
-3. Give an example of a syntax error and of a semantic error. *(3.3)*
-4. Which are valid names: `2sum`, `sum_2`, `total sum`, `addNums`? *(3.5)*
-5. What does `if (a = 0)` do? *(3.6)*
-6. Give the values of `7/2`, `7/2.0` and `7 % 2`. *(3.8)*
-7. If `i` is 5, what are `i` and `j` after `j = i++;`? And after `j = ++i;`, starting again from 5? *(3.9)*
-8. What is `a` after `a = (x = 1, y = 2);`? *(3.9)*
-9. Why is `sizeof` not a function, and what type does it give? *(3.10)*
+1. List the steps from an idea to a working program. *([3.1](#31-writing-first-c-program))*
+2. What do `#include <stdio.h>` and `#define N 10` each do, and why is `N` not a variable? *([3.2](#32-structure-of-a-c-program))*
+3. Give an example of a syntax error and of a semantic error. *([3.2](#32-structure-of-a-c-program))*
+4. Which are valid names: `2sum`, `sum_2`, `total sum`, `addNums`? *([3.3](#33-variables-in-c))*
+5. What does `if (a = 0)` do? *([3.3](#33-variables-in-c))*
+6. Give the values of `7/2`, `7/2.0` and `7 % 2`. *([3.4](#34-operators-in-c))*
+7. If `i` is 5, what are `i` and `j` after `j = i++;`? And after `j = ++i;`, starting again from 5? *([3.4](#34-operators-in-c))*
+8. What is `a` after `a = (x = 1, y = 2);`? *([3.4](#34-operators-in-c))*
+9. Why is `sizeof` not a function, and what type does it give? *([3.4](#34-operators-in-c))*
 
 ---
 
@@ -1055,11 +1166,17 @@ the comparisons come first and `&&` last, so it means `(x > 10) && (y < 30)`. It
 
 *Lectures: [4.1 Structured Programming](https://www.youtube.com/watch?v=7JG8FHBsfvs) · [4.2 Introduction to Control Flow in C](https://www.youtube.com/watch?v=Le3kXqlKG0o) · [4.3 Control Flow in C - Examples](https://www.youtube.com/watch?v=FYhBZ2D7_FI) · [4.4 Loops in C](https://www.youtube.com/watch?v=aMdnav33Jns)*
 
-### 4.1 Flowcharts
+### 4.1 Structured Programming
+
+Lectures: [4.1 Structured Programming](https://www.youtube.com/watch?v=7JG8FHBsfvs)
+
+Branches ([1.4](#14-loops-conditions--branches)) let a program jump anywhere. This section shows how to draw the flow of a program, and why modern languages allow only a few kinds of jump.
+
+#### Flowcharts
 
 **Control flow** is the order in which a program's operations are performed. A **flowchart** draws it.
 
-The lecture's example is a quadratic solver that returns only *one* root, chosen by an extra input `sel`: 1 for the "+" root, 2 for the "−" root.
+The lecture's example is a quadratic solver (compare [1.6](#16-what-is-programming)) that returns only *one* root, chosen by an extra input `sel`: 1 for the "+" root, 2 for the "−" root.
 
 ```mermaid
 flowchart TD
@@ -1093,7 +1210,7 @@ flowchart TD
 
 Flowcharts suit beginners and small problems but grow too large for bigger ones. The alternative is **pseudocode**: steps in a form between English and a programming language, without worrying about exact syntax.
 
-### 4.2 Structured programming
+#### The three structures
 
 A flowchart is one kind of **control flow graph**. In 1966 Böhm and Jacopini proved that any computation can be built from just three structures:
 
@@ -1109,7 +1226,13 @@ A flowchart is one kind of **control flow graph**. In 1966 Böhm and Jacopini pr
 
 > **Key Insight:** Structure also lets a *compiler* reason about a program, for example by proving that a line can never run and leaving it out (**dead code**).
 
-### 4.3 Selection: `if` and `else`
+### 4.2 Introduction to Control Flow in C
+
+Lectures: [4.2 Introduction to Control Flow in C](https://www.youtube.com/watch?v=Le3kXqlKG0o)
+
+The three structures of [4.1](#41-structured-programming) each have their own keywords in C. This section introduces them all. Worked programs follow in [4.3](#43-control-flow-in-c---examples) and [4.4](#44-loops-in-c).
+
+#### Selection: `if` and `else`
 
 ```c
 if (condition)
@@ -1118,12 +1241,50 @@ else
   statement
 ```
 
-- The brackets around the condition are required. Zero is false and anything else is true (3.6).
+- The brackets around the condition are required. Zero is false and anything else is true ([3.3](#33-variables-in-c)).
 - "Statement" may be a single statement or a **block** in `{ }`.
 - `else` is optional, and cannot appear without an `if`.
 - The statement after `else` may be another `if`, which gives an **`else if` chain**. A final `else` handles everything left over.
 
-**The quadratic solver in C.** The lecture places each demo in its own function. Here it is a complete program:
+**Conditions and types.** Because any number can serve as a condition, the first C compilers were simple to write. The price is that some mistakes a stricter language would reject while compiling show up only when the program runs.
+
+#### Iteration: `while` and `for` in outline
+
+```c
+while (condition)
+  statement
+
+for (initialisation; condition; update)
+  statement
+```
+
+Both repeat a statement as long as a condition is true. `for` adds two parts: one that sets the starting state and one that changes it after each pass. Any `for` can be rewritten as a `while`: put the initialisation before the loop and the update at the end of the body.
+
+> **Exam Trap:** If the condition is true at the start and nothing in the loop ever changes it, the loop never ends. The update step is the part people forget.
+
+#### Many options: `switch` in outline
+
+A long `else if` chain that compares one value with a list of constants works like a lookup table. C has a tidier form for it, `switch`. The lecturer does not count it as a fourth structure, since it is only another way to write a selection. [4.4](#44-loops-in-c) has the details of all three.
+
+#### Choosing a structure
+
+1. A known number of passes: `for`.
+2. A condition that depends on what happens: `while`.
+3. The body must run at least once: `do … while`.
+4. A choice between exact values of one variable: `switch`.
+5. Any other choice: `if`/`else`.
+
+The lecturer's rule throughout is **clarity before brevity**. The program may behave the same either way, but someone has to read it six months later.
+
+### 4.3 Control Flow in C - Examples
+
+Lectures: [4.3 Control Flow in C - Examples](https://www.youtube.com/watch?v=FYhBZ2D7_FI)
+
+This section uses the `if` and `while` of [4.2](#42-introduction-to-control-flow-in-c) in complete programs, and shows two mistakes that nearly everyone makes. Reading input with `scanf` was introduced in [3.3](#33-variables-in-c).
+
+#### The quadratic solver in C
+
+The lecture places each demo in its own function. Here it is a complete program:
 
 ```c
 #include <stdio.h>
@@ -1165,7 +1326,7 @@ With 1, 2, 3 it prints the "complex solutions" message instead, because $2^2 - 4
 
 **Leaving early.** The lecturer's first version uses `return` inside the `if` instead of an `else`. It works, but he prefers one exit at the end of a function, because returns in the middle make code harder to follow.
 
-### 4.4 Two mistakes with `if`
+#### Two mistakes with `if`
 
 **Mistake 1: forgetting that `if` controls only one statement.**
 
@@ -1193,7 +1354,7 @@ The second line *looks* as if it belongs to the `if`, but C ignores indentation.
 
 > **Exam Trap:** In Python, indentation defines the block. In C, only `{ }` does.
 
-**Mistake 2: not initialising variables.** The "fruit counter" asks for letters: `a` adds an apple, `b` a banana, `m` a mango, and `q` quits. In the first version the counters were declared as
+**Mistake 2: not initialising variables.** The lecture's next program, the "fruit counter", asks for letters: `a` adds an apple, `b` a banana, `m` a mango, and `q` quits. In the first version the counters were declared as
 
 ```c
 int apples, bananas, mangoes;
@@ -1205,11 +1366,17 @@ After one `a` and one `b`, the program reported 1 apple, 2 bananas and about 32,
 int apples = 0, bananas = 0, mangoes = 0;
 ```
 
-> **Correction:** The lecture calls the commas in this line the comma *operator*. They are only separators in a declaration. The comma operator (3.9) joins two expressions, as in the `for` loop in 4.6.
+> **Correction:** The lecture calls the commas in this line the comma *operator*. They are only separators in a declaration. The comma operator ([3.4](#34-operators-in-c)) joins two expressions, as in the two-variable `for` loop ([4.4](#44-loops-in-c)).
 
 That version used `while (1)`, an **infinite loop**: 1 is always true. This is acceptable when there is a planned way out, here a `return` when `q` is typed.
 
-### 4.5 `while` and `do … while`
+### 4.4 Loops in C
+
+Lectures: [4.4 Loops in C](https://www.youtube.com/watch?v=aMdnav33Jns)
+
+The outline of the loops is in [4.2](#42-introduction-to-control-flow-in-c), and the fruit counter comes from [4.3](#43-control-flow-in-c---examples). This section compares all the loops by writing the same programs with each, and then does the same for `switch`.
+
+#### `while` and `do … while`
 
 ```c
 while (condition)
@@ -1313,7 +1480,9 @@ Enter upper limit for powers of 2: 100
 
 Listing the primes below N is a stronger example, since no simple formula tells you how many there are.
 
-### 4.6 `for`
+<!-- visual: while and do ... while side by side, with the test before or after the body -->
+
+#### `for`
 
 ```c
 for (initialisation; condition; update)
@@ -1402,9 +1571,11 @@ Output:
 
 It is compact, but no faster, and harder to read.
 
-> **Exam Trap: overflow.** With N = 12345 the sum program correctly prints 76,193,340. With N at about 12 million it prints a **negative** number. The total no longer fits in a 32-bit `int`, so the top bit is set and the value reads as negative (2.4). C gives no warning. *(Added)* For this program the trouble starts at N = 65,537.
+> **Exam Trap: overflow.** With N = 12345 the sum program correctly prints 76,193,340. With N at about 12 million it prints a **negative** number. The total no longer fits in a 32-bit `int`, so the top bit is set and the value reads as negative ([2.2](#22-negative-number-and-hexadecimal-representation)). C gives no warning. *(Added)* For this program the trouble starts at N = 65,537.
 
-### 4.7 `switch`
+<!-- visual: the order of initialisation, condition, body and update in a for loop, for N = 3 -->
+
+#### `switch`
 
 When one value is compared with several constants, `switch` is tidier than an `else if` chain:
 
@@ -1446,25 +1617,17 @@ The program reports 2 apples, 3 bananas and 4 mangoes, and prints "Don't know ho
 
 *(Added)* Inside a `switch`, `break` leaves only the `switch`, not a loop around it.
 
-### 4.8 Choosing a structure
-
-1. A known number of passes: `for`.
-2. A condition that depends on what happens: `while`.
-3. The body must run at least once: `do … while`.
-4. A choice between exact values of one variable: `switch`.
-5. Any other choice: `if`/`else`.
-
-The lecturer's rule throughout is **clarity before brevity**. The program may behave the same either way, but someone has to read it six months later.
+<!-- visual: a switch with and without break; choose a letter and see which lines run -->
 
 ### Week 4 check
 
-1. Name the three structures of structured programming, with a C keyword for each. *(4.2)*
-2. What was wrong with `goto`? *(4.2)*
-3. What does this print if `x` is 5? `if (x > 10) printf("A"); printf("B");` *(4.4)*
-4. Why did the fruit counter report 32,000 mangoes? *(4.4)*
-5. When does `do … while` behave differently from `while`? *(4.5)*
-6. In what order do the parts of a `for` loop run? How many times does each run for N = 3? *(4.6)*
-7. Rewrite the powers-of-2 `while` loop as a `for` loop. *(4.6)*
-8. A `switch` has no `break` in `case 1`. What happens when the value is 1? *(4.7)*
+1. Name the three structures of structured programming, with a C keyword for each. *([4.1](#41-structured-programming))*
+2. What was wrong with `goto`? *([4.1](#41-structured-programming))*
+3. What does this print if `x` is 5? `if (x > 10) printf("A"); printf("B");` *([4.3](#43-control-flow-in-c---examples))*
+4. Why did the fruit counter report 32,000 mangoes? *([4.3](#43-control-flow-in-c---examples))*
+5. When does `do … while` behave differently from `while`? *([4.4](#44-loops-in-c))*
+6. In what order do the parts of a `for` loop run? How many times does each run for N = 3? *([4.4](#44-loops-in-c))*
+7. Rewrite the powers-of-2 `while` loop as a `for` loop. *([4.4](#44-loops-in-c))*
+8. A `switch` has no `break` in `case 1`. What happens when the value is 1? *([4.4](#44-loops-in-c))*
 
 ---
