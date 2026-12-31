@@ -36,6 +36,8 @@ Every decision about the project, with the reason. Add new ones at the bottom of
 | 26 | 1 Jan 2027 | The site may have ads or paid parts later | Varad | Vercel's free plan is for non-commercial use, so this would need a paid plan or another host | Active |
 | 27 | 1 Jan 2027 | Build a static site with the technologies in `docs/architecture.md` | Varad | Suggested by Claude and approved by Varad. No server or database to run, and easy to move | Active |
 | 28 | 1 Jan 2027 | Keep everything needed to continue without Claude in this folder | Varad | He may lose access to Claude Pro and the coordinator project | Active |
+| 29 | 1 Jan 2027 | Do not use the Claude GitHub App. Threads commit in the folder on Varad's computer, and he pushes | Varad | The Claude desktop app uses a different login, so the app cannot be given access. Pushing from the cloud is refused | Active |
+| 30 | 1 Jan 2027 | Read the C Programming lectures in the Claude desktop app's built-in browser, on Varad's computer | Varad | YouTube stopped the cloud browser with a robot check. Method: `courses/c-programming/README.md` | Active |
 
 ## Open
 

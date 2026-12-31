@@ -27,16 +27,16 @@ The working list for My Library, in order. `docs/courses.md` has the details of 
 
 ## Phase 1: Transcript test
 
-- [ ] Read one full C Programming transcript from a cloud thread
-- [ ] If that fails, read it from a thread on the owner's computer
-- [ ] Check whether code on screen can be read
-- [ ] Record which method works in `docs/notes-guide.md`, with the owner's approval
+- [x] Read one full C Programming transcript from a cloud thread. Tried: YouTube showed a robot check, so this does not work
+- [x] If that fails, read it from a thread on the owner's computer. Works in the Claude desktop app's built-in browser
+- [x] Check whether code on screen can be read. Yes
+- [ ] Record which method works in `docs/notes-guide.md`, with the owner's approval. Until then it is in `courses/c-programming/README.md`
 
 ## Phase 2: Pilot, C Programming
 
-- [ ] Write `course.json` with all 60 videos in order
-- [ ] Collect the transcripts
-- [ ] Write the notes, one week at a time
+- [x] Write `course.json` with all 60 videos in order
+- [ ] Collect the transcripts. Weeks 1 to 8 done
+- [ ] Write the notes, one week at a time. Weeks 1 to 7 done, on branch `notes/c-programming`
 - [ ] Check coverage with a separate subagent, and compile and run the code samples
 - [ ] **Owner:** approve the notes
 - [ ] Make the quizzes, flashcards, graphs and diagrams, and check them

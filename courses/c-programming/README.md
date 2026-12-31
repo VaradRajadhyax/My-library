@@ -1,0 +1,56 @@
+# C Programming: working notes
+
+For whoever continues this course, with or without Claude. The rules are in `AGENTS.md`, and the notes standard is in `docs/notes-guide.md`.
+
+## State
+
+`course.json` shows which videos are `done`. `null` means not written yet. `TASKS.md`, Phase 2, has the remaining steps.
+
+| Item | Where |
+|---|---|
+| Notes, the master copy | `notes.md` |
+| Transcripts | `transcripts/c-programming/01.txt` to `60.txt`, on the owner's computer only |
+| Check that the sample programs compile and print what the notes say | `tools/check_code.py` |
+| Read a transcript and on-screen code from YouTube | `tools/capture-lecture.js` |
+
+## How the lectures were read
+
+1. The cloud browser failed: YouTube showed a robot check.
+2. The Claude desktop app's built-in browser on the owner's computer worked, signed out of YouTube. Any normal browser should do.
+3. For each lecture: pause it, open "Show transcript", copy the text, and look at 12 frames spread over the video. Where code was too small, zoom in on chosen moments. `tools/capture-lecture.js` does this.
+4. Automatic captions make mistakes, above all with numbers and code. Check them against the screen.
+
+## How `notes.md` is laid out
+
+- One `###` section per lecture, with the same number as the lecture, so section 3.2 is lecture 3.2. `page` in `course.json` holds this number.
+- Links between sections use the heading, such as `[3.2](#32-structure-of-a-c-program)`. If you change a heading, change its links.
+- *(Added)* marks anything that is not from the lectures.
+- `<!-- visual: … -->` comments are ideas for the web page stage.
+- After each complete program comes `Output:` and its output, so that the checker can compare them.
+
+## Where the notes differ from the lectures
+
+Each one is marked in the notes as a Correction or Note.
+
+| Section | Point |
+|---|---|
+| 1.7 | Dates of the PDP-7, Unix, C and ALGOL |
+| 2.2 | Two's complement is required since C23. 4 billion does not fit a signed `int`, and signed overflow is undefined |
+| 2.4 | Hindi and Chinese characters take 3 bytes in UTF-8 |
+| 2.7 | UEFI has replaced the BIOS |
+| 3.3 | Names starting with two underscores are reserved, not impossible. C has had `_Bool` since C99 |
+| 3.4 | `2.0` is always a `double`. `i = i++` is undefined |
+| 4.1 | The slide shows "+" in both root formulas |
+| 4.3 | Commas in a declaration are not the comma operator |
+| 5.2 | `f()` and `f(void)` differed until C17. The rounding error is in the stored value, not in printing |
+| 5.5 | File-scope variables are guaranteed to start at 0. Why `for (int i=i; …)` gives an unknown value |
+| 6.1 | `long` is 64 bits on 64-bit Linux |
+| 6.4 | A cast to `int` cuts off the fraction. Global variables are in the data segment, not the heap |
+| 6.5 | Compiler Explorer is by Matt Godbolt |
+| 7.1 | Array elements always go up in address, also on big-endian machines |
+| 7.2 | A `const int` size does not make a true constant in C |
+| 7.5 | Changing a quoted string through a pointer is undefined. The slide's `char[100] s1` is not valid C |
+
+## Not captured
+
+- 1.1: its slides were not viewed. The transcript describes them.
