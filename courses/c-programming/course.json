@@ -123,7 +123,7 @@
       "label": "3.1",
       "title": "Writing First C Program",
       "url": "https://www.youtube.com/watch?v=m7d2z6FJ2tk",
-      "status": null
+      "status": "done"
     },
     {
       "order": 16,
@@ -131,7 +131,7 @@
       "label": "3.2",
       "title": "Structure of a C program",
       "url": "https://www.youtube.com/watch?v=7sXNH0lZsMU",
-      "status": null
+      "status": "done"
     },
     {
       "order": 17,
@@ -139,7 +139,7 @@
       "label": "3.3",
       "title": "Variables in C",
       "url": "https://www.youtube.com/watch?v=2MCz0tuGtpI",
-      "status": null
+      "status": "done"
     },
     {
       "order": 18,
@@ -147,7 +147,7 @@
       "label": "3.4",
       "title": "Operators in C",
       "url": "https://www.youtube.com/watch?v=uC-LSJnjt7g",
-      "status": null
+      "status": "done"
     },
     {
       "order": 19,

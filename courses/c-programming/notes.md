@@ -22,6 +22,7 @@ The course teaches C by first explaining the machine that C runs on. The lecture
 |---|---|
 | 1 | How a computer works, and why C |
 | 2 | Representing data and programs |
+| 3 | First C programs, variables and operators |
 
 ---
 
@@ -693,5 +694,358 @@ The name comes from "pulling yourself up by your own bootstraps". Phones, laptop
 7. Encode `addi r1, r0, 0` in 32 bits and give its hex value. *(2.8)*
 8. In what sense is a compiler's output both data and code? *(2.9)*
 9. List the steps from power-on to a running application. *(2.10)*
+
+---
+
+## Week 3: First C Programs, Variables and Operators
+
+*Lectures: [3.1 Writing First C Program](https://www.youtube.com/watch?v=m7d2z6FJ2tk) · [3.2 Structure of a C program](https://www.youtube.com/watch?v=7sXNH0lZsMU) · [3.3 Variables in C](https://www.youtube.com/watch?v=2MCz0tuGtpI) · [3.4 Operators in C](https://www.youtube.com/watch?v=uC-LSJnjt7g)*
+
+### 3.1 From an idea to a running program
+
+| Step | Question it answers | Tools |
+|---|---|---|
+| **Idea** | What problem are we solving? What are the inputs and outputs? | A **specification**, often on paper |
+| **Architecture** | What is the memory layout? Which data structures and flow? | Paper design, flowcharts |
+| **Coding** | How do we say it in C? | An editor or IDE |
+| **Running and debugging** | Does it work? If not, what is happening inside? | Compiler, shell, debugger |
+
+The lecturer's example is the first web browser. Its rough specification might be "take HTML and draw it in a window". Architecture then asks how the HTML is read, how it is broken up and how it is held in memory. The border between the two steps is not sharp, and arguing about it does not help. No computer is needed until the coding step.
+
+Any problem that can be solved in one general language can be solved in another. They differ in how *easy* a given job is.
+
+**The tools**
+
+| Tool | Job |
+|---|---|
+| **Editor** | Type and change the program text |
+| **Compiler** | Turn the text into machine code |
+| **Console** | Gives input to the running program and shows its output |
+| **Shell** | A text interface where you type commands, such as running a program |
+| **Debugger** | Stops a running program at a chosen point so you can look inside it |
+| **IDE** (integrated development environment) | All of these in one application, plus help with finding functions and writing documentation |
+
+Know the separate parts even if you use an IDE. You can then switch to another one, or work without any.
+
+The course uses **Replit**, a website that gives you a small virtual computer with an editor, compiler and console. The name comes from REPL (read–evaluate–print loop), the style of interactive languages such as Python. C does not work that way: you write, compile, then run.
+
+> **Note:** The lecturer asks students not to use AI helpers (such as Ghostwriter, Copilot or ChatGPT) for this course's work, because they do not teach you to write code. He suggests them only after you can write the program yourself. Replit's screens have also changed since the recording.
+
+### 3.2 Hello World
+
+```c
+#include <stdio.h>
+
+int main(void) {
+  printf("Hello World\n");
+  return 0;
+}
+```
+
+Output:
+
+```text
+Hello World
+```
+
+The program is tiny, but if it works then the editor, the compiler, the run command and the output all work.
+
+- **`main`** is the **entry point**. A program has exactly one `main`, and the operating system starts there.
+- **`printf`** prints formatted text on the console.
+- **`return 0;`** hands a value back at the end of `main`.
+
+**What Run does**
+
+1. `make -s` compiles `main.c`, following instructions in a file called `Makefile`. (`make` is a separate tool, not a part of C.)
+2. Your machine code is combined with code supplied by the system to give an **executable** named `main`.
+3. `./main` runs it. The `.` means "the current folder".
+
+In the shell, `ls` lists the files in a folder, `~` is your home folder, and `/` separates folder names.
+
+*(Added)* On your own computer with GCC installed, `gcc main.c -o main` followed by `./main` does the same.
+
+### 3.3 The parts of a C program
+
+```c
+#include <stdio.h>
+#define N 10
+
+/**
+ * addNums is a function that adds values stored
+ * in an array.  It returns a single value which
+ * is the sum.
+ */
+int addNums(int* a, int numvals)
+{
+  // A variable to use as a counter
+  int i;
+  // A variable to hold the sum being computed
+  int sum;
+  sum = 0;
+  // A loop - repeat the block many times
+  for (i=0; i<numvals; i++) {
+    sum = sum + a[i];
+  }
+  return sum;
+}
+
+int main(void) {
+  int a[N] = {3,2,5,7,1,4,2,3,6,9};
+
+  printf("Sum = %d\n", addNums(a, N));
+
+  return 0;
+}
+```
+
+Output:
+
+```text
+Sum = 42
+```
+
+> **Key Insight:** To understand an unfamiliar program, start at **`main`**, not at the top of the file. Everything else matters only if `main` leads to it.
+
+| Part | In this program | What it does |
+|---|---|---|
+| **Header** | `#include <stdio.h>` | Tells the compiler about functions in the standard input/output library, here `printf` |
+| **Macro** | `#define N 10` | Every later `N` that stands alone is replaced by `10` |
+| **Function definition** | `int addNums(int* a, int numvals)` and the `{ }` after it | Output type, name and inputs, then the **body** |
+| **Prototype** (declaration) | The same first line used alone, ending in `;` | Announces a function that is defined elsewhere |
+| **Comments** | `/* ... */` and `// ...` | Notes for people, ignored by the compiler |
+| **Statements** | `int i;` · `sum = 0;` · `return sum;` | Commands, each ending in a semicolon |
+| **Expressions** | `sum + a[i]` | Something that has a *value* |
+| **Variables** | `i`, `sum` | Named storage |
+| **Parameters** | `a`, `numvals` | Like variables, but their values come from the caller |
+| **Operators** | `=`, `+`, `<`, `++` | Compute or update |
+
+`%d` inside the `printf` text is a placeholder: the next value is printed there as a decimal whole number.
+
+> **Exam Trap:** `N` is **not a variable**. The *preprocessor* replaces it with 10 before the compiler proper runs, so it cannot be changed while the program runs.
+
+**Statement or expression?** A statement *does* something and an expression *has a value*. In C the line is blurred. `sum = 0` is an expression with the value 0, and adding `;` makes it a statement. This fact causes the bug in 3.6.
+
+**Syntax and semantics**
+
+| | **Syntax** | **Semantics** |
+|---|---|---|
+| Concerns | Grammar: is it well-formed C? | Meaning: does it do what you want? |
+| Checked by | The compiler, first | You, by running and debugging |
+| Difficulty | Usually easy to fix | Usually the hard part |
+
+C compilers sometimes give confusing messages. If the reported line looks fine, look for the mistake **earlier** in the file.
+
+### 3.4 Comments and style
+
+**Comments** explain a program to other people, including you in six months.
+
+| Weak | Better |
+|---|---|
+| "A loop" above a `for` (anyone can see that) | "Add up all the values in the list" |
+| "Takes `a` and `numvals`, returns an `int`" | "Adds the values in an array and returns the sum" |
+
+The `//` style became official C with the C99 standard. `/* */` is older and can cover several lines.
+
+**Style** changes nothing for the compiler, but a great deal for the reader. The lecturer compares code to poetry rather than prose: where a line breaks matters. He shows the same program with ragged indentation and stray blank lines. It gives the same result and is much harder to read.
+
+- **Indent** what is inside a function, and again what is inside a loop. Line up each closing brace. Choose one style and keep to it.
+- **Name** things so that they explain themselves: `addNums`, `numvals`, `sum`.
+- Short names such as `i` and `j` are fine for loop counters.
+- **Split** the work into functions with clear boundaries.
+
+### 3.5 Variables
+
+In Week 1 we wrote `r[0]` for the counter and `r[1]` for the sum, and had to remember which was which. A **variable** is a readable name for a storage location.
+
+> **Key Insight:** The name belongs to the **address**, not to the data. The value may change from 5 to 36, but the name still refers to the same place.
+
+**Rules for names**
+
+- Allowed: letters `a`–`z` and `A`–`Z`, digits, and the underscore `_`.
+- A name cannot begin with a digit.
+- **No spaces.** A space ends the name.
+- Capital and small letters are different *(added)*: `sum` and `Sum` are two names.
+
+> **Correction:** The lecture says a name may start with one underscore but not two. A name with two would actually compile, but such names are *reserved* for the compiler and its libraries, as are names starting with an underscore and a capital letter. Do not use them.
+
+**Conventions**
+
+| Style | Example |
+|---|---|
+| Camel case | `addNums` |
+| Snake case | `add_nums` |
+
+In a shared project, follow the project's style. Newer compilers accept some Unicode letters in names, but plain English letters are safer, because other people's systems may not handle the rest.
+
+**Types.** Every variable must be **declared** with a type before use. The type says how many bytes to read at the address and how to interpret them.
+
+| Type | Usual size | Holds |
+|---|---|---|
+| `char` | 1 byte | One ASCII character, or a small number |
+| `short` | 2 bytes | Whole number |
+| `int` | 4 bytes | Whole number |
+| `float` | 4 bytes | Real number |
+| `double` | 8 bytes | Real number, more accurate |
+
+- A variable's type cannot change once it is declared. (The same name can be declared again in a different *scope*: see Week 5.)
+- **Assignment** (`sum = 0`) stores a value in the variable's location.
+- C **converts** between number types automatically. This is convenient, but it can quietly lose information.
+
+**Who chooses the address?** The compiler and the operating system together, not the programmer. You ask for "space for an `int` called `sum`". This is what makes the program portable.
+
+### 3.6 True and false
+
+C treats numbers as conditions:
+
+- **0 is false.**
+- **Any other value is true.**
+
+This leads to a famous bug:
+
+```c
+#include <stdio.h>
+
+int main(void) {
+  int a = 7;
+  if ((a = 3)) {          /* a single = : assignment, not comparison */
+    printf("a is %d\n", a);
+  }
+  return 0;
+}
+```
+
+Output:
+
+```text
+a is 3
+```
+
+`a = 3` stores 3 in `a`, and the expression has the value 3, which is not zero. So the test is **always true**, and `a` has been changed as well. The correct test is `if (a == 3)`. The lecturer calls this a *footgun*: a tool for shooting yourself in the foot.
+
+*(Added)* Most compilers warn about this if you turn warnings on with `gcc -Wall`. The extra brackets above tell the compiler that it was done on purpose.
+
+> **Correction:** The lecture says C has no separate Boolean type. That was true of early C. Since C99 there is a type `_Bool`, usually written `bool` after `#include <stdbool.h>`, and in C23 `bool`, `true` and `false` are part of the language itself. It behaves as a small integer holding 0 or 1, as the lecture says.
+
+### 3.7 Input and output
+
+- `printf` sends text to the console.
+- `scanf` does the opposite: it reads what the user types into variables.
+
+Both use a **format string**, in which codes beginning with `%` describe the values. There are many codes, and the lecturer refers you to the documentation for them.
+
+### 3.8 Arithmetic operators and assignment
+
+An **operator** performs a computation and builds expressions. Most are symbols, and a few are words (`sizeof`). They behave much like functions, but their meaning in C is fixed: you cannot redefine `+`, as you could in C++ (*operator overloading*).
+
+| Operator | Meaning | Example |
+|---|---|---|
+| `+` `-` `*` | Add, subtract, multiply | `i + 3` |
+| `/` | Divide | see below |
+| `%` | Remainder (modulo) | `5 % 2` is 1 |
+| `=` | **Assign**: store the right side in the left | `i = i + 3` |
+| `+=` | Add and store | `i += 3` is the same as `i = i + 3` |
+
+> **Exam Trap: `+=` and `=+`.** `i += 3` adds 3 to `i`. `i =+ 3` compiles too, but means `i = (+3)`: it *replaces* `i` with 3.
+
+> **Exam Trap: integer division.** `5/2` is **2**, because both numbers are integers and the fraction is thrown away. `5/2.0` is **2.5**: the 5 is first converted to a real number (**type promotion**).
+
+> **Note:** The lecture says `2.0` may be a `float` or a `double`, depending on the compiler. The C standard is definite: `2.0` is a `double`, and `2.0f` is a `float`.
+
+If a processor has no multiply or divide instruction, the compiler's library supplies the operation as code. Square root, sine and cosine are **functions** in the maths library, not operators.
+
+### 3.9 Increment, conditional and comma operators
+
+**Increment and decrement.** `i++` and `++i` both add 1 to `i`; `i--` and `--i` subtract 1. They differ only when the value is used at the same time:
+
+- **Post**-increment `i++`: use the old value, then add.
+- **Pre**-increment `++i`: add first, then use the new value.
+
+```c
+#include <stdio.h>
+
+int main(void) {
+  int i;
+  int j;
+
+  i = 3;
+  printf("i = %d\n", i);
+
+  j = i++;
+  printf("i = %d, j = %d\n", i, j);
+
+  j = ++i;
+  printf("i = %d, j = %d\n", i, j);
+
+  return 0;
+}
+```
+
+Output:
+
+```text
+i = 3
+i = 4, j = 3
+i = 5, j = 5
+```
+
+**Do not change a variable twice in one statement.** The lecturer tries `i = ++i` and `i = i++`. On his screen the first one counts up and the second leaves `i` unchanged, with the warning *multiple unsequenced modifications*. His advice is never to write such code.
+
+> **Note:** In C this is *undefined behaviour*: the standard does not say what must happen, so another compiler may give another result. Write `i++;` on its own.
+
+**The conditional (ternary) operator** has three parts:
+
+```c
+(x > 10) ? -3 : +5
+```
+
+If the condition is true the value is −3, otherwise +5. It is a short form of `if … else`. Use it for simple choices only, and do not nest it. C makes it easy to write **obfuscated** (deliberately unreadable) code, and there is even a contest for it, the IOCCC.
+
+**The comma operator** joins two expressions. Its value is the **rightmost** one.
+
+| Statement | a | x | y | Why |
+|---|---|---|---|---|
+| `a = x = 10; y = 20;` | 10 | 10 | 20 | Two statements. `x = 10` has the value 10 |
+| `a = x = 10, y = 20;` | 10 | 10 | 20 | `=` binds more tightly than the comma |
+| `a = (x = 10, y = 20);` | **20** | 10 | 20 | The brackets hold a comma expression, whose value is 20 |
+
+Avoid it, except when setting up several variables at the start of a `for` loop.
+
+### 3.10 Comparisons, logic and sizeof
+
+| Operator | Meaning |
+|---|---|
+| `==` `!=` | Equal, not equal |
+| `<` `>` `<=` `>=` | Less, greater, and "or equal" |
+| `&&` | AND: true if both sides are true |
+| `\|\|` | OR: true if at least one side is true |
+| `!` | NOT: reverses true and false |
+
+**Precedence** decides what is evaluated first. In
+
+```c
+x > 10 && y < 30
+```
+
+the comparisons come first and `&&` last, so it means `(x > 10) && (y < 30)`. It does *not* mean `x > (10 && y) < 30`, even though C would accept `10 && y` as an expression. Add brackets whenever a reader might hesitate.
+
+**`sizeof`** gives the number of **bytes** a type or variable occupies.
+
+- It is an **operator**, not a function. The compiler works out the answer, so `sizeof(int)` is simply replaced by 4 on a typical machine.
+- Its result has the type **`size_t`**, an unsigned integer type, because a size is never negative. *(Added)* Print it with `%zu`.
+- It lets a program manage memory without assuming how big things are on a given machine.
+
+*(Added)* The one exception to "worked out by the compiler" is an array whose length is set while the program runs.
+
+### Week 3 check
+
+1. List the steps from an idea to a working program. *(3.1)*
+2. What do `#include <stdio.h>` and `#define N 10` each do, and why is `N` not a variable? *(3.3)*
+3. Give an example of a syntax error and of a semantic error. *(3.3)*
+4. Which are valid names: `2sum`, `sum_2`, `total sum`, `addNums`? *(3.5)*
+5. What does `if (a = 0)` do? *(3.6)*
+6. Give the values of `7/2`, `7/2.0` and `7 % 2`. *(3.8)*
+7. If `i` is 5, what are `i` and `j` after `j = i++;`? And after `j = ++i;`, starting again from 5? *(3.9)*
+8. What is `a` after `a = (x = 1, y = 2);`? *(3.9)*
+9. Why is `sizeof` not a function, and what type does it give? *(3.10)*
 
 ---
