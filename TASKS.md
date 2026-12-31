@@ -1,0 +1,95 @@
+# Tasks
+
+The working list for My Library, in order. `docs/courses.md` has the details of each course.
+
+- Tick a task only when it is finished and, where it says so, approved by the owner.
+- A thread ticks its own tasks in the same pull request or commit as the work.
+- Add new tasks to the phase they belong to. Do not renumber or delete finished ones.
+
+## Phase 0: Set up
+
+- [x] Create the repository and connect it to GitHub
+- [x] Collect the video lists for all 20 courses
+- [x] Check the lists for gaps, repeats and wrong order
+- [x] Write the rules, notes guide, course order and coordinator instructions
+- [ ] **Owner:** confirm C Programming as the pilot
+- [ ] **Owner:** decide whether notes need past-paper practice as well as week checks
+- [ ] **Owner:** confirm Astro for the website, and the name
+- [ ] **Owner:** ask IIT Madras about publishing notes based on their lectures
+- [ ] **Owner:** decide when the MLOps notes and page go on GitHub (they are public once pushed)
+- [ ] **Owner:** push the setup commits to GitHub
+- [ ] **Owner:** create the coordinator project and paste in its instructions
+
+## Phase 1: Transcript test
+
+- [ ] Read one full C Programming transcript from a cloud thread
+- [ ] If that fails, read it from a thread on the owner's computer
+- [ ] Check whether code on screen can be read
+- [ ] Record which method works in `docs/notes-guide.md`, with the owner's approval
+
+## Phase 2: Pilot, C Programming
+
+- [ ] Write `course.json` with all 60 videos in order
+- [ ] Collect the transcripts
+- [ ] Write the notes, one week at a time
+- [ ] Check coverage with a separate subagent, and compile and run the code samples
+- [ ] **Owner:** approve the notes
+- [ ] Propose a web page theme
+- [ ] **Owner:** approve the theme
+- [ ] Build the web page and compare it with the notes
+- [ ] **Owner:** approve the web page
+- [ ] Improve the guides with what the pilot taught us
+
+## Phase 3: Notes and web pages for every course
+
+Each box means finished and approved by the owner. Work on at most two courses at a time.
+
+| # | Course | Videos | Notes | Theme | Web page |
+|---|---|---|---|---|---|
+| – | Machine Learning Operations | 55 | [x] | [x] | [x] first version |
+| 1 | Introduction to C Programming | 60 | Phase 2 | Phase 2 | Phase 2 |
+| 2 | Corporate Finance | 75 | [ ] | [ ] | [ ] |
+| 3 | Managerial Economics | 54 | [ ] | [ ] | [ ] |
+| 4 | Deep Learning | 68 | [ ] | [ ] | [ ] |
+| 5 | Introduction to Large Language Models | 55 | [ ] | [ ] | [ ] |
+| 6 | Introduction to Natural Language Processing | 61 | [ ] | [ ] | [ ] |
+| 7 | Deep Learning Practice | 67 | [ ] | [ ] | [ ] |
+| 8 | Speech Technology | 73 | [ ] | [ ] | [ ] |
+| 9 | AI: Search Methods for Problem Solving | 75 | [ ] | [ ] | [ ] |
+| 10 | Game Theory and Strategy | 95 | [ ] | [ ] | [ ] |
+| 11 | Introduction to Big Data | 60 | [ ] | [ ] | [ ] |
+| 12 | Data Science and AI Lab | 77 | [ ] | [ ] | [ ] |
+| 13 | Introduction to Computer System Design | 63 | [ ] | [ ] | [ ] |
+| 14 | Software Testing | 58 | [ ] | [ ] | [ ] |
+| 15 | Strategies for Professional Growth | 87 | [ ] | [ ] | [ ] |
+| 16 | Operating Systems (waiting for owner) | 50 | [ ] | [ ] | [ ] |
+| 17 | Software Engineering (waiting for owner) | 55 | [ ] | [ ] | [ ] |
+| 18 | Computer Networks (waiting for owner) | 34 | [ ] | [ ] | [ ] |
+| 19 | Deep Learning for Computer Vision (waiting for owner) | 28 | [ ] | [ ] | [ ] |
+
+Answers needed before these four can start:
+
+- [ ] **Owner:** Operating Systems: find weeks 7, 8 and 9, or agree to go without them
+- [ ] **Owner:** Software Engineering: find week 6, or agree to go without it
+- [ ] **Owner:** Computer Networks: confirm whether the list is complete
+- [ ] **Owner:** Deep Learning for Computer Vision: find the earlier lectures, or agree to cover only the later topics
+
+## Phase 4: Main website
+
+- [ ] Agree what the site shows: course list, course page, search, downloads
+- [ ] Propose the design
+- [ ] **Owner:** approve the design and the name
+- [ ] Set up the site in `site/`
+- [ ] Build the page and PDF for each course from its `notes.md`
+- [ ] Rebuild the MLOps page from its `notes.md`, to match the shared structure
+- [ ] Test on phone, laptop and print, with keyboard only, and for broken links
+- [ ] Connect Vercel and check a preview
+- [ ] **Owner:** approve the public launch
+
+## Phase 5: Games (not planned in detail yet)
+
+- [x] First version of the MLOps game: stations 1 to 3, covering weeks 1 to 3
+- [ ] **Owner:** decide whether walking at stations stays
+- [ ] Finish MLOps stations 4 to 12
+- [ ] Decide how visitors play: in the browser, as a download, or both
+- [ ] Plan a game for each other course
