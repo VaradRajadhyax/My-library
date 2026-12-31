@@ -4,7 +4,7 @@ For whoever continues this course, with or without Claude. The rules are in `AGE
 
 ## State
 
-All 60 lectures are written. `TASKS.md`, Phase 2, has the remaining steps.
+All 60 lectures are written. Three separate readers compared every section with its transcript, their findings were fixed, and a fourth reader checked the fixes. The notes now wait for the owner's approval. `TASKS.md`, Phase 2, has the remaining steps.
 
 | Item | Where |
 |---|---|
@@ -36,12 +36,14 @@ Each one is marked in the notes as a Correction or Note.
 |---|---|
 | 1.7 | Dates of the PDP-7, Unix, C and ALGOL |
 | 2.2 | Two's complement is required since C23. 4 billion does not fit a signed `int`, and signed overflow is undefined |
+| 2.3 | The lecture rounds the range of `double` to 10^±300. It is about 10^±308 |
 | 2.4 | Hindi and Chinese characters take 3 bytes in UTF-8 |
 | 2.7 | UEFI has replaced the BIOS |
 | 3.3 | Names starting with two underscores are reserved, not impossible. C has had `_Bool` since C99 |
 | 3.4 | `2.0` is always a `double`. `i = i++` is undefined |
 | 4.1 | The slide shows "+" in both root formulas |
-| 4.3 | Commas in a declaration are not the comma operator |
+| 4.3 | Commas in a declaration are not the comma operator. Changing the tested variable inside an `else if` chain does not trigger the next branch |
+| 4.4 | Parts left out of a `for` header are not empty statements. The dummy-value version also prints the "Don't know" message on `q` |
 | 5.2 | `f()` and `f(void)` differed until C17. The rounding error is in the stored value, not in printing |
 | 5.5 | File-scope variables are guaranteed to start at 0. Why `for (int i=i; …)` gives an unknown value |
 | 6.1 | `long` is 64 bits on 64-bit Linux |
@@ -49,6 +51,7 @@ Each one is marked in the notes as a Correction or Note.
 | 6.5 | Compiler Explorer is by Matt Godbolt |
 | 7.1 | Array elements always go up in address, also on big-endian machines |
 | 7.2 | A `const int` size does not make a true constant in C |
+| 7.4 | Which of two arrays comes first in memory does not depend on endianness |
 | 7.5 | Changing a quoted string through a pointer is undefined. The slide's `char[100] s1` is not valid C |
 | 8.2 | `(struct Fruit){…}` is a compound literal, not a cast. The first field always starts at the structure's address |
 | 8.3 | `void (*speak)()` is a pointer to a function that returns nothing, not a "void star" |

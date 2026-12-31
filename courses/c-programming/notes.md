@@ -109,9 +109,9 @@ S3 = A3 xor B3
 S4 = sqrt(A4)      (whatever is in B4 is ignored)
 ```
 
-Two inputs are enough for the ALU, since `a + b + c` can be done as two additions.
+Two inputs are enough for the ALU, since `a + b + c` can be done as two additions. ALUs with three or more inputs exist, but two inputs lose nothing.
 
-**Step 3: merge the memories.** A, B, Op and S do not need four separate memories. One big memory works, provided you know which addresses hold what. That plan is the **address map**. The person who builds or programs the machine chooses it.
+**Step 3: merge the memories.** A, B, Op and S do not need four separate memories. One big memory works, provided you know which addresses hold what. That plan is the **address map**. The person who builds the machine chooses it. If you program someone else's computer, it comes with an address map that you must follow.
 
 - A, B and S are **data**: the values worked on.
 - Op holds **instructions**: they tell the computer what to do.
@@ -205,7 +205,7 @@ A loop is one use of a branch. Any condition can trigger a jump to any instructi
 | Memory | Move data | load, store |
 | Control flow | Choose the next instruction | branches, loops |
 
-> **Key Insight:** These three classes are enough to build a complete working computer. Real CPUs add more instructions mainly for speed.
+> **Key Insight:** These three classes are enough to build a complete working computer. (They are not the strict minimum: machines with even fewer kinds of instruction are possible.) Real CPUs add more instructions mainly for speed.
 
 A computer looks clever only because it does very simple things extremely fast, on a scale of nanoseconds, while human thought takes milliseconds or more.
 
@@ -219,7 +219,7 @@ The machine built in [1.1](#11-how-a-computer-works) to [1.4](#14-loops-conditio
 
 The CPU computes and memory stores. How do key presses get in, and pictures and sound get out?
 
-**The trick: something that pretends to be memory.** A read is just "send an address, get a value back". The CPU cannot tell what produced the value, so the logic at the other end can fetch it from a device. A device reached this way is a **peripheral**. (The usual name for the technique is *memory-mapped I/O*.)
+**The trick: something that pretends to be memory.** A read is just "send an address, get a value back". *Data in* and *data out* are named from the CPU's side and are logically separate. The CPU cannot tell what produced the value, so the logic at the other end can fetch it from a device. A device reached this way is a **peripheral**. (The usual name for the technique is *memory-mapped I/O*.)
 
 **The lecture's example.** The addresses are made up; each system chooses its own mapping.
 
@@ -227,7 +227,7 @@ The CPU computes and memory stores. How do key presses get in, and pictures and 
 |---|---|
 | Read address 42 | A clock supplies the current time |
 | Read address 56 | A thermometer supplies the temperature |
-| Read address 80 | The keyboard supplies the number of the pressed key, or an invalid code if none is pressed |
+| Read address 80 | The keyboard supplies the number of the pressed key (a keyboard has about 104 keys, each with its own number), or an invalid code if none is pressed |
 | Read address 100 | A microphone supplies its next sample |
 | Write to a screen address | One dot (pixel) is set, for example with red, green and blue values |
 | Write to a printer or speaker address | A letter is printed, or a sound sample is played |
@@ -247,7 +247,7 @@ This is one way to connect the outside world, not the only way. The lecturer cal
 
 $$\frac{10 \times 10^{-3}\ \text{s}}{1 \times 10^{-9}\ \text{s}} = 10^{7} \text{ cycles, about 10 million.}$$
 
-Run each program for 10 ms in turn, and a person (whose blink takes about 100 ms) sees them all running together.
+Run each program for 10 ms in turn, and a person (whose blink takes about 100 ms) sees them all running together. The simpler alternative is to run the programs one after another.
 
 **On a real motherboard.** The board is a printed circuit board (PCB) whose traces join sockets and connectors. Most of what you see on an empty board is connectors, not working chips. It has a CPU socket, memory (DIMM) sockets, audio, keyboard, mouse and USB ports, and PCI slots for cards such as graphics cards. A graphics card does one kind of work faster than the CPU can.
 
@@ -296,7 +296,7 @@ What this shows:
 - **Every step is a primitive**, a single operation. If the machine had no square root, that step would become a small program of its own.
 - **Obvious steps must be spelled out.** A person hardly notices $-b$ or $2a$, but for a computer each is an operation that takes time.
 - **Order is partly free.** $b^2$ and $4ac$ do not depend on each other, so either can come first, or both could run in parallel.
-- **Loads and stores were skipped.** Strictly, the values should move through registers.
+- **Loads and stores were skipped.** Strictly, the values should move through registers. Even a constant such as 4 may first have to be put into one.
 - **Some storage could be reused.** `M[6]` is never needed after step 3, so $4ac$ could overwrite it. Check first that the old value is not needed again. Finding the smallest number of locations is a real computer science problem, and compilers handle most of it. Writing every result to a new place (*single assignment*) can even help a compiler to analyse the program.
 
 *(Added)* The steps fail if $a = 0$ (division by zero) or if $b^2 < 4ac$ (no real square root). A finished program would test for both.
@@ -325,7 +325,9 @@ The numbers are in `M[0]` to `M[N-1]`. N may be a million and may not be known i
 | … | … | … | … |
 | 10 | 10 | the full sum | **no**, go on to 7 |
 
-> **Exam Trap:** Counting from 0, the last of N values is at index **N − 1**. The loop ends when the counter *equals* N.
+> **Exam Trap:** Counting from 0, the last of N values is at index **N − 1**. The loop ends when the counter *equals* N. Counting from 0 is convenient because the index is then the *offset*: how far to move from the first value.
+
+On some processors step 6 takes two instructions, a comparison and then a branch. Something must also follow step 7, such as an instruction to halt. Otherwise the processor would go on into whatever lies next in memory.
 
 *(Added)* The test comes at the end, so the body always runs at least once. With N = 0 this program would wrongly add `M[0]`. Also, `M[N]` lies just past the numbers, so it must be free to overwrite.
 
@@ -348,7 +350,7 @@ Writing programs step by step for one machine, as in [1.6](#16-what-is-programmi
 
 #### Where C came from
 
-- **The people:** Ken Thompson and Dennis Ritchie at Bell Labs created the **Unix** operating system. Ritchie is credited with inventing C.
+- **The people:** Ken Thompson and Dennis Ritchie at Bell Labs created the **Unix** operating system. They wanted it to be simple, clean and close to the hardware. Ritchie is credited with inventing C.
 - **The machine shown:** a PDP-7 minicomputer (PDP = Programmed Data Processor) made by Digital Equipment Corporation.
 - **The problem:** operating systems were written in **assembly language**, which is tied to one processor. Fortran already existed, but it was built for mathematical formulas, not for controlling hardware.
 - **The aim: portability.** Processors differ (some have hardware multiplication or square root, others do not), but most of an operating system's logic is the same everywhere. A higher-level language that stays close to the hardware lets one program run on many machines.
@@ -421,7 +423,7 @@ The answer is a **convention**: an agreement about where a value starts, how man
 
 #### Whole numbers in binary
 
-Integers come first, because everything else is built from them. The lecturer quotes the saying that God made the integers, and all else is the work of man.
+Fractions, real numbers and complex numbers go beyond counting. Integers come first, because everything else is built from them. The lecturer quotes the saying that God made the integers, and all else is the work of man.
 
 Decimal uses **place values** that are powers of 10:
 
@@ -446,7 +448,7 @@ Binary does the same with powers of 2. Each digit is a **bit**, 0 or 1. A subscr
 | 2 | 3 ≥ 2, yes | 1 | 1 |
 | 1 | 1 ≥ 1, yes | 1 | 0 |
 
-So $(27)_{10} = (11011)_2$. In the same way:
+So $(27)_{10} = (11011)_2$. Apart from leading zeros, every number has exactly one binary form. In the same way:
 
 - $5 = 4 + 1 = (101)_2$, which is 3 bits
 - $956 = 512+256+128+32+16+8+4 = (1110111100)_2$, which is 10 bits
@@ -473,7 +475,7 @@ If 5 used 3 bits, 27 used 5 and 956 used 10, nobody could tell where one number 
 
 **Why this matters in C.** C offers a basic number type, `int`, so programs do not depend on the register size of one processor. Today an `int` is usually **32 bits**. On older systems it was 16.
 
-> **Exam Trap:** "An `int` is 32 bits" is a common convention, not a rule. The C standard only guarantees at least 16 bits. When the size matters, use exact-width types such as `int32_t` ([6.1](#61-introduction-to-pointers)).
+> **Exam Trap:** "An `int` is 32 bits" is a common convention, not a rule. *(Added)* The C standard only guarantees at least 16 bits. When the size matters, use exact-width types such as `int32_t` ([6.1](#61-introduction-to-pointers)).
 
 ### 2.2 Negative Number and Hexadecimal Representation
 
@@ -487,7 +489,7 @@ There is no minus sign in binary, so another convention is needed.
 
 **Signed magnitude.** Use the MSB as a sign: 0 = positive, 1 = negative. In 4 bits, `0011` = 3 and `1011` = −3. The width must be known: `11011` is −11 as a 5-bit signed-magnitude number, but 27 as an unsigned one.
 
-It has two problems:
+Changing the sign is easy: flip one bit. But it has two problems:
 
 - Zero appears twice (`00000000` and `10000000`), so 8 bits cover only −127 to +127.
 - Subtraction needs a separate circuit.
@@ -500,6 +502,8 @@ It has two problems:
 **Worked example, N = 8**
 
 $$+17 = 00010001 \qquad\qquad -17 \to 2^8 - 17 = 239 = 11101111$$
+
+In other words, the patterns that mean 128 to 255 as unsigned numbers are used for −128 to −1.
 
 **Quick method:** invert every bit, then add 1.
 
@@ -567,9 +571,7 @@ As 32-bit two's complement:
 
 Lectures: [2.3 Floating Point Representation](https://www.youtube.com/watch?v=ubaynZnDMA8)
 
-Whole numbers are covered by [2.1](#21-number-representation-in-a-computer) and [2.2](#22-negative-number-and-hexadecimal-representation). Fractions, and very large or very small values, need another convention.
-
-Real numbers such as π = 3.1415…, the speed of light ($3 \times 10^8$ m/s) and Boltzmann's constant ($1.38 \times 10^{-23}$ J/K) need a further convention.
+Whole numbers are covered by [2.1](#21-number-representation-in-a-computer) and [2.2](#22-negative-number-and-hexadecimal-representation). Real numbers such as π = 3.1415…, the speed of light ($3 \times 10^8$ m/s) and Boltzmann's constant ($1.38 \times 10^{-23}$ J/K) need a further convention.
 
 One idea is to store the whole part and the fraction separately, but arithmetic then becomes awkward.
 
@@ -581,7 +583,7 @@ One idea is to store the whole part and the fraction separately, but arithmetic 
 | 35 | 35/256 ≈ 0.137 |
 | 10,000 | 10,000/256 ≈ 39.06 |
 
-The computer sees only integers. The programmer must remember the scale.
+The computer sees only integers. The programmer must remember the scale. It is purely a convention in the software.
 
 **Floating point: each number carries its own scale**, as in scientific notation. In $3 \times 10^8$, the 3 gives the significant digits and the $10^8$ gives the size. The usual convention is the IEEE standard (IEEE 754). A 32-bit number is split like this:
 
@@ -597,6 +599,10 @@ The scale is a power of 2, not of 10.
 | Single precision | 32 | `float` | $10^{-38}$ to $10^{38}$ | General |
 | Double precision | 64 | `double` | $10^{-308}$ to $10^{308}$ | Scientific computing |
 | Quad precision | 128 | – | Larger still | Rare |
+
+`double` has more mantissa bits as well as more exponent bits, so its values are also **more accurate** and rounding errors are smaller.
+
+> **Note:** The lecture gives the range of `double` in round figures, as $10^{-300}$ to $10^{300}$.
 
 **Dynamic range** is the ratio of the largest to the smallest positive value: about $10^{76}$ for single precision.
 
@@ -615,7 +621,7 @@ Numbers are encoded as bits by agreement ([2.1](#21-number-representation-in-a-c
 Text is stored by giving each character a number. This map is called a **character encoding**. Capital letters and digits make 36 symbols, small letters add 26, and punctuation brings the total to somewhere between 100 and 200, so 8 bits (256 values) are enough for English.
 
 - **ASCII** (American Standard Code for Information Interchange) began as a **7-bit** code and was later extended to 8 bits. C's `char` type comes from this idea of one 8-bit value per character.
-- **Other scripts** do not fit. Chinese has thousands of characters. In Hindi a letter combines with vowel signs, so is हि one character or two?
+- **Other scripts** do not fit. Chinese has thousands of characters. In Hindi a letter combines with vowel signs, so is हि one character or two? In Unicode it is two codes, ह and the vowel sign ि.
 - **Unicode** answers this by giving every character a number called a **code point**.
 - **UTF-8** is the most common way to turn code points into bytes. It uses 8, 16, 24 or 32 bits per character, and plain ASCII text is already valid UTF-8.
 
@@ -659,7 +665,7 @@ An **immediate** operand is a value written inside the instruction itself.
 
 Joined and grouped in fours: `0000 0000 0000 0000 0000 0011 1001 0011` = **`0x00000393`**.
 
-Register fields have 5 bits because there are 32 registers ($2^5 = 32$).
+Register fields have 5 bits because there are 32 registers ($2^5 = 32$). The fixed code and the opcode take 10 bits and say *which* instruction this is, so only the other 22 of the 32 bits carry its data.
 
 **Worked example 2: encoding `lw r2, 0(r7)`**, "load word": r2 = the memory word at address r7 + 0.
 
@@ -668,6 +674,8 @@ Register fields have 5 bits because there are 32 registers ($2^5 = 32$).
 | `000000000000` | `00111` | `010` | `00010` | `0000011` |
 
 Result: `0000 0000 0000 0011 1010 0001 0000 0011` = **`0x0003A103`**.
+
+The immediate is an **offset** that is added to the address in `rs1`. It lets one register serve several nearby addresses.
 
 > **Key Insight:** Other encodings, including shorter ones, are possible. What matters is that an encoding exists *at all*. Then a program is data that can be stored, copied and even produced by another program.
 
@@ -704,7 +712,7 @@ int main()
 }
 ```
 
-It adds 0 to 9, so `main` returns 45. As text:
+It adds 0 to 9. *(Added)* So `main` returns 45. As text:
 
 - It is written for **people**. The computer cannot run it in this form.
 - The **colours** come from the editor and are not part of the program.
@@ -770,6 +778,8 @@ The OS is itself a program, made of ordinary instructions. Its core is called th
 2. **BIOS** (Basic Input/Output System). That address leads to a small program in **read-only memory (ROM)**. It can show something on the screen, read keys and read a disk. It is simple and slow, but enough.
 3. **Kernel.** The BIOS copies the OS kernel from storage into RAM and jumps to it.
 4. **Applications.** The kernel, with better drivers, loads the graphical interface and other programs as needed.
+
+**Why not put everything in ROM?** It would be inflexible, because read-only memory is not meant to change. A ROM large enough for a whole operating system would also be big and costly. So only the small first program is in ROM, and it loads the rest.
 
 The name comes from "pulling yourself up by your own bootstraps". Phones, laptops, servers and an Arduino all start in much the same way. A simple embedded system may stop at step 2: its single program sits in ROM and runs at every power-on.
 
@@ -910,7 +920,7 @@ Output:
 Sum = 42
 ```
 
-> **Key Insight:** To understand an unfamiliar program, start at **`main`**, not at the top of the file. Everything else matters only if `main` leads to it.
+> **Key Insight:** To understand an unfamiliar program, start at **`main`**, not at the top of the file. The C runtime, the supporting code around your program, starts your code there. Everything else matters only if `main` leads to it.
 
 | Part | In this program | What it does |
 |---|---|---|
@@ -950,13 +960,13 @@ C compilers sometimes give confusing messages. If the reported line looks fine, 
 | "A loop" above a `for` (anyone can see that) | "Add up all the values in the list" |
 | "Takes `a` and `numvals`, returns an `int`" | "Adds the values in an array and returns the sum" |
 
-The `//` style became official C with the C99 standard. `/* */` is older and can cover several lines.
+*(Added)* The `//` style became official C with the C99 standard. `/* */` is older and can cover several lines.
 
 **Style** changes nothing for the compiler, but a great deal for the reader. The lecturer compares code to poetry rather than prose: where a line breaks matters. He shows the same program with ragged indentation and stray blank lines. It gives the same result and is much harder to read.
 
 - **Indent** what is inside a function, and again what is inside a loop. Line up each closing brace. Choose one style and keep to it.
 - **Name** things so that they explain themselves: `addNums`, `numvals`, `sum`.
-- Short names such as `i` and `j` are fine for loop counters.
+- Long names explain more, and the editor can complete them for you, but they make lines long and harder to read. Short names such as `i` and `j` are fine for loop counters.
 - **Split** the work into functions with clear boundaries.
 
 ### 3.3 Variables in C
@@ -1003,7 +1013,7 @@ In a shared project, follow the project's style. Newer compilers accept some Uni
 - **Assignment** (`sum = 0`) stores a value in the variable's location.
 - C **converts** between number types automatically. This is convenient, but it can quietly lose information.
 
-**Who chooses the address?** The compiler and the operating system together, not the programmer. You ask for "space for an `int` called `sum`". This is what makes the program portable.
+**Who chooses the address?** The compiler and the operating system together, not the programmer. You ask for "space for an `int` called `sum`". This is what makes the program portable. A variable may even be in a register and in memory at the same time, and the compiler keeps track of that.
 
 <!-- visual: memory cells with name labels; an assignment changes the value and leaves the label where it is -->
 
@@ -1038,7 +1048,7 @@ a is 3
 
 *(Added)* Most compilers warn about this if you turn warnings on with `gcc -Wall`. The extra brackets above tell the compiler that it was done on purpose.
 
-> **Correction:** The lecture says C has no separate Boolean type. That was true of early C. Since C99 there is a type `_Bool`, usually written `bool` after `#include <stdbool.h>`, and in C23 `bool`, `true` and `false` are part of the language itself. It behaves as a small integer holding 0 or 1, as the lecture says.
+> **Correction:** The lecture says C has no separate Boolean type, though it mentions that including a header gives you `bool`. The first part was true of early C. Since C99 there is a type `_Bool`, usually written `bool` after `#include <stdbool.h>`, and in C23 `bool`, `true` and `false` are part of the language itself. It behaves as a small integer holding 0 or 1, as the lecture says.
 
 #### Input and output
 
@@ -1071,7 +1081,7 @@ An **operator** performs a computation and builds expressions. Most are symbols,
 
 > **Note:** The lecture says `2.0` may be a `float` or a `double`, depending on the compiler. The C standard is definite: `2.0` is a `double`, and `2.0f` is a `float`.
 
-If a processor has no multiply or divide instruction, the compiler's library supplies the operation as code. Square root, sine and cosine are **functions** in the maths library, not operators.
+If a processor has no multiply or divide instruction, the compiler's library supplies the operation as code, or on a very small system the compiler may report that it is not supported. Square root, sine and cosine are **functions** in the maths library, not operators.
 
 #### Increment, conditional and comma operators
 
@@ -1214,7 +1224,7 @@ flowchart TD
 - `d` is tested first because a negative value has no real square root.
 - The shapes are a convention that helps other readers. The thinking matters more than the shapes.
 - As drawn, the chart **never stops**. That suits a program that waits for input for ever. Otherwise the last arrows should lead to a Stop oval.
-- Diamonds have only two exits because a hardware branch tests one condition: jump, or carry on. A choice between many options becomes a chain of yes/no tests.
+- Diamonds have only two exits by convention, because a hardware branch tests one condition: jump, or carry on. A choice between many options becomes a chain of yes/no tests.
 
 > **Note:** The slide writes "+" in both root formulas. The lecturer corrects this aloud: the second root has "−".
 
@@ -1229,6 +1239,8 @@ A flowchart is one kind of **control flow graph**. In 1966 Böhm and Jacopini pr
 | **Sequence** | One statement or sub-program after another | Blocks `{ }`, functions |
 | **Selection** | Choose a sub-program by a condition | `if`/`else`, `switch` |
 | **Iteration** | Repeat a sub-program while a condition holds | `while`, `do … while`, `for` |
+
+Iteration could even be built from a selection and a jump back, but it is so common that it counts as a structure of its own.
 
 ("Any computation" means anything a *Turing machine*, the standard theoretical model of a computer, can do.)
 
@@ -1332,9 +1344,16 @@ With 1, 2, 3 it prints the "complex solutions" message instead, because $2^2 - 4
 
 - `\n` starts a new line. The prompts leave it out, so your typing stays on the same line.
 - The space at the start of `" %f"` makes `scanf` skip spaces and line ends before the number.
+- *(Added)* The `&` in `&a` means "the address of `a`", so that `scanf` knows where to store the number ([6.1](#61-introduction-to-pointers)). Leaving it out is a serious mistake: the program may crash. `printf` needs no `&`, because it only needs the value.
 - *(Added)* With GCC on Linux, add `-lm` when compiling, to link the maths library.
 
 **Leaving early.** The lecturer's first version uses `return` inside the `if` instead of an `else`. It works, but he prefers one exit at the end of a function, because returns in the middle make code harder to follow.
+
+**A chain is tested from top to bottom.** In an `else if` chain only the first true condition counts, and the rest are skipped. Do not change the tested variable inside the chain, because that makes very confusing code.
+
+> **Correction:** The lecture says that changing `ch` inside one branch could trigger the next `else if`. It cannot: once a branch has run, the rest of the chain is skipped.
+
+**Code that never runs.** If both the `if` part and the `else` part return, a line after them can never run. The compiler may leave it out altogether. This is the **dead code** of [4.1](#41-structured-programming).
 
 #### Two mistakes with `if`
 
@@ -1452,9 +1471,13 @@ do {
 } while (ch != 'q');
 ```
 
-With both of these, typing `q` first runs through the chain and prints "Don't know how to handle that fruit" before the loop ends.
+With both of these, typing `q` first runs through the chain and prints "Don't know how to handle that fruit" before the loop ends. Testing for `q` inside the body as well would remove the message, but then the same test is written twice, so nothing is gained.
 
-> **Critical Distinction:** `while` may run **zero** times. `do … while` always runs **at least once**. Note the semicolon after its condition.
+> **Note:** The lecture points out this extra message only for `do … while`, and says that the dummy-value version performs as wanted. As written there, that version prints it too.
+
+(The output "1 apples" is not good English. The conditional operator of [3.4](#34-operators-in-c) can fix it: `apples == 1 ? "apple" : "apples"`.)
+
+> **Critical Distinction:** `while` may run **zero** times. `do … while` always runs **at least once**. Note the semicolon after its condition. In practice `do … while` is the less common of the two.
 
 **Where `while` is the natural choice:** you do not know in advance how many passes are needed. Printing the powers of 2 below a limit:
 
@@ -1504,6 +1527,8 @@ for (initialisation; condition; update)
 3. The **body** runs.
 4. **Update** runs after the body. Then go back to step 2.
 
+The variable that counts, usually `i`, is called the **index variable**. Because the test comes first, a `for` body can also run zero times, for example when N is 0.
+
 ```c
 #include <stdio.h>
 
@@ -1548,7 +1573,9 @@ while (i < N) {
 | Best when | The number of passes is known or predictable | The stopping condition is more complex |
 | Set-up and update | Together on one line | Spread through the code |
 
-You could even write `for (; ch != 'q'; )`, with **empty statements** in place of two parts. It is legal, but the lecturer advises against it because it confuses the reader.
+You could even write `for (; ch != 'q'; )`, with two of the three parts left out. It is legal, but the lecturer advises against it because it confuses the reader.
+
+> **Correction:** The lecture calls the missing parts "empty statements". The parts of a `for` header are *expressions*, and each may be left out. An empty statement is a lone `;`.
 
 **Two variables in one `for`**, using the comma operator:
 
@@ -1581,7 +1608,7 @@ Output:
 
 It is compact, but no faster, and harder to read.
 
-> **Exam Trap: overflow.** With N = 12345 the sum program correctly prints 76,193,340. With N at about 12 million it prints a **negative** number. The total no longer fits in a 32-bit `int`, so the top bit is set and the value reads as negative ([2.2](#22-negative-number-and-hexadecimal-representation)). C gives no warning. *(Added)* For this program the trouble starts at N = 65,537.
+> **Exam Trap: overflow.** With N = 12345 the sum program correctly prints 76,193,340. With N at about 12 million it prints a **negative** number. The total no longer fits in a 32-bit `int`, so the top bit is set and the value reads as negative ([2.2](#22-negative-number-and-hexadecimal-representation)). C gives no warning, so a program that may meet such large values must check the range itself. *(Added)* For this program the trouble starts at N = 65,537.
 
 <!-- visual: the order of initialisation, condition, body and update in a for loop, for N = 3 -->
 
@@ -1619,6 +1646,8 @@ default:
 | `m` | from case `'m'` down | 2 | 3 | 4 |
 
 The program reports 2 apples, 3 bananas and 4 mangoes, and prints "Don't know how to handle that fruit" each time, because `default` runs too.
+
+Fall-through can be used on purpose, to let several cases share code, but it is rarely worth the confusion.
 
 | | `if … else if` | `switch` |
 |---|---|---|
@@ -1664,7 +1693,7 @@ The compiled program of [2.6](#26-program-compilation) is one unbroken run of in
 
 The lecturer sums these up as **DRY: Don't Repeat Yourself**. If two parts of a program look much the same, move the common code to one place and call it from both. This is one kind of *refactoring*. DRY can also be overdone, so treat it as advice, not as a law.
 
-C has no `module` keyword, unlike Python. It uses header files ([5.2](#52-functions-in-c)) for a similar purpose.
+A **module** collects data and functions around one idea. C has no built-in modules, unlike Python. It uses header files ([5.2](#52-functions-in-c)) for a similar purpose.
 
 #### From repeated code to a function
 
@@ -1729,14 +1758,14 @@ Sum of the first 455 numbers is 103740
 The formula is written once, so it can be wrong in only one place, and fixed in one place.
 
 - **`void`** before the name means that the function returns no value.
-- Empty brackets `()` mean that it takes no parameters.
+- Empty brackets `()` mean that it takes no parameters. ([5.2](#52-functions-in-c) explains why `(void)` is safer.)
 - `main` is a function too. It returns an `int`.
 - Some languages, such as Pascal, call a function without a return value a *procedure*. C calls both kinds functions.
-- Names follow the rules for variables ([3.3](#33-variables-in-c)), so `print sum` and `print-sum` are not allowed.
+- Names follow the rules for variables ([3.3](#33-variables-in-c)), so `print sum` and `print-sum` are not allowed. Name a function after what it does.
 
 #### Side effects and pure functions
 
-`print_sum` does more than compute: it changes what is on the screen. A change to the world outside the function is a **side effect**. Reading input is one as well.
+`print_sum` does more than compute: it changes what is on the screen. A change to the world outside the function is a **side effect**. Reading input is one as well. (The usual places are called **standard output**, the screen, and **standard input**, the keyboard.)
 
 A **pure function** only takes its arguments, computes and returns a value:
 
@@ -1804,7 +1833,7 @@ The square of 25 is 625
 - A separate declaration is needed when the call comes before the definition, or when the definition is in another file. In the second case the declaration goes in a header.
 - A very large input gives a **negative** square, because the result does not fit in 32 bits ([2.2](#22-negative-number-and-hexadecimal-representation)). Python would switch to a bigger number by itself. C does not, and gives no warning.
 
-> **Note:** The lecture says that in most compilers `f()` and `f(void)` mean the same. In a declaration they differed until C17: `f()` said nothing about the parameters, so wrong calls were not caught. C23 makes them the same. Writing `void` is always safe.
+> **Note:** The lecture says that in most compilers `f()` and `f(void)` mean the same. In a declaration they differed up to and including C17: `f()` said nothing about the parameters, so wrong calls were not caught. C23 makes them the same. Writing `void` is always safe.
 
 #### Four properties of a function
 
@@ -1856,6 +1885,8 @@ Checking the third line: $2 \times 1 + \frac{1}{2} \times 3.6 \times 1^2 = 3.8$.
 *(Added)* The lecture writes `1.0/2.0` for a reason. `1/2` would be integer division and give 0 ([3.4](#34-operators-in-c)).
 
 Now write the call as `dist(a, u, t)`, or even `dist(t, u, a)`. The program still compiles and runs, and prints **wrong** answers. C matches arguments to parameters **by position**. It does not look at the names in the calling code, and it knows nothing about units. Three `float`s were expected and three were given.
+
+Follow `dist(t, u, a)`: inside the function, `u` receives the time, `a` receives 2.0 and `t` receives 3.6. In the first pass the function therefore works with u = 0, and in the next with u = 0.5. Some other languages let you give each quantity a type or unit of its own, so that such a mix-up is caught. C's basic types do not.
 
 > **Exam Trap:** The names in the call do not have to match the names in the definition, and matching names do not protect you. Only order and type count.
 
@@ -1964,7 +1995,7 @@ While a program runs, memory holds its code, its data and also other programs. A
 
 To **call** (or *invoke*) a function, five things are needed:
 
-1. **Find the code.** The linker joins the object files into one executable. A lookup table in it says at which address each function starts.
+1. **Find the code.** The linker joins the object files into one executable. A lookup table in it says at which address each function starts. The operating system updates these addresses when it loads the program.
 2. **Pass the arguments**, in registers or in memory.
 3. **Jump** to the function's first instruction. This is a branch.
 4. **Give it storage** for its own variables.
@@ -1976,7 +2007,7 @@ The function that calls is the **caller**. The function being called is the **ca
 
 #### The stack
 
-The **runtime** is the supporting code that sets up memory and handles function calls. When a function is called, it gets a block of memory for its arguments and variables, called a **stack frame**.
+The **runtime** is the supporting code that sets up memory and handles function calls. When a function is called, it gets a block of memory for its arguments and variables, called a **stack frame**. On many systems the space is handed out in chunks of a fixed size, so a frame may be larger than its variables need.
 
 The lecture shows this with [Python Tutor](https://pythontutor.com/c.html), a website that runs C programs one line at a time and draws the memory:
 
@@ -2012,7 +2043,7 @@ Square of 10 is 100
 | After `y = x * x` | x = 10, y = ? | x = 10, y = 100 |
 | `square` has returned | x = 10, y = 100 | gone |
 
-A `?` means the variable has space but no value yet.
+A `?` means the variable has space but no value yet. (`square` could return `x * x` directly. The extra `y` is there so that something can be seen.)
 
 <!-- visual: step through this program line by line, showing the frame of square appear on top of main and disappear again -->
 
@@ -2043,7 +2074,7 @@ Each call creates a fresh stack frame ([5.3](#53-what-is-a-runtime)). Because of
 | **Base case** | An input whose answer is known without another call | $n \le 1$: the answer is 1 |
 | **Recurrence** | The answer in terms of the same function on a simpler input | $n! = n \times (n-1)!$ |
 
-It resembles proof by **induction** in mathematics: show that something holds for n = 1, then that if it holds for n it holds for n + 1.
+It resembles proof by **induction** in mathematics: show that something holds for n = 1, then that if it holds for n it holds for n + 1. The formula $n(n+1)/2$ for the sum of the first $n$ numbers can be proved in this way.
 
 The Fibonacci series is another example. Each number is the sum of the two before it, so the first two must be given.
 
@@ -2111,7 +2142,7 @@ The function gives 1 for negative numbers, although their factorial is not defin
 1. A function may be called once its declaration has been seen, and inside its own body it has been.
 2. Every call has its own frame, so the calls do not disturb each other.
 
-Recursion suits many mathematical definitions, and data structures such as **trees** and some **graphs**. In assembly language you would have to manage the frames by hand.
+Recursion suits many mathematical definitions, and some data structures, such as **trees** and **graphs**. Not every language has allowed it. In assembly language you would have to manage the frames by hand.
 
 #### When there is no base case
 
@@ -2131,7 +2162,7 @@ Printing is slow, so only every 1000th call is shown. The program runs for a mom
 Segmentation fault (core dumped)
 ```
 
-No "Exit" line ever appears, because no call ever finishes.
+No "Exit" line ever appears, because no call ever finishes. In Replit's own console the lecturer saw only an exit status of −1, which means that the program ended abnormally. The message above appears in the shell.
 
 | | `while (1)` | Endless recursion |
 |---|---|---|
@@ -2139,7 +2170,7 @@ No "Exit" line ever appears, because no call ever finishes.
 | Ends? | Never by itself | Yes: the stack runs out and the program is killed |
 
 - The limit depends on the compiler and the operating system. *(Added)* Running out of stack space is called a **stack overflow**.
-- A **segmentation fault** means that the program touched memory it was not allowed to use. You will meet it often with pointers.
+- A **segmentation fault** means that the program touched memory it was not allowed to use. The name comes from the *segments* into which a program's memory is divided. You will meet it often with pointers.
 - A **core dump** is a copy of the program's memory saved for debugging. The name comes from the magnetic *core memory* of early computers. Most systems now have it turned off.
 
 > **Exam Trap:** A base case is not enough. Each call must also move *towards* it. Here `n+1` would move away from a test such as `n <= 1`.
@@ -2157,7 +2188,7 @@ If several people write one program, can they all use a variable called `i`? The
 | Term | Question it answers |
 |---|---|
 | **Scope** | In which part of the *code* can this name be seen? |
-| **Lifetime** | During which part of the *run* does the variable exist? |
+| **Lifetime** | During which part of the *run* does the variable exist? For an ordinary local variable, it begins when the running program reaches its block or declaration |
 
 C uses mostly **block scope**: a variable can be used from its declaration to the closing `}` of the block it is in. Unlike Python, C requires every variable to be declared before use. Scope decides only whether a name can be *seen*. It does not offer "may read but not change".
 
@@ -2196,7 +2227,7 @@ a = 10
 b = 15
 ```
 
-- A block does not need an `if` or a loop in front of it.
+- A block does not need an `if` or a loop in front of it. An empty block `{ }` and a lone `;` are valid too.
 - The inner block can see the outer `a`, and the outer `b` until its own `b` is declared.
 - The inner `b` is a **new variable** that hides the outer one. This is called **shadowing**. When the block ends, the outer `b` is visible again, unchanged.
 - Without the inner braces, `int b = 20;` would be an error: *redefinition of 'b'*.
@@ -2372,7 +2403,7 @@ While `p` holds the address of `x`, `*p` and `x` are **the same storage**. After
 
 #### Words and data sizes
 
-A **bit** is the smallest unit of storage and a **byte** is the unit of addressing. A **word** is the amount a processor handles at once. It usually matches the registers, so a "32-bit" or "64-bit" processor is named after its register width. Because the meaning of *word* depends on hardware and operating system, always say which size you mean.
+A **bit** is the smallest unit of storage and a **byte** is the unit of addressing. A **word** is the amount a processor handles at once. It usually matches the registers, so a "32-bit" or "64-bit" processor is named after its register width. Because the meaning of *word* depends on hardware and operating system, always say which size you mean. C has no keyword `word`. In this course a word is 32 bits.
 
 The C standard fixes only minimum sizes and their order:
 
@@ -2386,7 +2417,7 @@ $$1 = \text{sizeof(char)} \le \text{short} \le \text{int} \le \text{long} \le \t
 | `long` | 32 bits | **32 or 64 bits** |
 | `long long` | 64 bits | 64 bits |
 
-In theory a compiler could make all of them 64 bits wide. The word **octet** means exactly 8 bits, for cases where *byte* might be unclear.
+In theory a compiler could make all of them 64 bits wide. The word **octet** means exactly 8 bits, for cases where *byte* might be unclear: on some early machines a byte had 6 or 7 bits.
 
 **Data models** describe which sizes a system uses:
 
@@ -2420,7 +2451,7 @@ An `int` takes four bytes, and each byte has its own address ([6.1](#61-introduc
 
 #### The question
 
-$1234 = $ `0x04D2`, which takes two bytes: `04` and `D2`. (To turn binary into hex, group the bits in fours, as in [2.2](#22-negative-number-and-hexadecimal-representation): `0000 0100 1101 0010`.) If they are stored from address 0, which one goes first?
+$1234 = $ `0x04D2`, which needs 11 bits and so takes two bytes: `04` and `D2`. (To turn binary into hex, group the bits in fours, as in [2.2](#22-negative-number-and-hexadecimal-representation): `0000 0100 1101 0010`.) If they are stored from address 0, which one goes first?
 
 - **Think of a tape**, read from left to right: `04` at address 0, then `D2` at address 1.
 - **Think of a stack of boxes**, with low addresses at the bottom, filled in from the top: `04` goes at address 1 and `D2` at address 0.
@@ -2433,7 +2464,7 @@ Both are reasonable, and both have been used. The choice is called **endianness*
 | `0x12345678` at addresses 0, 1, 2, 3 | `12` `34` `56` `78` | `78` `56` `34` `12` |
 | Used by | Older machines such as Sun SPARC; **network byte order** | x86 (Intel and AMD) |
 
-Arm and RISC-V can support both.
+Arm and RISC-V can support both. Because x86 is so widespread, little endian is the more common of the two.
 
 <!-- visual: the four bytes of 0x12345678 dropping into addresses 0 to 3, with a switch for big or little endian -->
 
@@ -2441,7 +2472,7 @@ Arm and RISC-V can support both.
 
 The names come from *Gulliver's Travels*, in which people argue about which end of a boiled egg to open. Computer scientists borrowed them as a joke about their own long argument.
 
-> **Exam Trap:** Endianness is about the order of **bytes**. The bits inside a byte are not reversed: `0x12` stays `0x12`.
+> **Exam Trap:** Endianness is about the order of **bytes**. *(Added)* The bits inside a byte are not reversed: `0x12` stays `0x12`.
 
 #### Checking sizes with `sizeof`
 
@@ -2505,7 +2536,7 @@ Char[3] = 12
 - `%02X` prints in hex with at least two digits.
 - Byte 0 is `78`, the least significant one, so this machine is little endian.
 
-The lecture also prints the addresses. They were four consecutive numbers such as 140723542525756 to 140723542525759, and the address of `a` was the same as that of `c[0]`.
+The lecture also prints the addresses. They were four consecutive long numbers, in the run he explains ending in …92, …93, …94 and …95, and the address of `a` was the same as that of `c[0]`.
 
 *(Added)* `char` may be signed, so a byte of `80` or more would print as `FFFFFF80`. Use `unsigned char` when looking at raw bytes.
 
@@ -2541,7 +2572,9 @@ Only powers of 2 matter in practice. Large blocks may also be aligned to a **pag
 
 <!-- visual: memory in rows of four bytes; slide an int along it and see how many rows must be read -->
 
-The compiler normally aligns variables for you. The language lets you break the rule with a pointer. Some systems then work slowly, and others give a wrong result or stop the program.
+*(Added)* The compiler normally aligns variables for you.
+
+The language does not enforce alignment, and a pointer can break the rule. Some systems then work slowly, and others read the wrong data. *(Added)* Some stop the program.
 
 #### The lecture's experiment
 
@@ -2721,7 +2754,7 @@ n = 1    Address inside function: 7ffd5a09e6b4
 ```
 
 - **The global `a` is far from the others**, at a much lower address.
-- **Each local `a` is a different variable.** After `int a;` in `main`, the name `a` no longer means the global one there. It is shadowed ([5.5](#55-scopes-in-c)).
+- **Each local `a` is a different variable.** After `int a;` in `main`, the name `a` no longer means the global one there. It is shadowed ([5.5](#55-scopes-in-c)). A pointer that was set to `&a` before that line would still reach the global one. Better not to reuse the name of a global variable at all.
 - **Each recursive call has its own `a`**, at a lower address than the one before, because the stack grows down.
 - If the line `int a;` in `func` is removed, `func` prints the *global* address every time. A function can see global variables, but never its caller's local ones.
 
@@ -2773,7 +2806,7 @@ The lines that deal with `i`:
 
 - `s0` points to the function's stack frame. `i` lives 20 bytes below it, so `&i` is simply `s0 − 20`. The real number is known only when the program runs.
 - **The waste:** `sw a5` stores `i`, and the very next instruction loads the same value back. The compiler turned each C statement into its own piece of code without looking at the neighbours. This is *unoptimised* code.
-- With optimisation turned on, it would keep `i` in a register and drop the extra load. *(Added)* With GCC, use an option such as `-O2`.
+- With optimisation turned on, it would drop the extra load. If the program did not use `&i`, it could keep `i` only in a register. *(Added)* With GCC, use an option such as `-O2`.
 
 > **Correction:** The lecture gives the author's first name as Michael. It is Matt Godbolt.
 
@@ -2849,7 +2882,7 @@ $$\text{address of } A[i] = \text{address of } A[0] + i \times \text{size of one
 
 <!-- visual: a row of ten boxes with addresses 60 to 96; choose i and see the address calculation -->
 
-> **Key Insight:** Reaching element 9 takes no longer than reaching element 0: one multiplication and one addition. Lists in some other languages do not promise this, though they have other advantages.
+> **Key Insight:** Reaching element 9 takes no longer than reaching element 0: one multiplication and one addition. This is called **constant time**. Lists in some other languages do not promise this, though they have other advantages.
 
 **Counting starts at 0.** The first element is `A[0]` because its distance from the start is 0. With 10 elements the last is `A[9]`.
 
@@ -2878,6 +2911,8 @@ For `D`, `[5]=3.14` jumps to element 5, and the following values continue from t
 | Element | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 to 19 |
 |---|---|---|---|---|---|---|---|---|---|
 | Value | 1.0 | 2.0 | 0 | 0 | 0 | 3.14 | 7.0 | 8.2 | 0 |
+
+The original C did not accept a `const int` as a size, as for `B` here. Newer compilers do, though standard C still does not treat it as a true constant ([7.2](#72-introduction-to-arrays---part-ii)).
 
 If you are unsure about the notation, declare the array first and fill it with a `for` loop. That takes one more step and leaves no doubt.
 
@@ -2951,7 +2986,7 @@ $$\text{number of elements} = \frac{\texttt{sizeof(A)}}{\texttt{sizeof(int)}}$$
 
 #### Uninitialised arrays
 
-Adding up an array that was never filled gives nonsense. With 10,000 elements the lecture's program printed a large negative sum, although nothing had been stored. The array holds whatever was in that memory before, and C does not clear it, in order to save time.
+Adding up an array that was never filled gives nonsense. In the lecture, 1,000 elements happened to add up to 0, 10,000 gave a very strange number and 100,000 a negative one, although nothing had been stored. (The negative sum was probably overflow, as in [2.2](#22-negative-number-and-hexadecimal-representation).) The array holds whatever was in that memory before, and C does not clear it, in order to save time.
 
 With `int A[Nmax] = {0};` the sum is 0. With `{10}` it is 10. With `{10, 20, [5]=100}` it is 130.
 
@@ -3050,6 +3085,8 @@ For `int A[10];`, what happens with `A[10]`, `A[11]` or `A[25]`?
 | It reveals data that should stay private, such as a password | Worst: a **security hole** |
 
 Declaring more space than you use is fine. If you do not know how many numbers a user will enter, choose a maximum such as 100, and make sure the program never goes past it.
+
+Ideally the compiler would refuse an index it can see is too large, or the program would raise an error that can be handled. C does neither.
 
 **Arrays next to each other.** After
 
@@ -3156,6 +3193,8 @@ and prints the addresses. The last four digits in one run were:
 
 `A` was declared first and was placed higher. `B` was placed 16 bytes below it. Inside each array the addresses still go **up**.
 
+> **Correction:** The previous lecture ([7.3](#73-pointer-arithmetic)) says that this order depends partly on endianness. It does not. Endianness ([6.2](#62-endianness)) concerns only the bytes inside one value. Which of two arrays comes first is the compiler's choice.
+
 Then the program reads outside both arrays:
 
 | Expression | Goes to | Result in the lecture |
@@ -3195,7 +3234,7 @@ Strings have different lengths, so the end must be marked. C puts a byte with th
 | Code | Meaning |
 |---|---|
 | `\n` | New line |
-| `\t` | Tab |
+| `\t` | Tab. Its width on the screen varies between programs |
 | `\0` | Null character |
 
 The names *line feed* (LF) and *carriage return* (CR) come from typewriters: one moves the paper up a line, and the other returns to the start of the line. Files made on different systems end their lines with LF or with CR LF.
@@ -3368,7 +3407,7 @@ S2 = 'This is something new. ' - len 23
 - `strcat` starts writing on the old `\0`. It adds no space between the two texts.
 - `strcpy` starts again from the beginning and replaces what was there.
 
-> **Exam Trap:** `strcmp` returns 0 when the strings are **equal**, and 0 counts as *false*. So `if (strcmp(a, b))` is true when they **differ**. Write `strcmp(a, b) == 0`.
+> **Exam Trap:** `strcmp` returns 0 when the strings are **equal**, and 0 counts as *false*. *(Added)* So `if (strcmp(a, b))` is true when they **differ**. Write `strcmp(a, b) == 0`.
 
 *(Added)* If the strings differ, the result is negative when `a` comes first in character-code order and positive when `b` does. The lecture's second comparison gave −17, which is `'H'` (72) − `'Y'` (89). Do not rely on the exact number.
 
@@ -3383,7 +3422,7 @@ char cs[] = "नमस्ते India";
 printf("String = '%s'\n", cs);
 ```
 
-This prints correctly. C just passes the bytes on, and the console draws them. The editor and the console may draw joined letters slightly differently.
+This prints correctly. C just passes the bytes on, and the console draws them. The editor and the console may draw joined letters slightly differently. But `strlen` now counts **bytes**, not characters, because each Hindi letter takes several bytes. That is one reason for the wide strings below and their own function, `wcslen`.
 
 **As a wide string.** A **wide character** (`wchar_t`) uses the same number of bytes for every character. The `L` before the quotes marks a wide string:
 
@@ -3512,13 +3551,15 @@ This creates a **new type**, `struct Fruit`. Its parts are called **fields**. An
 - **Nested.** A field may be another structure. A student record can hold a `struct Address` with house number, street, city, state and PIN code.
 - **Recursive.** A field may be a *pointer* to the same kind of structure. **Linked lists** and **trees** are built this way. They belong to a course on data structures and are only mentioned here.
 
+*(Added)* A nested structure is part of the outer one, so it is copied with it. Only data behind a *pointer* is shared.
+
 #### Three rules to know before you start
 
 1. **Size.** The size of a structure is *not* always the sum of its fields. The compiler may add unused bytes, called **padding**, so that each field is aligned ([6.3](#63-alignment)). Always ask `sizeof`. [8.2](#82-examples-of-struct---i) shows an example.
 2. **Copying.** `a = b;` is allowed for two structures of the same type. It copies every field.
 3. **Comparing.** `a == b` is **not** allowed. Write a function that compares field by field.
 
-**Shallow and deep copies.** If a field is a pointer, `a = b;` copies the *address*. Both structures then point to the same data, and a change made through one is seen through the other. That is a **shallow copy**. A **deep copy** also copies the data that is pointed to, and C does not do this for you. [8.3](#83-examples-of-struct---ii) returns to this point.
+**Shallow and deep copies.** If a field is a pointer, `a = b;` copies the *address*. Both structures then point to the same data, and a change made through one is seen through the other. A **deep copy** would also copy the data that is pointed to, and C does not do this for you. *(Added)* Copying only the address is called a **shallow copy**. [8.3](#83-examples-of-struct---ii) returns to this point.
 
 ### 8.2 Examples of Struct - I
 
@@ -3617,7 +3658,7 @@ Size of Dummy: 24
 Size of Reordered: 32
 ```
 
-The fields add up to $1 + 2 + 4 + 4 + 8 = 19$ bytes. Each field must start at a multiple of its own size, so the compiler leaves gaps.
+The fields add up to $1 + 2 + 4 + 4 + 8 = 19$ bytes. Each field must start at a multiple of its own size, so the compiler leaves gaps. Nothing guarantees what the gap bytes contain. The second order takes a third more memory than the first (32 bytes against 24), for the same 19 bytes of data.
 
 **First order** (addresses counted from the start of the structure):
 
@@ -3734,7 +3775,7 @@ bananas.quantity = 30;            // price stays as it was in apples
 
 This is a handy way to start from one record and change a few fields. `apples` does not change.
 
-**An array inside a structure is copied too:**
+**An array inside a structure is copied too.** The lecture calls this a deep copy:
 
 ```c
 #include <stdio.h>
@@ -3829,7 +3870,7 @@ Bark
 
 > **Correction:** The lecture describes `speak` as a "void star" pointer that says nothing about the return value. Its type does say something: `void (*speak)()` points to a function that **returns nothing**. `void *` is a different type.
 
-The same call, `speak()`, now behaves differently for each animal. This is the basic idea of **object-oriented programming**. The lecturer advises against building C programs this way, since readers do not expect it. If you need objects, use a language made for them.
+The same call, `speak()`, now behaves differently for each animal. This is the basic idea of **object-oriented programming**, where each object has a table of its functions, called *methods*. The lecturer advises against building C programs this way, since readers do not expect it. If you need objects, use a language made for them.
 
 ### 8.4 Typedef in C
 
@@ -3876,7 +3917,7 @@ inside y: 20
 inside z: 30
 ```
 
-**The pattern:** `typedef` *existing type* *new name* `;`. The new name is always the last word.
+**The pattern:** `typedef` *existing type* *new name* `;`. For simple types and structures the new name comes last. *(Added)* This is not true of every type: in `typedef int Row[5];` the new name is `Row`, in the middle.
 
 - `D1 x` now replaces `struct D1 x`.
 - `x.x` is allowed. The variable `x` and its field `x` are different things.
@@ -3904,7 +3945,7 @@ This works, and `a` behaves like an `int`. But it makes the program *harder* to 
 
 It helps in one case: when the type may have to change later. If a program uses `typedef double my_number;` throughout, one edited line switches everything to `float`, or to the 16-bit floats of some graphics processors.
 
-> **Exam Trap:** `typedef` creates a new *name*, not a new kind of data. The compiler treats `my_number` and `int` as the same type.
+> **Exam Trap:** `typedef` creates a new *name*, not a new kind of data, although the lecture speaks of a "new type". The compiler treats `my_number` and `int` as the same type.
 
 *(Added)* Changing the type does not change format codes such as `%d`, so check those too.
 
@@ -3992,7 +4033,7 @@ c = Hol and x = 0x6c6f48
 
 Read the number from the right: `48` = H, `6f` = o, `6c` = l, and the `\0` is the top byte, 00.
 
-> **Exam Trap:** The lecture first copies `"Hola"`, and the compiler warns that this always overflows. The text has 4 letters **plus** the `\0`, which is 5 bytes, and the array has 4.
+> **Exam Trap:** The lecture first copies `"Hola"`, and the compiler warns that this always overflows. The text has 4 letters **plus** the `\0`, which is 5 bytes, and the array has 4. The run still printed `Hola` and `0x616c6f48`, which is luck. A second warning came from the missing `#include <string.h>`.
 
 #### Looking inside a `float`
 
@@ -4048,7 +4089,7 @@ x is 0, y is 4
 ```
 
 - The compiler numbers the names from 0: `MON` = 0, `TUE` = 1, and so on to `SUN` = 6.
-- `MON` is **not a string**. It has no quotes, and capitals matter.
+- `MON` is a **token**, which means one piece of the source code. The compiler treats it as a number. It is **not a string**. It has no quotes, and capitals matter.
 - `printf` can show only the number. The word is not in the finished program, though a *debugger* can usually show it.
 - `typedef` ([8.4](#84-typedef-in-c)) is optional here.
 
@@ -4161,7 +4202,7 @@ int main(void) {
 | After the function returns | Gone | Still there |
 | Usable from other functions | No | No: only its *lifetime* is long, not its scope ([5.5](#55-scopes-in-c)) |
 
-`a` may happen to get the same address twice, but nothing guarantees it. The code of `func` exists only once, however often it is called.
+`a` may happen to get the same address twice, because a released frame is reused by later calls. Nothing guarantees it. The code of `func` exists only once, however often it is called.
 
 > **Correction:** The lecture says that global and `static` variables are stored in the *heap*. As explained in [6.4](#64-pointers--variables), they normally have an area of their own, the data segment. The heap is for memory requested while the program runs. The lecture's point is still right: both lie outside the stack and survive function calls.
 
@@ -4184,7 +4225,7 @@ To get dynamic memory, a program calls a function of the C runtime and receives 
 
 Lectures: [9.2 Dynamic Memory Allocation in C](https://www.youtube.com/watch?v=eUSzDTn3dVw)
 
-This section explains the functions that request and release heap memory, which [9.1](#91-heap-and-stack-frames) introduced.
+This section explains the functions that request and release heap memory, which [9.1](#91-heap-and-stack-frames) introduced. Using them is called **dynamic** or **manual memory allocation**, because your program must do the releasing itself.
 
 #### Requesting memory: `malloc`
 
@@ -4238,7 +4279,7 @@ After many such steps the free memory is broken into small pieces. This is **fra
 
 `realloc` is useful when an array or string must grow. If the memory just behind the block is free, it can simply be extended. The course does not use `calloc` and `realloc` further.
 
-*(Added)* After `realloc`, use only the pointer it returns. The old one may no longer be valid.
+*(Added)* After a successful `realloc`, use only the pointer it returns. The old one may no longer be valid. If it fails, it returns `NULL` and the old block stays valid, so do not overwrite your only pointer: store the result in a second one and check it first.
 
 #### The size is your job
 
@@ -4257,7 +4298,7 @@ This section uses `malloc` and `free` from [9.2](#92-dynamic-memory-allocation-i
 
 #### An uninitialised pointer
 
-`int *p;` creates a pointer with an **unknown** value, just as `int a;` creates an unknown number. In the lecture, printing it showed a large meaningless address.
+`int *p;` creates a pointer with an **unknown** value, just as `int a;` creates an unknown number. In the lecture, printing it showed a large meaningless address. The uninitialised `b` in the same program happened to be 0, so you cannot even rely on seeing nonsense. Checking tools (*linters*) may warn you.
 
 This is worse than `NULL`. Following `NULL` stops the program at once, so you notice the mistake. A random address may be valid by accident, and then the bug stays hidden until some other day. Give every variable a value when you declare it. *(Added)* For a pointer without a target yet, write `int *p = NULL;`.
 
@@ -4312,7 +4353,7 @@ Output:
 | Mistake | In the lecture | In general |
 |---|---|---|
 | **Reading past the end:** printing 30 elements of 20 | Garbage values after the 20th | May also crash |
-| **Use after free:** `free(p); p[1] = 30;` | It worked, but other elements had changed, since another function had used the memory | Data is silently overwritten |
+| **Use after free:** `free(p); p[1] = 30;` | It worked, but other elements had changed. The lecturer's guess: `free` or another function had written into the block | Data is silently overwritten |
 | **Double free:** `free(p); free(p);` | The *runtime* stopped with "double free detected" | Can damage other data and open security holes |
 
 After `free(p)`, the pointer still holds the **old address**. The memory is just no longer yours.
@@ -4376,7 +4417,7 @@ With **10 million** elements each, it prints nothing at all. Run in the shell wi
 Segmentation fault (core dumped)
 ```
 
-The stack was too small, and the program failed as soon as it entered the function, before the first `printf`. The limit depends on the operating system and its settings. *(Added)* On Linux it is usually 8 MB, which fits this result.
+The stack was too small, and the program failed as soon as it entered the function, before the first `printf`. The stack can grow a little on demand, but only up to a limit, which depends on the operating system and its settings. *(Added)* On Linux it is usually 8 MB, which fits this result.
 
 #### The same array on the heap
 
@@ -4607,11 +4648,11 @@ External storage is far too large and too slow to manage by address. Programs ma
 
 (Services such as Amazon S3 use *object storage*, which has no real folders but follows a similar idea.)
 
-A program asks for access through **system calls**: functions of the operating system. The system checks permissions, handles the hardware and deals with several programs wanting the same device.
+A program asks for access through **system calls**: functions of the operating system's kernel ([2.7](#27-role-of-operating-system-in-a-computer)). The system checks permissions, handles the hardware and deals with several programs wanting the same device.
 
 #### Files in C
 
-C describes an open file with a structure called **`FILE`**, defined in `stdio.h`. (It is one of the few names in C written in capitals.) It holds information *about* the file, such as whether it may be written and how far you have read. It is not the file's content.
+C describes an open file with a structure called **`FILE`**, defined in `stdio.h`. (It is one of the few names in C written in capitals.) It holds information *about* the file, such as whether it may be written and how far you have read. It is not the file's content. Such data about data is called **metadata**.
 
 You never handle a `FILE` directly. You use a pointer to it, a **file pointer**:
 
@@ -4678,7 +4719,7 @@ This section reads files that contain text, using `fopen` and `fclose` from [10.
 
 A **text file** holds characters in an encoding such as ASCII or Unicode ([2.4](#24-character-representation-and-encoding)), so people can read it in an editor. `main.c` is a text file. A compiled program is a **binary file**, and an editor shows it as nonsense.
 
-**Numbers are different in the two.** In a text file, 12345678 is eight characters and takes 8 bytes. As an `int` it takes 4 bytes, like 1 or 123. Reading a number from text means converting it.
+**Numbers are different in the two.** In a text file, 12345678 is eight characters and takes 8 bytes. As an `int` it takes 4 bytes, like 1 or 123. (A number with 20 digits would not fit in an `int` at all. It needs 8 bytes or even more.) Reading a number from text means converting it.
 
 #### The functions
 
@@ -4830,7 +4871,7 @@ Line 2: length = 25
 Found 2 values: 2 and 3.140000
 ```
 
-1. **`%s` reads one word.** It stops at **white space**: a space, tab or newline. The white space itself is not read.
+1. **`%s` reads one word.** It stops at **white space**: a space, tab or newline. The white space after the word is not read. Before a word, `%s` skips any white space, and several spaces count as one.
 2. **The position is remembered.** The `FILE` structure records how far you have read, and each call continues from there.
 3. **The first `fgets` gets only the newline**, because the two words before it were already read.
 4. **Fixed text in the format must match exactly.** `pi to`, `decimal places is` are compared with the file and skipped. `%d` and `%f` are stored.
@@ -4985,7 +5026,7 @@ Both functions take the same four arguments:
 | 3 | `5` | Number of elements |
 | 4 | `fp` or `fin` | The file |
 
-A whole array goes in or out in one call. *(Added)* `fread` returns how many elements it really read, so the loop uses `n` and not a fixed 5.
+A whole array goes in or out in one call. The number of bytes is simply argument 2 times argument 3, so `sizeof(char)` with 20 elements would move all of `out.bin` as well. *(Added)* `fread` returns how many elements it really read, so the loop uses `n` and not a fixed 5.
 
 #### Looking inside a binary file
 
@@ -5043,7 +5084,7 @@ Embedded systems often keep one fact in one bit: is this switch on, should that 
 | `^` | XOR (exclusive or) | Exactly one bit is 1 | 0110 |
 | `~` | NOT (one's complement) | The bit was 0 (one operand only) | `~1100` = 0011 |
 | `<<` | Shift left | Bits move left, 0s fill in on the right | |
-| `>>` | Shift right | Bits move right | |
+| `>>` | Shift right | Bits move right. *(Added)* An `unsigned` number is filled with 0s on the left. For a negative signed number, the result depends on the compiler | |
 
 The operators work on all bits of a number at the same time.
 
@@ -5222,7 +5263,7 @@ size of x: 4
 ```
 
 - **Why is `c` 2?** 10 is `1010` in binary. `c` has only 3 bits, so it keeps the last three, `010`, which is 2.
-- **Why 4 bytes?** The fields need $5 + 5 + 3 + 3 = 16$ bits, or 2 bytes. The compiler packs them into a whole `unsigned int`. Without the bit widths, the structure would take 16 bytes.
+- **Why 4 bytes?** The fields need $5 + 5 + 3 + 3 = 16$ bits, or 2 bytes. The compiler packs them into a whole `unsigned int`. Without the bit widths, the structure would take 16 bytes. Changing one width can change the total size in ways that are hard to predict.
 
 The lecturer advises **against** bit fields unless you have a clear reason. How the bits are packed is up to the compiler, and readers may be confused. With masks you control every bit yourself.
 
@@ -5299,13 +5340,13 @@ From here on, wherever `some_text` appears in the code, it is replaced by `some_
 | Code | **Copied** to every place where it is used | Exists once |
 | Cost of a call | None | Copying arguments, new stack frame |
 | Types | Any | Fixed |
-| Type checking | None | By the compiler |
+| Type checking *(added)* | None | By the compiler |
 | Recursion | Not possible in a useful way | Yes |
 | Can create new code | Yes (**code generation**) | No |
 
 **Inline functions** lie between the two. They are real functions with types, but the compiler may put their code directly in place of the call. This suits very small functions.
 
-Use macros with care. With too many of them you invent a private language that nobody else can read. For code that is shared or reused, write functions.
+Use macros with care. With too many of them you invent a private language that nobody else can read. For code that is shared or reused, write functions. Libraries do contain macros, but consist mainly of functions.
 
 <!-- visual: type an argument into SQR(x) or ABS(x) and see the expanded text step by step -->
 
@@ -5395,6 +5436,8 @@ Output:
 20
 0.8
 ```
+
+One way out is to write `SQR1((2 + 4))` with brackets in the *call*. But that is easily forgotten, so the brackets belong in the macro.
 
 The macro does not calculate $2+4$ first. It copies the text `2 + 4`:
 
@@ -5510,7 +5553,7 @@ Hello world
 printf("Error in %s, line %d\n", __FILE__, __LINE__);
 ```
 
-They are filled in at compile time, and most of this information no longer exists in a finished program. `__FILE__` and `__LINE__` are the most useful, because they show where a message comes from.
+The two underscores at each end are a convention for such built-in names. They are filled in at compile time, and most of this information no longer exists in a finished program. `__FILE__` and `__LINE__` are the most useful, because they show where a message comes from.
 
 > **Note:** `__func__` is strictly not a macro. The compiler provides it as a hidden string variable in each function. You use it in the same way.
 
@@ -5563,7 +5606,7 @@ After adding `#define And But` at the top of `inctest.cc`, every separate word `
 
 #### Endless inclusion
 
-The lecture's file `recur.cc` includes *itself*. The preprocessor goes on until it reaches its limit, 200 levels, and then stops with an error. There is no exit condition, unlike in good recursion ([5.4](#54-recursion)).
+The lecture's file `recur.cc` includes *itself*. The preprocessor goes on until it reaches its limit, 200 levels, and then stops with an error. There is no exit condition, unlike in good recursion ([5.4](#54-recursion)). An `#ifdef` could provide one, but a file that includes itself is not a good idea in any case.
 
 #### What to include, and what not
 
@@ -5596,7 +5639,7 @@ This section splits a real program into files. It uses headers from [11.4](#114-
 
 `quad1`, in `arith.c`, returns one root of a quadratic equation. `main.c` calls `quad1(1, 2, 1)`. The equation $x^2+2x+1=0$ has the root $-1$.
 
-**Without a declaration**, the lecture's program printed `0.000000`. Each `.c` file is compiled alone. While compiling `main.c`, the compiler knew nothing about `quad1` and *assumed* that it returns an `int`. So arguments and result were passed in the wrong way. There was only a warning.
+**Without a declaration**, the lecture's program printed `0.000000`. Each `.c` file is compiled alone. While compiling `main.c`, the compiler knew nothing about `quad1` and *assumed* that it returns an `int`. So arguments and result were passed in the wrong way. There was only a warning. Calling `sqrt` without `#include <math.h>` leads to the same kind of warning.
 
 **With a declaration** above the call, the result is right:
 
@@ -5703,7 +5746,7 @@ The solution has two parts:
 
 #### Keeping a variable private: `static`
 
-`static float localvar = 23;` outside all functions is visible in **this file only**. `func2` and `func3` can use it, but `main.c` cannot. Using `localvar` there gives *undeclared identifier*. Adding `extern float localvar;` to the header does not help: compiling `arith.c` then fails, because `static` and `extern` contradict each other.
+`static float localvar = 23;` outside all functions is visible in **this file only**. `func2` and `func3` can use it, but `main.c` cannot. Using `localvar` there gives *undeclared identifier*. Adding `extern float localvar;` to the header does not help: compiling `arith.c` then fails, because the header first declares the variable as shared and the `static` line then says that it is not.
 
 > **Critical Distinction:** `static` has two meanings.
 >
@@ -5762,11 +5805,11 @@ This is fine for small projects. In a project with 1,000 files, changing one of 
 
 #### Incremental compilation with `make`
 
-**Incremental compilation** keeps the object files and compiles only what has changed. For one changed file out of 1,000, that is 1 compilation and 1 link instead of 1,001 steps.
+**Incremental compilation** keeps the object files and compiles only what has changed. For one changed file out of 1,000, that is 1 compilation and 1 link instead of 1,001 steps. Linking 1,000 object files still takes some time.
 
 **How is a change noticed?** By comparing times. If a `.c` file is newer than its `.o` file, it must be compiled again. The program **`make`** does this for you. It reads its rules from a file called `Makefile`.
 
-*(Added)* The lecture shows a Makefile made by its editor. This is a simpler one for the same project:
+*(Added)* The lecture shows a Makefile made by its editor, with variables for the names and shorthand such as `$@` for "the target". This is a simpler one for the same project:
 
 ```make
 all: main
@@ -5794,8 +5837,8 @@ clean:
 |---|---|
 | `make main` | Builds `main`, running only the steps needed |
 | `make main` again | *'main' is up to date*: nothing to do |
-| `make` | Uses the first target, `all`, which needs `main` |
-| `make clean` | Deletes the created files. No file named `clean` is made |
+| `make` | Uses the first target, `all`, which needs `main`. If all is built: *Nothing to be done for 'all'* |
+| `make clean` | Deletes the files named in its rule, and nothing else. No file named `clean` is made |
 | `make abc` | *No rule to make target 'abc'* |
 
 **State the dependencies carefully.** The lecture's Makefile says that `main` depends on *all* source and header files. This is simple and safe, but every change then compiles everything. In a large project, list only what each file really needs. If you forget one, `make` will not notice that change.
@@ -5828,7 +5871,8 @@ clean:
 | Program counter | Holds the address of the next instruction | [1.4](#14-loops-conditions--branches) |
 | Two's complement | Usual way to store negative whole numbers: invert all bits and add 1 | [2.2](#22-negative-number-and-hexadecimal-representation) |
 | Mantissa and exponent | The two parts of a floating point number, besides the sign | [2.3](#23-floating-point-representation) |
-| Compiler, assembler, linker | C to assembly, assembly to object code, object files to executable | [2.6](#26-program-compilation), [11.6](#116-compilation-process-of-c-programs) |
+| Compiler | Translates C into machine code | [2.6](#26-program-compilation) |
+| Linker | Joins object files and libraries into one executable | [5.2](#52-functions-in-c), [11.6](#116-compilation-process-of-c-programs) |
 | Declaration | States the name and types of something | [5.2](#52-functions-in-c) |
 | Definition | Creates it: the function's code or the variable's storage | [5.2](#52-functions-in-c), [11.5](#115-multifile-projects-in-c) |
 | Pass by value | A function receives copies of its arguments | [5.2](#52-functions-in-c) |
@@ -5846,7 +5890,7 @@ clean:
 | Stream | A file seen as a sequence of bytes | [10.1](#101-introduction-to-file-handling-in-c) |
 | Mask | A number that selects certain bits | [10.5](#105-bit-manipulation) |
 | Macro | A name replaced by text before compiling | [11.1](#111-introduction-to-macros-in-c) |
-| Prototype | A function's name, parameter types and return type | [11.5](#115-multifile-projects-in-c) |
+| Prototype | A function's name, parameter types and return type | [5.2](#52-functions-in-c), [11.5](#115-multifile-projects-in-c) |
 
 ### Types on a typical 64-bit machine
 
@@ -5863,7 +5907,7 @@ clean:
 | String | | | `%s` |
 | Result of `sizeof` | 8 | | `%zu` |
 
-`scanf` needs `%lf` for a `double`.
+*(Added)* The digits of precision are not from the lectures. Neither is this: `scanf` needs `%lf` for a `double`.
 
 ### Formulas
 
@@ -5887,6 +5931,8 @@ clean:
 | Clear bit n | `x = x & ~(1 << n)` |
 | Toggle bit n | `x = x ^ (1 << n)` |
 | Check bit n | `if (x & (1 << n))` |
+
+*(Added)* For bit 31 write `1u << 31` ([10.5](#105-bit-manipulation)).
 
 ### Library functions
 
@@ -5945,10 +5991,10 @@ clean:
 | Mistake | Section |
 |---|---|
 | Leaving out braces, so that `if` controls only one statement | [4.3](#43-control-flow-in-c---examples) |
-| Writing `=` where `==` is meant *(added)* | [3.4](#34-operators-in-c) |
+| Writing `=` where `==` is meant | [3.3](#33-variables-in-c) |
 | Forgetting `break` in a `switch` | [4.4](#44-loops-in-c) |
 | Using a variable before giving it a value | [4.3](#43-control-flow-in-c---examples), [5.5](#55-scopes-in-c) |
-| Forgetting `&` in `scanf` | [3.3](#33-variables-in-c) |
+| Forgetting `&` in `scanf` *(added)* | [4.3](#43-control-flow-in-c---examples) |
 | Going past the end of an array | [7.3](#73-pointer-arithmetic) |
 | Leaving no room for `\0` | [7.5](#75-strings-in-c) |
 | Comparing strings with `==` | [7.6](#76-string-functions) |
