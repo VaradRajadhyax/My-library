@@ -25,6 +25,7 @@ The course teaches C by first explaining the machine that C runs on. The lecture
 | 2 | [Representing Data and Programs](#week-2-representing-data-and-programs) |
 | 3 | [First C Programs, Variables and Operators](#week-3-first-c-programs-variables-and-operators) |
 | 4 | [Structured Programming and Control Flow](#week-4-structured-programming-and-control-flow) |
+| 5 | [Functions, Recursion and Scope](#week-5-functions-recursion-and-scope) |
 
 ---
 
@@ -1629,5 +1630,664 @@ The program reports 2 apples, 3 bananas and 4 mangoes, and prints "Don't know ho
 6. In what order do the parts of a `for` loop run? How many times does each run for N = 3? *([4.4](#44-loops-in-c))*
 7. Rewrite the powers-of-2 `while` loop as a `for` loop. *([4.4](#44-loops-in-c))*
 8. A `switch` has no `break` in `case 1`. What happens when the value is 1? *([4.4](#44-loops-in-c))*
+
+---
+
+## Week 5: Functions, Recursion and Scope
+
+*Lectures: [5.1 Why Functions?](https://www.youtube.com/watch?v=oDQ_DJku0iU) · [5.2 Functions in C](https://www.youtube.com/watch?v=tkNOz7RY81w) · [5.3 What is a Runtime](https://www.youtube.com/watch?v=_F60bmId1RA) · [5.4 Recursion](https://www.youtube.com/watch?v=zijXoNIQbpY) · [5.5 Scopes in C](https://www.youtube.com/watch?v=D9JiFNNNSMg)*
+
+### 5.1 Why Functions?
+
+Lectures: [5.1 Why Functions?](https://www.youtube.com/watch?v=oDQ_DJku0iU)
+
+Structured programming ([4.1](#41-structured-programming)) limits how a program may jump. The next step is to divide the program into named parts that can be used again. In C those parts are **functions**.
+
+#### Structure is for people
+
+The compiled program of [2.6](#26-program-compilation) is one unbroken run of instructions. The processor needs nothing more. A person looking at it could not say which part does what, or take one part out for use elsewhere. The C version means exactly the same, but its structure can be seen.
+
+| Idea | Meaning |
+|---|---|
+| **Modularity** | Build the program from self-contained parts, each with one kind of work |
+| **Reusability** | Use the same part in several places |
+| **Generalisation** | Give the part **arguments**, so one part covers many cases |
+
+The lecturer sums these up as **DRY: Don't Repeat Yourself**. If two parts of a program look much the same, move the common code to one place and call it from both. This is one kind of *refactoring*. DRY can also be overdone, so treat it as advice, not as a law.
+
+C has no `module` keyword, unlike Python. It uses header files ([5.2](#52-functions-in-c)) for a similar purpose.
+
+#### From repeated code to a function
+
+**Step 1: repeated code.** The sum of the first $n$ numbers is $n(n+1)/2$. Someone wants it for five values:
+
+```c
+int main() {
+  printf("Sum of the first 5 numbers is %d\n", 5 * (5+1)/2);
+  printf("Sum of the first 8 numbers is %d\n", 8 * (8+1)/2);
+  printf("Sum of the first 15 numbers is %d\n", 15 * (15+1)/2);
+  printf("Sum of the first 135 numbers is %d\n", 135 * (135+1)/2);
+  printf("Sum of the first 455 numbers is %d\n", 455 * (45+1)/2);
+}
+```
+
+The last line has a mistake: `45` where `455` was meant. Copying and editing invites such slips, and nothing warns you about them. *(Added)* It prints 10,465. The right answer is 103,740.
+
+**Step 2: a block.** Statements inside `{ }` form a **block**. Variables declared inside it do not disturb those outside ([5.5](#55-scopes-in-c)). On its own, a block gains little.
+
+**Step 3: a named block.** Give the block a name and it can be called:
+
+```c
+void print_sum_of_5()
+{
+  printf("Sum of the first 5 numbers is %d\n", 5 * (5+1)/2);
+}
+```
+
+This makes the program longer, but `main` now reads like a list of what the program does.
+
+**Step 4: a general function.** One **parameter** replaces all the copies:
+
+```c
+#include <stdio.h>
+
+void print_sum(int N)
+{
+  printf("Sum of the first %d numbers is %d\n", N, N * (N+1)/2);
+}
+
+int main()
+{
+  print_sum(5);
+  print_sum(8);
+  print_sum(15);
+  print_sum(135);
+  print_sum(455);
+  return 0;
+}
+```
+
+Output:
+
+```text
+Sum of the first 5 numbers is 15
+Sum of the first 8 numbers is 36
+Sum of the first 15 numbers is 120
+Sum of the first 135 numbers is 9180
+Sum of the first 455 numbers is 103740
+```
+
+The formula is written once, so it can be wrong in only one place, and fixed in one place.
+
+- **`void`** before the name means that the function returns no value.
+- Empty brackets `()` mean that it takes no parameters.
+- `main` is a function too. It returns an `int`.
+- Some languages, such as Pascal, call a function without a return value a *procedure*. C calls both kinds functions.
+- Names follow the rules for variables ([3.3](#33-variables-in-c)), so `print sum` and `print-sum` are not allowed.
+
+#### Side effects and pure functions
+
+`print_sum` does more than compute: it changes what is on the screen. A change to the world outside the function is a **side effect**. Reading input is one as well.
+
+A **pure function** only takes its arguments, computes and returns a value:
+
+```c
+int sum_to(int n)
+{
+  return n * (n+1) / 2;
+}
+```
+
+Pure functions are easier to reason about, because nothing outside them can change as a result of the call.
+
+### 5.2 Functions in C
+
+Lectures: [5.2 Functions in C](https://www.youtube.com/watch?v=tkNOz7RY81w)
+
+A function is a named block that can take arguments ([5.1](#51-why-functions)). This section gives C's exact rules for writing one, and shows what does and does not pass between a function and its caller.
+
+#### Declaration and definition
+
+| | **Declaration** (prototype) | **Definition** |
+|---|---|---|
+| Says | Name, input types and output type | How the work is done |
+| Looks like | `int square(int x);` | `int square(int x) { return x*x; }` |
+| Ends with | A semicolon | A block |
+| Needed by | The **compiler**, to check a call | The **linker**, to build the executable |
+
+**This explains `#include <stdio.h>`.** The header holds only *declarations* of `printf`, `scanf` and others. Their code was compiled long ago and is kept in the C standard library. The linker joins it to your program. `math.h` does the same for functions such as sine, cosine, powers and logarithms.
+
+```c
+#include <stdio.h>
+
+/* Declaration of a function used in other demos */
+int square(int x);
+
+/* Definition of the function declared above */
+int square(int x)
+{
+  return x*x;
+}
+
+/* Function without parameters: void argument, void return */
+void demo_fun_1(void)
+{
+  int x = 0;
+  printf("Enter a number: ");
+  scanf(" %d", &x);
+  printf("The square of %d is %d\n", x, square(x));
+}
+
+int main(void) {
+  demo_fun_1();
+  return 0;
+}
+```
+
+Output, typing `25`:
+
+```text
+Enter a number: 25
+The square of 25 is 625
+```
+
+- If a function is defined **before** it is used, the definition also serves as the declaration. The lecturer's advice is to define first and use later.
+- A separate declaration is needed when the call comes before the definition, or when the definition is in another file. In the second case the declaration goes in a header.
+- A very large input gives a **negative** square, because the result does not fit in 32 bits ([2.2](#22-negative-number-and-hexadecimal-representation)). Python would switch to a bigger number by itself. C does not, and gives no warning.
+
+> **Note:** The lecture says that in most compilers `f()` and `f(void)` mean the same. In a declaration they differed until C17: `f()` said nothing about the parameters, so wrong calls were not caught. C23 makes them the same. Writing `void` is always safe.
+
+#### Four properties of a function
+
+| Property | Rule |
+|---|---|
+| **Name** | The same rules as for variables |
+| **Storage** | Its variables are its own, separate from those of other functions |
+| **Visibility** | It must be declared before the point where it is called |
+| **Return value** | One value of the stated type. More than one needs a trick |
+
+GCC allows a function to be defined *inside* another function. This is not standard C and other compilers (such as Clang) reject it, so avoid it.
+
+#### Arguments are matched by position
+
+An object starts with velocity $u$ and accelerates at $a$. After time $t$ it has covered
+
+$$s = ut + \tfrac{1}{2}at^2$$
+
+```c
+#include <stdio.h>
+
+float dist(float u, float a, float t)
+{
+  return u * t + 1.0/2.0 * a * t * t;
+}
+
+int main(void) {
+  float u = 2.0;
+  float a = 3.6;
+  float t;
+  for (t=0.0; t<2.0; t += 0.5) {
+    printf("Distance traveled till %f is %f\n", t, dist(u, a, t));
+  }
+  return 0;
+}
+```
+
+Output:
+
+```text
+Distance traveled till 0.000000 is 0.000000
+Distance traveled till 0.500000 is 1.450000
+Distance traveled till 1.000000 is 3.800000
+Distance traveled till 1.500000 is 7.050000
+```
+
+Checking the third line: $2 \times 1 + \frac{1}{2} \times 3.6 \times 1^2 = 3.8$.
+
+*(Added)* The lecture writes `1.0/2.0` for a reason. `1/2` would be integer division and give 0 ([3.4](#34-operators-in-c)).
+
+Now write the call as `dist(a, u, t)`, or even `dist(t, u, a)`. The program still compiles and runs, and prints **wrong** answers. C matches arguments to parameters **by position**. It does not look at the names in the calling code, and it knows nothing about units. Three `float`s were expected and three were given.
+
+> **Exam Trap:** The names in the call do not have to match the names in the definition, and matching names do not protect you. Only order and type count.
+
+**Why 22.199999?** The lecturer's run goes on to t = 9.5. At t = 3 it shows 22.199999, where 22.2 is exact. Most decimal fractions cannot be stored exactly in binary, so small rounding errors show up ([2.3](#23-floating-point-representation)). `double` makes them much smaller.
+
+> **Correction:** The lecture places the error in the conversion for printing. The conversion is accurate. It is the *stored* value that is slightly off, and printing reveals it.
+
+#### Arguments are copies
+
+```c
+#include <stdio.h>
+
+/* Broken increment function */
+void increment(int x)
+{
+  x = x+1;
+  printf("Inside: x = %d\n", x);
+}
+
+int main(void) {
+  int x = 3;
+  printf("Initial value = %d\n", x);
+  increment(x);
+  printf("Final value = %d\n", x);
+  return 0;
+}
+```
+
+Output:
+
+```text
+Initial value = 3
+Inside: x = 4
+Final value = 3
+```
+
+`increment` receives only the *number* 3, stored in a new variable that is also called `x`. It changes that copy, and the copy is lost when the function ends. This is **pass by value**.
+
+<!-- visual: two boxes named x, one in main and one in increment; the 3 is copied across, and only the copy becomes 4 -->
+
+> **Key Insight:** In C, a function cannot change its caller's variables just because they were passed to it. Pointers (Week 6) are the way to do that. C++ has *references* (`int &x`) for the same purpose, but C does not.
+
+#### Returning more than one value
+
+Python can return `x, y` together. C returns one value. A better answer, `struct`, comes later in the course. Here the lecture shows a workaround: an extra argument says which value is wanted.
+
+```c
+#include <stdio.h>
+#include <math.h>
+
+float quadroot(float a, float b, float c, int root)
+{
+  if ((root != 1) && (root != 2)) {
+    printf("Which root do you want??\n");
+    return -1;   // NOT A GOOD VALUE TO RETURN!!!
+  }
+
+  float d = b*b - 4*a*c;
+  if (d < 0) {
+    printf("Roots are complex!\n");
+    return -1;   // NOT A GOOD VALUE TO RETURN!!!
+  }
+  if (root == 1) {
+    return (-b + sqrt(d)) / (2*a);
+  } else if (root == 2) {
+    return (-b - sqrt(d)) / (2*a);
+  } else {
+    printf("How can it ever reach here?\n");
+    return -1;
+  }
+}
+
+int main(void) {
+  float a = 1.0;
+  float b = 3.0;
+  float c = 2.0;
+  printf("The 1st root is %f\n", quadroot(a, b, c, 1));
+  printf("The 2nd root is %f\n", quadroot(a, b, c, 2));
+  printf("The ??? root is %f\n", quadroot(a, b, c, 3));
+  return 0;
+}
+```
+
+Output:
+
+```text
+The 1st root is -1.000000
+The 2nd root is -2.000000
+Which root do you want??
+The ??? root is -1.000000
+```
+
+- **The flaw is deliberate.** −1 is used to signal an error, but here −1 is also a genuine root. The caller cannot tell the two apart. An error value must be one that can never be a real answer.
+- C has no exceptions to raise, as Python has, so errors must be reported in other ways.
+- The last `else` can never run, because `root` was already checked. It is **dead code**, and a compiler may remove it.
+
+### 5.3 What is a Runtime
+
+Lectures: [5.3 What is a Runtime](https://www.youtube.com/watch?v=_F60bmId1RA)
+
+The rules for functions are in [5.2](#52-functions-in-c). This section explains what happens in memory when one is called. It relies on registers and branches ([1.3](#13-split-memory-architecture), [1.4](#14-loops-conditions--branches)).
+
+#### What a call has to do
+
+While a program runs, memory holds its code, its data and also other programs. A function should see only what belongs to it. Otherwise one function could damage another's values, or private information could leak.
+
+To **call** (or *invoke*) a function, five things are needed:
+
+1. **Find the code.** The linker joins the object files into one executable. A lookup table in it says at which address each function starts.
+2. **Pass the arguments**, in registers or in memory.
+3. **Jump** to the function's first instruction. This is a branch.
+4. **Give it storage** for its own variables.
+5. **Pass back the return value**, in a register or in memory, and jump back.
+
+The function that calls is the **caller**. The function being called is the **callee**.
+
+**Who decides which register holds what?** Both sides must agree. Compilers follow a shared convention called a **binary interface**, so code from different compilers can work together. (Its usual name is *application binary interface*, ABI.)
+
+#### The stack
+
+The **runtime** is the supporting code that sets up memory and handles function calls. When a function is called, it gets a block of memory for its arguments and variables, called a **stack frame**.
+
+The lecture shows this with [Python Tutor](https://pythontutor.com/c.html), a website that runs C programs one line at a time and draws the memory:
+
+```c
+#include <stdio.h>
+
+int square(int x)
+{
+  int y = x * x;
+  return y;
+}
+
+int main() {
+
+  int x = 10;
+  int y = square(x);
+  printf("Square of %d is %d\n", x, y);
+  return 0;
+}
+```
+
+Output:
+
+```text
+Square of 10 is 100
+```
+
+| Moment | Frame of `main` | Frame of `square` |
+|---|---|---|
+| `main` starts | x = ?, y = ? | – |
+| After `int x = 10` | x = 10, y = ? | – |
+| `square(x)` is called | x = 10, y = ? | x = 10, y = ? |
+| After `y = x * x` | x = 10, y = ? | x = 10, y = 100 |
+| `square` has returned | x = 10, y = 100 | gone |
+
+A `?` means the variable has space but no value yet.
+
+<!-- visual: step through this program line by line, showing the frame of square appear on top of main and disappear again -->
+
+> **Key Insight:** `x` in `main` and `x` in `square` have the same name but are two variables at two addresses. A frame is created when the function is **called**, not when the program starts, and it disappears when the function returns.
+
+This is also why [5.2](#52-functions-in-c)'s `increment` could not change its caller's variable.
+
+**Saving registers.** A new function has its own frame, so values in memory are safe. Registers are shared, however, and the callee may overwrite them. The convention says who must save which ones:
+
+1. Save the registers you still need.
+2. Jump to the function and let it run.
+3. When it returns, restore the saved registers and carry on.
+
+Python Tutor also shows an area called the **heap**. It is explained when the course reaches memory management.
+
+### 5.4 Recursion
+
+Lectures: [5.4 Recursion](https://www.youtube.com/watch?v=zijXoNIQbpY)
+
+Each call creates a fresh stack frame ([5.3](#53-what-is-a-runtime)). Because of that, a function can even call *itself*.
+
+#### The idea
+
+**Recursion** means that a function calls itself with different arguments. It needs two parts:
+
+| Part | Meaning | For the factorial |
+|---|---|---|
+| **Base case** | An input whose answer is known without another call | $n \le 1$: the answer is 1 |
+| **Recurrence** | The answer in terms of the same function on a simpler input | $n! = n \times (n-1)!$ |
+
+It resembles proof by **induction** in mathematics: show that something holds for n = 1, then that if it holds for n it holds for n + 1.
+
+The Fibonacci series is another example. Each number is the sum of the two before it, so the first two must be given.
+
+#### The factorial, step by step
+
+```c
+#include <stdio.h>
+
+int factorial(int n)
+{
+  int x;
+  if (n <= 1) {
+    x = 1;
+  } else {
+    x = n * factorial(n-1);
+  }
+  return x;
+}
+
+int main() {
+
+  int n = 6;
+  int y = factorial(n);
+  printf("Factorial of %d is %d\n", n, y);
+  return 0;
+}
+```
+
+Output:
+
+```text
+Factorial of 6 is 720
+```
+
+`x` is there only so that a visualiser has something to show. You could write `return n * factorial(n-1);` directly.
+
+**Going down.** Every call waits for the next one, so the frames pile up:
+
+| Frame | n | x |
+|---|---|---|
+| 1st call | 6 | ? |
+| 2nd call | 5 | ? |
+| 3rd call | 4 | ? |
+| 4th call | 3 | ? |
+| 5th call | 2 | ? |
+| 6th call | 1 | **1** (base case) |
+
+**Coming back.** The frames disappear in the reverse order, and each passes its result up:
+
+| Returning from n = | Computation | Value returned |
+|---|---|---|
+| 1 | base case | 1 |
+| 2 | 2 × 1 | 2 |
+| 3 | 3 × 2 | 6 |
+| 4 | 4 × 6 | 24 |
+| 5 | 5 × 24 | 120 |
+| 6 | 6 × 120 | **720** |
+
+<!-- visual: stack of factorial frames growing from n = 6 to n = 1, then unwinding with the value passed up at each step -->
+
+The function gives 1 for negative numbers, although their factorial is not defined. A careful version would report an error. *(Added)* With a 32-bit `int` the largest correct result is 12!, because 13! does not fit.
+
+**Why it works in C**
+
+1. A function may be called once its declaration has been seen, and inside its own body it has been.
+2. Every call has its own frame, so the calls do not disturb each other.
+
+Recursion suits many mathematical definitions, and data structures such as **trees** and some **graphs**. In assembly language you would have to manage the frames by hand.
+
+#### When there is no base case
+
+```c
+void demo_fun_5(int n)
+{
+  if (n % 1000 == 0)
+    printf("Enter %d\n", n);
+  demo_fun_5(n+1);
+  printf("Exit %d\n", n);
+}
+```
+
+Printing is slow, so only every 1000th call is shown. The program runs for a moment, prints numbers up to about 520,000 and dies with
+
+```text
+Segmentation fault (core dumped)
+```
+
+No "Exit" line ever appears, because no call ever finishes.
+
+| | `while (1)` | Endless recursion |
+|---|---|---|
+| Memory | No more is used | A new frame for every call |
+| Ends? | Never by itself | Yes: the stack runs out and the program is killed |
+
+- The limit depends on the compiler and the operating system. *(Added)* Running out of stack space is called a **stack overflow**.
+- A **segmentation fault** means that the program touched memory it was not allowed to use. You will meet it often with pointers.
+- A **core dump** is a copy of the program's memory saved for debugging. The name comes from the magnetic *core memory* of early computers. Most systems now have it turned off.
+
+> **Exam Trap:** A base case is not enough. Each call must also move *towards* it. Here `n+1` would move away from a test such as `n <= 1`.
+
+### 5.5 Scopes in C
+
+Lectures: [5.5 Scopes in C](https://www.youtube.com/watch?v=D9JiFNNNSMg)
+
+Functions have private variables ([5.2](#52-functions-in-c), [5.3](#53-what-is-a-runtime)). This section gives the general rule for where a name can be used.
+
+#### The questions
+
+If several people write one program, can they all use a variable called `i`? They can, because of **scope**.
+
+| Term | Question it answers |
+|---|---|
+| **Scope** | In which part of the *code* can this name be seen? |
+| **Lifetime** | During which part of the *run* does the variable exist? |
+
+C uses mostly **block scope**: a variable can be used from its declaration to the closing `}` of the block it is in. Unlike Python, C requires every variable to be declared before use. Scope decides only whether a name can be *seen*. It does not offer "may read but not change".
+
+#### Blocks inside blocks
+
+```c
+#include <stdio.h>
+
+void demo_scope_1()
+{
+  int a = 10;
+  int b = 15;
+  {
+    printf("Before: b = %d\n", b);
+    int b = 20;
+    printf("a = %d\n", a);
+    printf("b = %d\n", b);
+  }
+  printf("a = %d\n", a);
+  printf("b = %d\n", b);
+}
+
+int main(void) {
+  demo_scope_1();
+  return 0;
+}
+```
+
+Output:
+
+```text
+Before: b = 15
+a = 10
+b = 20
+a = 10
+b = 15
+```
+
+- A block does not need an `if` or a loop in front of it.
+- The inner block can see the outer `a`, and the outer `b` until its own `b` is declared.
+- The inner `b` is a **new variable** that hides the outer one. This is called **shadowing**. When the block ends, the outer `b` is visible again, unchanged.
+- Without the inner braces, `int b = 20;` would be an error: *redefinition of 'b'*.
+- A variable declared in the inner block, such as `int c = 30;`, cannot be used after it. The compiler says *use of undeclared identifier 'c'*.
+
+Shadowing is legal but confusing, so avoid it unless you have a clear reason.
+
+<!-- visual: the program above with coloured bars beside the lines showing where a, the outer b and the inner b are visible -->
+
+#### File scope
+
+A variable declared outside all functions has **file scope**. Every function *below* it in the file can read and change it. (The common name is *global variable*.)
+
+```c
+#include <stdio.h>
+
+int fsvar;
+
+void demo_scope_3_1()
+{
+  printf("D1: Value of 'fsvar' = %d\n", fsvar);
+  fsvar = 100;
+}
+
+void demo_scope_3_2()
+{
+  printf("D2: Value of 'fsvar' = %d\n", fsvar);
+  fsvar = 200;
+}
+
+int main(void) {
+  demo_scope_3_1();
+  demo_scope_3_2();
+  demo_scope_3_1();
+  demo_scope_3_2();
+  return 0;
+}
+```
+
+Output:
+
+```text
+D1: Value of 'fsvar' = 0
+D2: Value of 'fsvar' = 100
+D1: Value of 'fsvar' = 200
+D2: Value of 'fsvar' = 100
+```
+
+A function placed *above* the line `int fsvar;` cannot use it. "Declare before use" applies here too.
+
+> **Correction:** The lecture says the starting value 0 happens in practice but should not be relied on. For file-scope variables the C standard *guarantees* it. For variables inside a function there is no such promise, as the 32,000 mangoes of [4.3](#43-control-flow-in-c---examples) showed.
+
+| | Inside a function or block | At file scope |
+|---|---|---|
+| Seen | From its declaration to the end of the block | From its declaration to the end of the file |
+| Lives | While the block runs | While the program runs |
+| Value if none is given | Unknown | 0 |
+
+#### `for` loops
+
+```c
+#include <stdio.h>
+
+int main(void) {
+  int i = 25;
+  for (int i=0; i<4; i++)
+    printf("First i: %d\n", i);
+  printf("Back to original 'i' here: %d\n", i);
+  return 0;
+}
+```
+
+Output:
+
+```text
+First i: 0
+First i: 1
+First i: 2
+First i: 3
+Back to original 'i' here: 25
+```
+
+`int i=0` in the `for` creates a new `i` that exists only for the loop. Without the word `int`, the loop would use the outer `i`, and the last line would print **4**: the first value for which `i<4` is false.
+
+The lecturer recommends declaring the counter in the loop, because it cannot then interfere with anything else. The price is that the outer `i` cannot be seen inside the loop.
+
+> **Exam Trap:** `for (int i=i, j=0; j<5; i++, j++)` does *not* start from the outer `i`. The program compiles, and prints an unknown number.
+
+> **Note:** The lecture says it is not clear why. The rule in C is that a name's scope begins as soon as it has been declared, *before* its starting value is worked out. So the `i` on the right is already the new, empty `i`. Never write this.
+
+### Week 5 check
+
+1. What do the letters DRY stand for, and what kind of mistake does it help to prevent? *([5.1](#51-why-functions))*
+2. What is a side effect? Is `print_sum` a pure function? *([5.1](#51-why-functions))*
+3. Which does the compiler need in order to check a call: the declaration or the definition? What needs the other one? *([5.2](#52-functions-in-c))*
+4. `dist(a, u, t)` is called in place of `dist(u, a, t)`. What does C do? *([5.2](#52-functions-in-c))*
+5. Why does `increment(x)` leave the caller's `x` unchanged? *([5.2](#52-functions-in-c), [5.3](#53-what-is-a-runtime))*
+6. When is a stack frame created, and when does it disappear? *([5.3](#53-what-is-a-runtime))*
+7. Trace `factorial(4)`, listing the frames going down and the values coming back. *([5.4](#54-recursion))*
+8. Why does endless recursion crash when `while (1)` does not? *([5.4](#54-recursion))*
+9. What does the last `printf` print if `int` is removed from `for (int i=0; i<4; i++)` in the example, and why? *([5.5](#55-scopes-in-c))*
 
 ---

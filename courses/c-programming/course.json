@@ -209,7 +209,8 @@
       "label": "5.1",
       "title": "Why Functions?",
       "url": "https://www.youtube.com/watch?v=oDQ_DJku0iU",
-      "status": null
+      "page": "5.1",
+      "status": "done"
     },
     {
       "order": 24,
@@ -217,7 +218,8 @@
       "label": "5.2",
       "title": "Functions in C",
       "url": "https://www.youtube.com/watch?v=tkNOz7RY81w",
-      "status": null
+      "page": "5.2",
+      "status": "done"
     },
     {
       "order": 25,
@@ -225,7 +227,8 @@
       "label": "5.3",
       "title": "What is a Runtime",
       "url": "https://www.youtube.com/watch?v=_F60bmId1RA",
-      "status": null
+      "page": "5.3",
+      "status": "done"
     },
     {
       "order": 26,
@@ -233,7 +236,8 @@
       "label": "5.4",
       "title": "Recursion",
       "url": "https://www.youtube.com/watch?v=zijXoNIQbpY",
-      "status": null
+      "page": "5.4",
+      "status": "done"
     },
     {
       "order": 27,
@@ -241,7 +245,8 @@
       "label": "5.5",
       "title": "Scopes in C",
       "url": "https://www.youtube.com/watch?v=D9JiFNNNSMg",
-      "status": null
+      "page": "5.5",
+      "status": "done"
     },
     {
       "order": 28,
