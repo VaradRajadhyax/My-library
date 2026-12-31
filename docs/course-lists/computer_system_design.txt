@@ -1,0 +1,144 @@
+========================================================================
+PLAYLIST: Introduction to computer system design
+Total videos: 63
+========================================================================
+
+VIDEO 1: 7.6 : Orientation -Introduction to Computer  Systems Design
+https://www.youtube.com/watch?v=5F92GGzLKAA
+VIDEO 2: 1.1 : Course overview/Course introduction
+https://www.youtube.com/watch?v=WWZFnXJXrQs
+VIDEO 3: 1.2 : Why do we need computer
+https://www.youtube.com/watch?v=uprfY0QIxwU
+VIDEO 4: 1.3 : Building Blocks of Complex Computer Systems
+https://www.youtube.com/watch?v=yNQwspFBWBk
+VIDEO 5: 2.1 : Foundation of Logical circuit
+https://www.youtube.com/watch?v=QT-Fw0wD5y4
+VIDEO 6: 2.2 : Introduction to Boolean Algebra
+https://www.youtube.com/watch?v=qcH_reWaR5w
+VIDEO 7: 2.3 : Boolean Algebra Axioms
+https://www.youtube.com/watch?v=ruS6iS4bZ9c
+VIDEO 8: 2.4 : Recap of Boolean Algebra Axioms & Introduction to
+Sum of Products (SOP) Form
+https://www.youtube.com/watch?v=UYmEpevqheM
+VIDEO 9: 2.5 : Standard Canonical Forms & Working Of SOP
+https://www.youtube.com/watch?v=6At_sxxmzMw
+VIDEO 10: 3.1 : Transforming Logic Gates Into Circuits & SOP and
+ POS Notations
+https://www.youtube.com/watch?v=CibLTPaRTSg
+VIDEO 11: 3.2 : Canonical Forms of POS
+https://www.youtube.com/watch?v=8iNeW1HVgZ4
+VIDEO 12: 3.3 : Introduction to Universal Gates & Multilevel Logic
+https://www.youtube.com/watch?v=n4PY4Xt-XWs
+VIDEO 13: 3.4 : Discussion on Timing Diagrams
+https://www.youtube.com/watch?v=z5vtuzqAQ-I
+VIDEO 14: 4.1 : Discussion on Computational Building Blocks
+https://www.youtube.com/watch?v=a19tC2Vi638
+VIDEO 15: 4.2 : Detailed Technique for Comparing Two n-bit Numbers
+https://www.youtube.com/watch?v=zqMlrtX56-E
+VIDEO 16: 4.3 : Detailed Analysis of Decoder Circuits
+https://www.youtube.com/watch?v=QYrVsRVgMz0
+VIDEO 17: 4.4 : Discussion on Encoders, Priority Encoders and 
+Multiplexers
+https://www.youtube.com/watch?v=18HU4zPtqiE
+VIDEO 18: 5.1 : Detailed Discussion on Adders and Programmable
+Logic Arrays
+https://www.youtube.com/watch?v=N8bKVBWBYPw
+VIDEO 19: 5.2 : Introduction To Boolean Logic Simplification
+https://www.youtube.com/watch?v=wkwG1cTrvyw
+VIDEO 20: 1.4 : Representation of Information In Computing Systems
+https://www.youtube.com/watch?v=sGVU67DT758
+VIDEO 21: 1.5 : Basics of Digital Logic Design
+https://www.youtube.com/watch?v=nmaVu6ocfWs
+VIDEO 22: 3.5 : Timinng Diagrams
+Tutorial
+https://www.youtube.com/watch?v=p0qtiS-f8OA
+VIDEO 23: 5.4 : Further Discussion on K-Maps
+https://www.youtube.com/watch?v=T3FJWPGCvgo
+VIDEO 24: 5.5 : Further Analysis of K-Maps
+https://www.youtube.com/watch?v=iHhKBl1Ctl8
+VIDEO 25: 6.1 : Circuitverse Tutorial
+https://www.youtube.com/watch?v=hB0uaLRsnT8
+VIDEO 26: 6.2 : Tutorial: 7 Segmenet LED Display
+https://www.youtube.com/watch?v=wg-vR_g9ufI
+VIDEO 27: 7.1 : Introduction to Sequential Logic
+https://www.youtube.com/watch?v=l2cNzHAK_jg
+VIDEO 28: 7.2 : Discussion of R-S Latch
+https://www.youtube.com/watch?v=pXp6vTYUXkY
+VIDEO 29: 7.3 : Further Discussion on Latches, Clocks and 
+Introduction to Gated D-Latch
+https://www.youtube.com/watch?v=AkP2lMqx9O8
+VIDEO 30: 7.4 : Discussion on D-Latch and Flipflops
+https://www.youtube.com/watch?v=h0rNtKgADME
+VIDEO 31: W7_L4: Discussion on D latch and flipflops
+https://www.youtube.com/watch?v=Poz_uO_-zyA
+VIDEO 32: 7.5 : Detailed Ananlysis of JK Flipflop
+https://www.youtube.com/watch?v=epHZ_gBuUoM
+VIDEO 33: 8.1 : Further Discussion on JK Flipflops
+https://www.youtube.com/watch?v=1XiNtKkpMaA
+VIDEO 34: 8.2 : Discussion on Master Slave Flipflops
+https://www.youtube.com/watch?v=yC_moLKeiGs
+VIDEO 35: 8.3 : Further Discussion on JK Flipflops & Excitation Tables
+https://www.youtube.com/watch?v=Xq3ICaeYrD0
+VIDEO 36: 8.4 : Building Circuits Using Sequential Logic Elements
+https://www.youtube.com/watch?v=UzoFpH6zbdE
+VIDEO 37: 8.5 : Building The Poor Man's Tesla Circuit
+https://www.youtube.com/watch?v=WCVcvq2GZCo
+VIDEO 38: 9.1 : Optimizing The Poor man's Tesla Circuit
+https://www.youtube.com/watch?v=FE7o4F_7INs
+VIDEO 39: 9.2 : Discussion on Counters
+https://www.youtube.com/watch?v=LGyjKsg75Cw
+VIDEO 40: 9.3 : Detailed Discussion on Ring Counter
+https://www.youtube.com/watch?v=Wu0MQVZm4mg
+VIDEO 41: 9.4 : Ananlysis of Johnson Counter & Two-Digit BCD
+Counter
+https://www.youtube.com/watch?v=BUdDSd5_y-o
+VIDEO 42: 9.5 : Further Discussion on Counters and Introduction to
+Registers
+https://www.youtube.com/watch?v=Se12XndNkQ4
+VIDEO 43: 9.60000000000001 : Further Discussion on Registers
+https://www.youtube.com/watch?v=Q4_AlZqQHz8
+VIDEO 44: 10.1 : Introduction to Processor Design
+https://www.youtube.com/watch?v=qnwxTZEpPck
+VIDEO 45: 10.2 : Discussion on Stored Program Execution
+https://www.youtube.com/watch?v=QRKyJXqsnKE
+VIDEO 46: 10.3 : Further Analysis on Program Execution
+https://www.youtube.com/watch?v=A_CcXnbKCZo
+VIDEO 47: 10.4 : Introduction to Register Transfer Logic
+https://www.youtube.com/watch?v=P73P0oBSDPw
+VIDEO 48: 10.5 : Common Bus Architecture
+https://www.youtube.com/watch?v=wyixDAAcbjk
+VIDEO 49: 10.6 : Building Blocks of Gajendra Processor
+https://www.youtube.com/watch?v=SvEWYQR57Jg
+VIDEO 50: 10.7 : Discussion on Data Flow Within The Processor
+https://www.youtube.com/watch?v=f00v17CvGjQ
+VIDEO 51: 10.8 : Gajendra-1 Instruction Format
+https://www.youtube.com/watch?v=t9RRmMzGEaA
+VIDEO 52: 10.9 : Examples on Atmel AVR Instruction Set
+Architecture
+https://www.youtube.com/watch?v=CnKAO0tTlf4
+VIDEO 53: 11.1 : Introduction to ALU Design
+https://www.youtube.com/watch?v=43avfDKxIw0
+VIDEO 54: 11.2 : ALU Design and 
+Computer Arithmatic
+https://www.youtube.com/watch?v=Wqf_jReFgn8
+VIDEO 55: 11.3 :  Computer Arithmatic and 
+Introduction to Control Logic
+https://www.youtube.com/watch?v=_EpkKoBbI-8
+VIDEO 56: 11.4 : Designing the Control Logic
+https://www.youtube.com/watch?v=aVEnE8RjON0
+VIDEO 57: 11.5 : Timing States, Control Words and 
+Hardware Based Control Logic
+https://www.youtube.com/watch?v=fHSkym_pgsM
+VIDEO 58: 12.1 : Introduction to Software Based Control
+https://www.youtube.com/watch?v=bdo4Sx1bkZw
+VIDEO 59: 12.3 : Implementation Artifacts of Gajendra-I Processor
+https://www.youtube.com/watch?v=jOWweqHZNgg
+VIDEO 60: 12.4 : Programatic Creation of Control Words
+https://www.youtube.com/watch?v=ECgafnRy3Kc
+VIDEO 61: 12.5: Implementation of LDI and working of Instruction Register and Instruction Decoder
+https://www.youtube.com/watch?v=-n1faAnPITE
+VIDEO 62: 12.6 : Course Summarization
+https://www.youtube.com/watch?v=sx_z2q6hl0g
+VIDEO 63: None
+https://www.youtube.com/watch?v=gFyOaytpu_M
+Summary: 0 transcripts fetched, 63 skipped.

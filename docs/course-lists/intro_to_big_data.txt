@@ -1,0 +1,126 @@
+========================================================================
+PLAYLIST: Introduction to big data
+Total videos: 60
+========================================================================
+
+VIDEO 1: W1_L1: Introduction to big data fundamentals
+https://www.youtube.com/watch?v=4apoFosOauA
+VIDEO 2: W1_L2: Big data in the era of cloud evolution
+https://www.youtube.com/watch?v=AU8L9RUcg5g
+VIDEO 3: W1_L3: Big data – key concepts divide & conquer strategy
+https://www.youtube.com/watch?v=LK4FpfM3N2w
+VIDEO 4: W1_L4: Big data – key concepts (contd) map & reduce functions
+https://www.youtube.com/watch?v=fu5Me0poe5w
+VIDEO 5: W1_L5: Spark introduction apache spark
+https://www.youtube.com/watch?v=AAboXf98EY8
+VIDEO 6: W1_L6: Duality of sorting & hashing big data hashing
+https://www.youtube.com/watch?v=j06tyMIKrHw
+VIDEO 7: W2_L1: Different facets of cloud
+https://www.youtube.com/watch?v=ufXgkAInvo0
+VIDEO 8: W2_L2: Cloud native architecture principles
+https://www.youtube.com/watch?v=IZpyQ97Hgbo
+VIDEO 9: W2_L3: Services in public cloud
+https://www.youtube.com/watch?v=Sf52j2Y2pXw
+VIDEO 10: W2_L4: Types of cloud services
+https://www.youtube.com/watch?v=YhBj-yxchNI
+VIDEO 11: W2_L5: Types of cloud services (contd) & big data in era of cloud
+https://www.youtube.com/watch?v=k3lHYUBDFiA
+VIDEO 12: W3_L1: Data source types | data pipelines | big data engineering
+https://www.youtube.com/watch?v=xMlycruILB8
+VIDEO 13: W3_L2. Varieties of data formats (e.g. CSV)
+https://www.youtube.com/watch?v=u28iCDtOWh4
+VIDEO 14: W3_L3: Processing data formats relational vs non relational data
+https://www.youtube.com/watch?v=zh_VYjrkVcQ
+VIDEO 15: W3_L4: Software & data facts dimensions
+https://www.youtube.com/watch?v=_kxEsAlrMck
+VIDEO 16: W3_L6: Extracting data from sources snapshotting
+https://www.youtube.com/watch?v=Nshz_uKp6B8
+VIDEO 17: W3_L5: Data lake definition vs data warehouse data mart
+https://www.youtube.com/watch?v=xf01_KLkGHY
+VIDEO 18: W4_L1: Hadoop overview
+https://www.youtube.com/watch?v=Y1LNNSD5_no
+VIDEO 19: W4_L2: Spark overview spark sql streaming
+https://www.youtube.com/watch?v=pXP88KnLDJ4
+VIDEO 20: W4_L3: Architecture of spark cluster
+https://www.youtube.com/watch?v=cwCVrkTqGKE
+VIDEO 21: W4_L4: Spark internals
+https://www.youtube.com/watch?v=x0hBHv3TsRk
+VIDEO 22: W4_L5: Spark SQL
+https://www.youtube.com/watch?v=_KwvGJmFIl4
+VIDEO 23: W4_L6: Hands-on creating a dataproc cluster
+https://www.youtube.com/watch?v=ym8uaSoZX9w
+VIDEO 24: W4_L7: Hands-on working with real world data github
+https://www.youtube.com/watch?v=MOf1bIoLhc4
+VIDEO 25: W4_L8: Hands-on spark sql data processing
+https://www.youtube.com/watch?v=Be_3AVniWlQ
+VIDEO 26: W4_L9: Hands-on data processing using dataframe operations
+https://www.youtube.com/watch?v=IJeSfaRS-HM
+VIDEO 27: W5_L1: Extract, transform, load (ETL) definition
+https://www.youtube.com/watch?v=rqdCM7-XyC8
+VIDEO 28: W5_L2: ETL patterns keys processing reference data 1
+https://www.youtube.com/watch?v=4add3RWFrho
+VIDEO 29: W5_L3: ETL patterns operational metadata data
+https://www.youtube.com/watch?v=ucGy4-VmAcw
+VIDEO 30: W5_L4: Data lifecycle management pattern
+https://www.youtube.com/watch?v=aHWK7dNQeJA
+VIDEO 31: W5_L5: Extract, transform, load (ELT) & scheduler
+https://www.youtube.com/watch?v=glZc36iGhic
+VIDEO 32: W6_L1: Introduction to SQL relational algebra declarative programming pyspark
+https://www.youtube.com/watch?v=LgNPybD2RUQ
+VIDEO 33: W6_L2: SQL planning & execution – spark SQL optimization, logical & physical plans
+https://www.youtube.com/watch?v=4xMBEyixm8s
+VIDEO 34: W6_L3: Types of joins – nested loops, merge join, hash join & big data variants
+https://www.youtube.com/watch?v=6gqkeKCJlwk
+VIDEO 35: W6_L4: SQL optimization with explain & analyze – spark SQL & big data
+https://www.youtube.com/watch?v=e7jdYdSTBsM
+VIDEO 36: W6_L5: Optimal execution in spark SQL – cost-based optimization
+https://www.youtube.com/watch?v=ZgjxeuQxGQY
+VIDEO 37: W6_L6: Introduction to NoSQL databases
+https://www.youtube.com/watch?v=SoMGtZCgI1w
+VIDEO 38: W7_L1: Motivation for streaming – batch vs. streaming
+https://www.youtube.com/watch?v=hDZfm8LjFcU
+VIDEO 39: W7_L2: Streaming context part 1
+https://www.youtube.com/watch?v=F6yhtcjEfeI
+VIDEO 40: W7_L3: Streaming applications & best practices – performance, state & fault tolerance
+https://www.youtube.com/watch?v=RnnP_dkAtFQ
+VIDEO 41: W7_L4: Event streaming & google pub/sub_1
+https://www.youtube.com/watch?v=6muqdrFQBx0
+VIDEO 42: W7_L5: Google pub/sub : use cases, scalability & key properties
+https://www.youtube.com/watch?v=ZjtaG54nB9M
+VIDEO 43: W7_L6: Google dataflow & apache beam – batch, streaming & pipelines
+https://www.youtube.com/watch?v=N3lqaQDMD-I
+VIDEO 44: W8_L1: Introduction to apache kafka – event streaming & architecture
+https://www.youtube.com/watch?v=a2WvelWHT2M
+VIDEO 45: W8_L2: Kafka design walkthrough – partitions, replication & offsets
+https://www.youtube.com/watch?v=8d1ISU7bHrg
+VIDEO 46: W8_L3: Message semantics
+https://www.youtube.com/watch?v=70Ea-G6_AXw
+VIDEO 47: W8_L4: Transactions for exactly once
+https://www.youtube.com/watch?v=9K7ZPvxdOI0
+VIDEO 48: W8_L5: Introduction to spark streaming | structured streaming & real-time data processing
+https://www.youtube.com/watch?v=3QUt9cmhJ_I
+VIDEO 49: W8_L6: Time-based event processing | windowing, triggers & streaming analytics
+https://www.youtube.com/watch?v=QZafNCsIbPs
+VIDEO 50: W8_L7: Hands-on with structured streaming | real-time data processing in jupyter notebook
+https://www.youtube.com/watch?v=D1b_N0x6B1g
+VIDEO 51: W9_L1: Big data machine learning on a single machine | shared Memory & dask
+https://www.youtube.com/watch?v=HnRfifL8WNI
+VIDEO 52: W9_L2: Machine learning on a cluster
+https://www.youtube.com/watch?v=rZ2BD2LmC_k
+VIDEO 53: W9_L3: Introduction to spark mllib | scalable machine learning with pipelines & automl
+https://www.youtube.com/watch?v=nkcXR_KKY38
+VIDEO 54: W9_L4: Illustrative examples of spark mlLlib
+https://www.youtube.com/watch?v=lvb7vZQEVgs
+VIDEO 55: W9_L5: Introduction to mlops
+https://www.youtube.com/watch?v=tiXAfoDGsrg
+VIDEO 56: W9_L6: Best practices in ML on big data
+https://www.youtube.com/watch?v=v9WX4r7IEgs
+VIDEO 57: W10_L1: Introduction to deep learning on big data
+https://www.youtube.com/watch?v=0TGGYjpCQbQ
+VIDEO 58: W10_L2: Distributed deep learning with horovods
+https://www.youtube.com/watch?v=zzkOcE0g29I
+VIDEO 59: W10_L3: Deep learning scoring on streaming data
+https://www.youtube.com/watch?v=y5rCCnt0O_s
+VIDEO 60: W10_L4: Big data course recap | key concepts, final exam prep & career insights
+https://www.youtube.com/watch?v=khQiJhx5wWg
+Summary: 0 transcripts fetched, 60 skipped.

@@ -1,0 +1,156 @@
+========================================================================
+PLAYLIST: Corporate Finance Sep 2024
+Total videos: 75
+========================================================================
+
+VIDEO 1: W1_L1: Asset pricing
+https://www.youtube.com/watch?v=rfphPT3bg3Y
+VIDEO 2: W1_L2: Markets for financial assets
+https://www.youtube.com/watch?v=mmyo7sG6qaA
+VIDEO 3: W1_L3: Asset market bubbles
+https://www.youtube.com/watch?v=FiV5ev2A1AI
+VIDEO 4: W1_L4: Financial crisis
+https://www.youtube.com/watch?v=r0NK61nxzVs
+VIDEO 5: W1_L5: Rise and fall of structured finance
+https://www.youtube.com/watch?v=7WfwO8I1Vas
+VIDEO 6: W1_L6: Manufacturing AAA rated securities
+https://www.youtube.com/watch?v=P6SVw8DTU6A
+VIDEO 7: W1_L7: Practice problems
+https://www.youtube.com/watch?v=uqbyjXJnPik
+VIDEO 8: W1_L8: Challenges of rating structured products
+https://www.youtube.com/watch?v=J_ijFk-Vpj4
+VIDEO 9: W2_L1: Returns
+https://www.youtube.com/watch?v=ngmDt5KH9o0
+VIDEO 10: W2_L2: Future value and present value
+https://www.youtube.com/watch?v=aI1AjklgbIk
+VIDEO 11: W2_L3: Net present value
+https://www.youtube.com/watch?v=z-KR3o9lcWg
+VIDEO 12: W2_L4: Intertemporal choice sets
+https://www.youtube.com/watch?v=KN9uRQx6V-I
+VIDEO 13: W2_L5: Asset markets i
+https://www.youtube.com/watch?v=JEjUYzdQ1jw
+VIDEO 14: W2_L6: Asset markets ii
+https://www.youtube.com/watch?v=MKwn6xeYWVg
+VIDEO 15: W2_L7: Applications
+https://www.youtube.com/watch?v=JL8RhOMhtPA
+VIDEO 16: W3_L1: Present value i
+https://www.youtube.com/watch?v=5Lhv7UVYS2E
+VIDEO 17: W3_L2: Present value ii
+https://www.youtube.com/watch?v=MNhGFUev848
+VIDEO 18: W3_L3: Present value iii
+https://www.youtube.com/watch?v=WgnZRT28JZs
+VIDEO 19: W3_L4: Capital budgeting rules i
+https://www.youtube.com/watch?v=WGNJsJs0Mtg
+VIDEO 20: W3_L5: Capital budgeting rules ii
+https://www.youtube.com/watch?v=AiIdxPYqXO8
+VIDEO 21: W3_L6: Time varying rates of return
+https://www.youtube.com/watch?v=BUZjQ-6nSRs
+VIDEO 22: W4_L1: Maturity and duration
+https://www.youtube.com/watch?v=4pXmMKn0WLM
+VIDEO 23: W4_L2: Inflation i
+https://www.youtube.com/watch?v=P1VM79kCQdY
+VIDEO 24: W4_L3: Inflation ii
+https://www.youtube.com/watch?v=psbtcCufgBw
+VIDEO 25: W4_L4: Inflation iii
+https://www.youtube.com/watch?v=VjDF7itAPUs
+VIDEO 26: W4_L5: Yield curve i
+https://www.youtube.com/watch?v=UNWzkcHQMeA
+VIDEO 27: W4_L6: Yield curve ii
+https://www.youtube.com/watch?v=5mj7F81QMEc
+VIDEO 28: W4_L7: Yield curve iii
+https://www.youtube.com/watch?v=zQqfyzfSe4s
+VIDEO 29: W5_L1: Interest rates and credit risk
+https://www.youtube.com/watch?v=IFAR77v4xRI
+VIDEO 30: W5_L2: Uncertainty in capital budgeting
+https://www.youtube.com/watch?v=DjBMqu4zDmA
+VIDEO 31: W5_L3: Debt and equity i
+https://www.youtube.com/watch?v=P1sXObXHkDY
+VIDEO 32: W5_L4: Debt and equity ii
+https://www.youtube.com/watch?v=Rlq_WB-SFJY
+VIDEO 33: W5_L5: Choice under uncertainty | part i
+https://www.youtube.com/watch?v=woAaTMtwffM
+VIDEO 34: W5_L6: Choice under uncertainty | part ii
+https://www.youtube.com/watch?v=CmnDNHpcoTE
+VIDEO 35: W6_L1: Choice under certainty | part i
+https://www.youtube.com/watch?v=WmUKx24vFVA
+VIDEO 36: W6_L2: Choice under certainty | part ii
+https://www.youtube.com/watch?v=IXGYYgB9-2A
+VIDEO 37: W6_L3: Choice under uncertainty | part i
+https://www.youtube.com/watch?v=N3RHcZK2-yI
+VIDEO 38: W6_L4: Choice under uncertainty | part ii
+https://www.youtube.com/watch?v=JGPkitg6jBI
+VIDEO 39: W6_L5: Risky asset i
+https://www.youtube.com/watch?v=f5bORV0WTV8
+VIDEO 40: W6_L6: Risky asset ii
+https://www.youtube.com/watch?v=z3vT6cVcswY
+VIDEO 41: W6_L7: Risky asset iii
+https://www.youtube.com/watch?v=mhCXlMp1n8k
+VIDEO 42: W7_L1: Portfolio theory recap
+https://www.youtube.com/watch?v=PyTwXtjBZ3Y
+VIDEO 43: W7_L2: Portfolio theory i
+https://www.youtube.com/watch?v=BwSETBj_y64
+VIDEO 44: W7_L3: Portfolio theory ii
+https://www.youtube.com/watch?v=dzx1fmdax_8
+VIDEO 45: W7_L4: Portfolio theory iii
+https://www.youtube.com/watch?v=YJsxiFWBG3M
+VIDEO 46: W7_L5: Portfolio theory iv
+https://www.youtube.com/watch?v=duVrgCI9dho
+VIDEO 47: W7_L6: Portfolio theory v
+https://www.youtube.com/watch?v=Tf3IqApJou8
+VIDEO 48: W8_L1: Portfolio theory part a
+https://www.youtube.com/watch?v=Dr6aEVZgzcs
+VIDEO 49: W8_L2: Portfolio theory part b
+https://www.youtube.com/watch?v=804mOJi0_hU
+VIDEO 50: W8_L3: Portfolio theory part c
+https://www.youtube.com/watch?v=2JFyQF6Ubz4
+VIDEO 51: W8_L4: Portfolio theory part d
+https://www.youtube.com/watch?v=iSpgj-R4_AY
+VIDEO 52: W8_L5: Risk pooling and risk sharing
+https://www.youtube.com/watch?v=VIGepVny1Y8
+VIDEO 53: W8_L6: Practice problems
+https://www.youtube.com/watch?v=druHHBljGmk
+VIDEO 54: W9_L1: Exchange rate part 1
+https://www.youtube.com/watch?v=zLccw1dzTUs
+VIDEO 55: W9_L2: Exchange rate part 2
+https://www.youtube.com/watch?v=pj7vrwiJR-U
+VIDEO 56: W9_L3: Exchange rate part 3
+https://www.youtube.com/watch?v=SI-6E5JKUTM
+VIDEO 57: W9_L4: International capital markets part 1
+https://www.youtube.com/watch?v=nk9N7NZZQRg
+VIDEO 58: W9_L5: International capital markets part 2
+https://www.youtube.com/watch?v=9RLcjmyNEkI
+VIDEO 59: W10_L1: Financial crises ii
+https://www.youtube.com/watch?v=YJW4qI37NrY
+VIDEO 60: W10_L2: Derivates and options
+https://www.youtube.com/watch?v=BSd71hpnJZQ
+VIDEO 61: W10_L3: Value of options
+https://www.youtube.com/watch?v=V59vgqoCoDA
+VIDEO 62: W10_L4: Options and stocks
+https://www.youtube.com/watch?v=uWokqmUHnXU
+VIDEO 63: W10_L5: Option strategies
+https://www.youtube.com/watch?v=GUqxELaBgZA
+VIDEO 64: W10_L6: Put call parity relation
+https://www.youtube.com/watch?v=er9ZTL_B2aI
+VIDEO 65: W11_L1: Option pricing
+https://www.youtube.com/watch?v=OKO3p4tBSuI
+VIDEO 66: W11_L2: Binomial option pricing i
+https://www.youtube.com/watch?v=V9SFiyvhUfo
+VIDEO 67: W11_L3: Risk-neutral approach
+https://www.youtube.com/watch?v=Ss34KGAvEfE
+VIDEO 68: W11_L4: Binomial option pricing ii
+https://www.youtube.com/watch?v=V4TiVLmbknU
+VIDEO 69: W11_L5: Black-scholes formula
+https://www.youtube.com/watch?v=eTgTr6StG3Y
+VIDEO 70: W12L1. Risk and Reward
+https://www.youtube.com/watch?v=-kchsAEjJCc
+VIDEO 71: W12_L2: Capital asset pricing model (CAPM) i
+https://www.youtube.com/watch?v=dIXZcPonxK0
+VIDEO 72: W12_L3: Capital asset pricing model (CAPM) ii
+https://www.youtube.com/watch?v=NzfT9kywRmI
+VIDEO 73: W12_L4: Capital asset pricing model (CAPM) iii
+https://www.youtube.com/watch?v=HJ0oy4umCD8
+VIDEO 74: W12_L5: Factor models and apt
+https://www.youtube.com/watch?v=DHhKUmCsUuE
+VIDEO 75: W12_L6: Market efficiency
+https://www.youtube.com/watch?v=ABUfxhtHpAI
+Summary: 0 transcripts fetched, 75 skipped.

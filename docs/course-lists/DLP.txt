@@ -1,0 +1,140 @@
+========================================================================
+PLAYLIST: Deep Learning Practice | Prof. Mitesh | Umesh | Kaushik | 2024 Sept
+Total videos: 67
+========================================================================
+
+VIDEO 1: L1: Intro to the course and recap of nn models
+https://www.youtube.com/watch?v=Z0RRq4ripbA
+VIDEO 2: L2: Why Hugging Face(hf)? and road map to the course
+https://www.youtube.com/watch?v=b056aoGbm94
+VIDEO 3: L3: Hugging face datasets module & datasets for natural language processing
+https://www.youtube.com/watch?v=RVL6E2PDoNc
+VIDEO 4: L4: Accessing samples from hugging face datasets glue & more
+https://www.youtube.com/watch?v=5hT6OPZLHko
+VIDEO 5: L5: Common methods filter, map, stream & combine datasets
+https://www.youtube.com/watch?v=lX-nSWppOD4
+VIDEO 6: L6: Tokenization
+https://www.youtube.com/watch?v=M5UPDAaISHg
+VIDEO 7: L7: Hugging face tokenizer & tokenization in natural language processing
+https://www.youtube.com/watch?v=qzSxuqO1Q28
+VIDEO 8: L8: Building & training a tokenizer: byte-pair encoding with bookcorpus
+https://www.youtube.com/watch?v=4VCUynKyFXM
+VIDEO 9: L9: Encdode & decoder | tokenization explained with BERT, padding & truncation
+https://www.youtube.com/watch?v=PeLUZUIRr7I
+VIDEO 10: L10: Wrap it with pre trained tokenizer
+https://www.youtube.com/watch?v=2L5ec5o2PuM
+VIDEO 11: L11: Introduction to llms | understanding gpt & hugging face
+https://www.youtube.com/watch?v=FNl8E2wJS-s
+VIDEO 12: L12: HF transformers | dataset, tokenizer & model training explained
+https://www.youtube.com/watch?v=J4Tm6AbGnqQ
+VIDEO 13: L13: Training gpt-2: hands-on
+https://www.youtube.com/watch?v=o2pEmVjat9c
+VIDEO 14: L14: Task specific fine tuning and its limitations | GPT for real NLP task
+https://www.youtube.com/watch?v=cwSfU3g-9zs
+VIDEO 15: L15: Emerging abilities | fine-tuning strategies for language models
+https://www.youtube.com/watch?v=7v_gpajRRWc
+VIDEO 16: L16: Instruction and preference tuning
+https://www.youtube.com/watch?v=uhfJDLIBaNM
+VIDEO 17: L17: Continual pre-training demo: introduction
+https://www.youtube.com/watch?v=PBb1FLK1VJo
+VIDEO 18: L18: Continual pre-training demo: peft: LoRA
+https://www.youtube.com/watch?v=sE7Fvyh4WYs
+VIDEO 19: L19: Continual pre-training demo: peft + quantization | memory saving tricks
+https://www.youtube.com/watch?v=Wp_TO8b96lU
+VIDEO 20: L20: Introduction to speech processing | overview
+https://www.youtube.com/watch?v=7qcO0PTyzjE
+VIDEO 21: L21: Language identification | introduction
+https://www.youtube.com/watch?v=zc0CvvuhKfo
+VIDEO 22: L22: Language identification | demo
+https://www.youtube.com/watch?v=nm8gKPBnp9k
+VIDEO 23: L23: Speaker diarisation | introduction
+https://www.youtube.com/watch?v=ue4YbBPkCiM
+VIDEO 24: L24: Speaker identification with whisper & speechbrain
+https://www.youtube.com/watch?v=rUVgZ4ua_zg
+VIDEO 25: L25: Clustering techniques | identify speakers via audio embedding clusters
+https://www.youtube.com/watch?v=_xM1jvleK5k
+VIDEO 26: L26: Speaker diarisation, asr, & sts - demo | transcribe & tag speakers easily
+https://www.youtube.com/watch?v=EUa6UULOKT0
+VIDEO 27: L27: Introduction to asr & handwriting recognition | speech to text basics
+https://www.youtube.com/watch?v=dzbHcaEYxww
+VIDEO 28: L28: ASR workflow & components | pre-training, fine-tuning & word error rate
+https://www.youtube.com/watch?v=8X1nlJdG6L8
+VIDEO 29: L29: Hands-on | end-to-end asr demonstration
+https://www.youtube.com/watch?v=-zZL4IC2ry0
+VIDEO 30: L30: Recap of the previous discussion | tts, llms & voice ai in use-cases
+https://www.youtube.com/watch?v=yZPi-MZMX6Y
+VIDEO 31: L31: Introduction to tts | from text to natural speech with neural synthesis
+https://www.youtube.com/watch?v=cr0Jq-4MYVc
+VIDEO 32: L32: History of text-to-speech (tts): from hmm
+https://www.youtube.com/watch?v=TFyEbLUnz7k
+VIDEO 33: L33: Analogus of asr & tts | Phonemes, speech synthesis & ethical concerns
+https://www.youtube.com/watch?v=wQNweNdkjVM
+VIDEO 34: L34: Phoneme to text
+https://www.youtube.com/watch?v=Rzc2Oh4mMYM
+VIDEO 35: L35: Demo for text to speech | multilingual & multi-voice tts system from ASR IITM
+https://www.youtube.com/watch?v=FfR5vbhivh0
+VIDEO 36: L36: Fine tuning tts model demo | dutch speech synthesis with hugging face
+https://www.youtube.com/watch?v=zkcem8oNQpg
+VIDEO 37: L37: TTS demo from nltm | multilingual speech-to-speech & voice variations
+https://www.youtube.com/watch?v=cf8IdNGWoHs
+VIDEO 38: L38: Introduction to computer vision | core tasks, challenges & visual Al goals
+https://www.youtube.com/watch?v=aKtiClqAXdA
+VIDEO 39: L39: Deep learning for computer vision | from edge detection to neural networks
+https://www.youtube.com/watch?v=QHLNsuU9l-Q
+VIDEO 40: L40: Convolutional neural networks | intro | part 1 | stride, padding & filters
+https://www.youtube.com/watch?v=7-kwqxPRoHw
+VIDEO 41: L41: Introduction to object recognition
+https://www.youtube.com/watch?v=Fsn32yAIXqw
+VIDEO 42: L42: Case study: alexNet & vggnet | key ideas, layers & impact
+https://www.youtube.com/watch?v=cFmPJumZ_-M
+VIDEO 43: L43: Case study: googlenet & resnet | key cnn innovations for vision
+https://www.youtube.com/watch?v=9iXtCtuA-zA
+VIDEO 44: L44: Image classification | preprocessing & training
+https://www.youtube.com/watch?v=pG0w9erUfvI
+VIDEO 45: L45: Image Classification | evaluating a model | confusion matrix & metrics
+https://www.youtube.com/watch?v=db7i-h7Bca0
+VIDEO 46: L46: Vision Kaggle contest-1 | image classification with CNNs
+https://www.youtube.com/watch?v=DM71qVUpr6c
+VIDEO 47: L47: Object detection: introduction
+https://www.youtube.com/watch?v=aEAN55ld-io
+VIDEO 48: L48: Fast rcnn and faster rcnn | evolution of object detection
+https://www.youtube.com/watch?v=26-WEHXqZps
+VIDEO 49: L49: YOLO: You only look once | object detection explained | fast & accurate models
+https://www.youtube.com/watch?v=6O3c8jgN2Uc
+VIDEO 50: L50: Object detection metrics and experimental results
+https://www.youtube.com/watch?v=5mcK76zqwOk
+VIDEO 51: L51: Tutorial: faster rcnn
+https://www.youtube.com/watch?v=o8qH3509PfI
+VIDEO 52: L52: Tutorial: YOLO
+https://www.youtube.com/watch?v=bzM4JmMyZfA
+VIDEO 53: L53: Vision kaggle contest-2 | mosquito species & map pipeline
+https://www.youtube.com/watch?v=j-XKpOBTekk
+VIDEO 54: L54: Depth estimation: introduction & depth from stereo | parallax & triangulation
+https://www.youtube.com/watch?v=xk3MP4z55RM
+VIDEO 55: L55: Monocular depth estimation: multi-scale deep network
+https://www.youtube.com/watch?v=ThZ_KnzqZZQ
+VIDEO 56: L56: Monocular depth estimation: u-net
+https://www.youtube.com/watch?v=P7wUw6gCYzQ
+VIDEO 57: L57: Monocular depth estimation: left-right inconsistency
+https://www.youtube.com/watch?v=d-p9iQNo2JU
+VIDEO 58: L58: Introduction to u-net model | image depth estimation | supervised learning
+https://www.youtube.com/watch?v=hQgYKKuUNjY
+VIDEO 59: L59: U-NET model implementation | monocular depth estimation
+https://www.youtube.com/watch?v=hwdNT7e-W4M
+VIDEO 60: L60: Vision kaggle contest-3 | depth estimation in low light
+https://www.youtube.com/watch?v=shMq_Svv2Hg
+VIDEO 61: L61: Introduction to image denoising & MPRNet | restore noisy image
+https://www.youtube.com/watch?v=bD9kCHyWsIc
+VIDEO 62: L62: Super resolution introduction
+https://www.youtube.com/watch?v=CUX_3GKXKYE
+VIDEO 63: L63: Super resolution: gan (SRGAN) | image upscaling with vgg Loss
+https://www.youtube.com/watch?v=6oCZF9YsnFA
+VIDEO 64: L65: Image deblurring | introduction & LAKDNet | motion & defocus blur removal |
+https://www.youtube.com/watch?v=Y0598h8MV6Y
+VIDEO 65: L64: Image restoration with deep learning | denoising, deblurring
+https://www.youtube.com/watch?v=uXyIea5PVj8
+VIDEO 66: L66: Super resolution with SRGAN & ESRGAN for high-quality images
+https://www.youtube.com/watch?v=CNr9qJTKk1Q
+VIDEO 67: L67: Vision Kaggle contest-4 | image denoising & super resolution challenge
+https://www.youtube.com/watch?v=o8efEAwM3MM
+Summary: 0 transcripts fetched, 67 skipped.

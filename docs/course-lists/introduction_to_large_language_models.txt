@@ -1,0 +1,116 @@
+========================================================================
+PLAYLIST: Introduction to large language models
+Total videos: 55
+========================================================================
+
+VIDEO 1: L1: Introduction to transformer architecture
+https://www.youtube.com/watch?v=qrsNX1Rwle0
+VIDEO 2: L2: Attention is all you need transformer architecture explained
+https://www.youtube.com/watch?v=noDGpTtGhhI
+VIDEO 3: L3: Self-attention in transformers encoder & contextual word embeddings
+https://www.youtube.com/watch?v=xg9PqdK8qow
+VIDEO 4: L4: Multi-headed attention in transformers explained
+https://www.youtube.com/watch?v=1PJW1eb1ut4
+VIDEO 5: L5: Sinusoidal encoding & sequence order
+https://www.youtube.com/watch?v=fX-ccBfhnuI
+VIDEO 6: L6: Zooming into decoder layer | decoding transformers masked self attention &cross attention
+https://www.youtube.com/watch?v=ITLaMPKxdeM
+VIDEO 7: L7: Positional encoding motivation methods & limitations
+https://www.youtube.com/watch?v=xsbCtx1ts5A
+VIDEO 8: L8: Batch normalization | residual connections and layer normalization in transformers
+https://www.youtube.com/watch?v=HBTKXQgDtSM
+VIDEO 9: L9: Teacher forcing & masked attention | autoregressive decoding with masking in transformers
+https://www.youtube.com/watch?v=UM-YGZi6jRo
+VIDEO 10: L10: Layer normalization | normalization in transformers encoder decoder architecture explained
+https://www.youtube.com/watch?v=nDmPAdUmz7Q
+VIDEO 11: L11: Language modelling | pre training foundation for large language models
+https://www.youtube.com/watch?v=y2khskxBbMY
+VIDEO 12: L12: Introduction to language modelling - motivation | fine tuning in GPT & transformers
+https://www.youtube.com/watch?v=zLyFtHJlTQ0
+VIDEO 13: L13: Transformers for language modelling | encoder only decoder only & encoder decoder architectures
+https://www.youtube.com/watch?v=eFcTbCA0Dqg
+VIDEO 14: L14: Causal language modelling | decoder only transformers & autoregressive text generation
+https://www.youtube.com/watch?v=rPZuLvDdsyo
+VIDEO 15: L15: Pre-training & fine tuning | gpt architecture adaptation & text generation
+https://www.youtube.com/watch?v=u2g21FSvbog
+VIDEO 16: L16: Generative pre-trained transformer | decoder only architecture & parameter analysis
+https://www.youtube.com/watch?v=nlQ34O8mfws
+VIDEO 17: L17: Decoding strategies | deterministic & stochastic approaches in transformers
+https://www.youtube.com/watch?v=IYeveGivlCg
+VIDEO 18: L18: Sampling strategies : top-P
+https://www.youtube.com/watch?v=7I2JedT-gZA
+VIDEO 19: L19: Exhaustive search in language modeling | brute force decoding explained
+https://www.youtube.com/watch?v=OsKhfwYkCS0
+VIDEO 20: L20: Greedy & beam search
+https://www.youtube.com/watch?v=p_yNDEq6cgM
+VIDEO 21: L21: Bert- masked language modelling & applications
+https://www.youtube.com/watch?v=0q18FupeywU
+VIDEO 22: L22: Sampling strategies - top-K generation explained
+https://www.youtube.com/watch?v=KamH3uGraoI
+VIDEO 23: L23: Pre-training & parameters | transformer architecture & scale
+https://www.youtube.com/watch?v=LxXGgf5zWXA
+VIDEO 24: L24: Next sentence prediction | BERT training objectives explained
+https://www.youtube.com/watch?v=AsI2VeydCkA
+VIDEO 25: L25: Adapting to downstream tasks | fine-tuning & question answering with BERT
+https://www.youtube.com/watch?v=BCCIExmPYqI
+VIDEO 26: L26: Tokenization - challenges | from words to subwords in NLP
+https://www.youtube.com/watch?v=-2SW3Z4Lk3Q
+VIDEO 27: L27: Byte pair encoding
+https://www.youtube.com/watch?v=yEcEzyaQB5c
+VIDEO 28: L28: Sentence-piece tokenizer | subword segmentation with EM & Viterbi
+https://www.youtube.com/watch?v=C1aglYTjBX0
+VIDEO 29: L29: Word-piece tokenizer | advancing beyond byte pair encoding
+https://www.youtube.com/watch?v=FkKCpGyHEhg
+VIDEO 30: L30: Motivation for sub-word tokenization | from characters to words to subwords
+https://www.youtube.com/watch?v=odiyBJnKQ68
+VIDEO 31: L31: GPT-2: prompting the models | zero-Shot & multitask learning
+https://www.youtube.com/watch?v=KCJ7hmL68X0
+VIDEO 32: L32: Choices that affect the model performance | text-to-text paradigm
+https://www.youtube.com/watch?v=cVYHfxs-jog
+VIDEO 33: L33: Baseline model | encoder-decoder pre-training & denoising objective
+https://www.youtube.com/watch?v=8yMPpwYQmgU
+VIDEO 34: L34: Experiment with different architecture | encoder, decoder & training objectives
+https://www.youtube.com/watch?v=Vxu_heLCKhM
+VIDEO 35: L35: Brief intro to bart
+https://www.youtube.com/watch?v=PgggZZxzKA4
+VIDEO 36: L36: Experiment with unsupervised objectives | masking, prefix languagemodeling
+https://www.youtube.com/watch?v=bCLlE_btgl0
+VIDEO 37: L37: Fine tuning strategies | adapters, gradual unfreezing & T5 architecture
+https://www.youtube.com/watch?v=AxJntDfB0oM
+VIDEO 38: L38: Effect of size of pre-training dataset
+https://www.youtube.com/watch?v=hOYyE_AKk8I
+VIDEO 39: L39: Pushing the limits | scaling strategies & the T5 model
+https://www.youtube.com/watch?v=myzvtGFl764
+VIDEO 40: L40: Motivation for scaling the data size | scaling laws & dataset curation
+https://www.youtube.com/watch?v=CF5fLOMikkA
+VIDEO 41: L41: Multi-task learning | pre-training with downstream tasks & data mixing
+https://www.youtube.com/watch?v=yRNaHsE0Y7s
+VIDEO 42: L42: Big picture - road ahead | understanding the landscape of large language models
+https://www.youtube.com/watch?v=Izb51AZfNb8
+VIDEO 43: L43: Pre-processing pipeline | building high-quality datasets
+https://www.youtube.com/watch?v=slC4lMPw3cw
+VIDEO 44: L44: Data sourcing & cleaning | building quality pipelines for LLMs
+https://www.youtube.com/watch?v=NJhQw5_RdeE
+VIDEO 45: L45: Fast attention mechanisms: approaches
+https://www.youtube.com/watch?v=s_ATOMoKsyk
+VIDEO 46: L46: Local attention mechanisms | sparse, strided, dilated & block attention
+https://www.youtube.com/watch?v=9K0uzfZF8CM
+VIDEO 47: L47: Motivation for fast attention mechanism | time & space complexity in self-attention
+https://www.youtube.com/watch?v=iNkcLI1LFEM
+VIDEO 48: L48: Pre-training datasets
+https://www.youtube.com/watch?v=7FHu-MRaiG4
+VIDEO 49: L49: Sparse block attention | efficient multi-head strategies for long-range dependencies
+https://www.youtube.com/watch?v=jfu1Yo1Y0PE
+VIDEO 50: L50: Fast inference mechanisms | techniques for scalable transformer deployment
+https://www.youtube.com/watch?v=-TzNoSOCvEg
+VIDEO 51: L51: Motivation for relative position encoding
+https://www.youtube.com/watch?v=RKiB0QvdRPA
+VIDEO 52: L52: Relative position encoding
+https://www.youtube.com/watch?v=15eqSQrl1Ag
+VIDEO 53: L53: Rotary positional embedding
+https://www.youtube.com/watch?v=T3PEi1lENjU
+VIDEO 54: L54: Alibi and nope | introduction to large language models | mitesh m.khapra | iit madras
+https://www.youtube.com/watch?v=0VWZzHyHEOg
+VIDEO 55: L55: Low rank approximation | optimizing attention with matrix decomposition
+https://www.youtube.com/watch?v=vqG0NKFoDE0
+Summary: 0 transcripts fetched, 55 skipped.

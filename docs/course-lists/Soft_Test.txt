@@ -1,0 +1,122 @@
+========================================================================
+PLAYLIST: Software Testing
+Total videos: 58
+========================================================================
+
+VIDEO 1: W1_L1: Software testing: motivation & course overview
+https://www.youtube.com/watch?v=tTrVlQfP11M
+VIDEO 2: W1_L2: Software development life cycle explained
+https://www.youtube.com/watch?v=79jPbpxndSw
+VIDEO 3: W1_L3: Software testing terminologies explained
+https://www.youtube.com/watch?v=FpApclVsLrw
+VIDEO 4: W1_L4: Software testing terminologies and processes overview
+https://www.youtube.com/watch?v=eYkSXT89Gi8
+VIDEO 5: W2_L1: Basics of graphs in software testing
+https://www.youtube.com/watch?v=nL-086Wy4GA
+VIDEO 6: W2_L2: Fundamental graph algorithms breadth first search
+https://www.youtube.com/watch?v=ukbL29rIvGs
+VIDEO 7: W2_L4: Structural graph coverage criteria in software testing
+https://www.youtube.com/watch?v=hAx7h7FqfKo
+VIDEO 8: W2_L5: Algorithms for structural graph coverage criteria
+https://www.youtube.com/watch?v=VWDY1ohvtRI
+VIDEO 9: W1_Tutorial : Software testing
+https://www.youtube.com/watch?v=IhCRk7gIFDw
+VIDEO 10: W3_L1: Graph coverage criteria applied to test code
+https://www.youtube.com/watch?v=e12FAVqs-EA
+VIDEO 11: W3_L2: Data flow in graphs for software testing
+https://www.youtube.com/watch?v=5W2T0P1RNbM
+VIDEO 12: W3_L3: Data flow graph coverage criteria in software testing
+https://www.youtube.com/watch?v=YgbzcSP8FpQ
+VIDEO 13: W3_L4: Data flow testing example in software testing
+https://www.youtube.com/watch?v=FT7cS6nOz_g
+VIDEO 14: W4_L1: Software design & integration testing explained
+https://www.youtube.com/watch?v=rDqdQgTIpSE
+VIDEO 15: W4_L2: Design integration testing & graph coverage
+https://www.youtube.com/watch?v=zOxxg-Lb2TE
+VIDEO 16: W4_L3: Specification testing & graph coverage using sequencing constraints
+https://www.youtube.com/watch?v=32VO9DNqfvw
+VIDEO 17: W4_L5: Testing source code classical coverage criteria
+https://www.youtube.com/watch?v=oR72f-9CM1E
+VIDEO 18: W1_L5: Software test automation junit example explained
+https://www.youtube.com/watch?v=ZgZ0kpyED9k
+VIDEO 19: W2_L3: Elementary graph algorithms depth first search
+https://www.youtube.com/watch?v=mSOD0XURKWY
+VIDEO 20: W4_L4: Graph coverage & finite state machines in software testing
+https://www.youtube.com/watch?v=5uJ0zhr7bf4
+VIDEO 21: Software Testing
+https://www.youtube.com/watch?v=7YNy6AxQxGo
+VIDEO 22: Software Testing
+https://www.youtube.com/watch?v=swSi_LJZKcE
+VIDEO 23: Software Testing
+https://www.youtube.com/watch?v=bytuvbOm5GA
+VIDEO 24: Software Testing
+https://www.youtube.com/watch?v=nSKLn_8VinI
+VIDEO 25: W6_L1: Logic coverage example 2
+https://www.youtube.com/watch?v=UprpvRdNJ78
+VIDEO 26: W6_L2: Logic coverage specification with requirements and predicates
+https://www.youtube.com/watch?v=KG_iXF-nCEc
+VIDEO 27: W6_L3: Logic coverage FSM
+https://www.youtube.com/watch?v=lyScDx0AWe4
+VIDEO 28: W6_L4: Logic coverage summary & practical considerations
+https://www.youtube.com/watch?v=mlGjJbketZU
+VIDEO 29: W6_L5: SMT solvers for automatic test case generation
+https://www.youtube.com/watch?v=pHo6gx_tRtg
+VIDEO 30: W7_L2: Symbolic testing part 2 advanced concepts & challenges
+https://www.youtube.com/watch?v=JvI7ApFCkcE
+VIDEO 31: W7_L1: Symbolic testing part 1 introduction & overview
+https://www.youtube.com/watch?v=TxGw7we_UrE
+VIDEO 32: W7_L3: Concolic execution part 1 introduction & dart method
+https://www.youtube.com/watch?v=AaaJv_jj7OM
+VIDEO 33: W7_L4: Concolic execution part 2 dart algorithm explained
+https://www.youtube.com/watch?v=ZiK1g6_Mo4w
+VIDEO 34: W7_L5: Example & summary symbolic execution with dart
+https://www.youtube.com/watch?v=paaw9BpTTKY
+VIDEO 35: W8_L1: Requirements introduction to black box testing
+https://www.youtube.com/watch?v=lW4NVbKpBf8
+VIDEO 36: W8_L2: Functional testing techniques in black box testing
+https://www.youtube.com/watch?v=Bb7braq_YSc
+VIDEO 37: W8_L3: Input space partitioning | part 1 | equivalence domain partitioning
+https://www.youtube.com/watch?v=t2dr_HW1zPk
+VIDEO 38: W8_L4: Input space partitioning | part 2 | coverage criteria & examples
+https://www.youtube.com/watch?v=k3DbWB-2Ltw
+VIDEO 39: W8_L5: Input space partitioning example triangle & list problems
+https://www.youtube.com/watch?v=0E5eXMa6A3I
+VIDEO 40: W9_L1: Grammars & regular expressions in syntax based testing
+https://www.youtube.com/watch?v=e0zjmqfpA9o
+VIDEO 41: W9_L2: Mutation testing concepts & examples in software testing
+https://www.youtube.com/watch?v=q3Ykj3ho8ZI
+VIDEO 42: W9_L3: Mutation operators in source code & unit level testing
+https://www.youtube.com/watch?v=S9ddgh_mmqU
+VIDEO 43: W9_L4: Mutation testing versus other coverage criteria
+https://www.youtube.com/watch?v=QmUbnfypQD4
+VIDEO 44: W9_L5: Mutation testing versus other coverage criteria
+https://www.youtube.com/watch?v=63ksgpPUJKQ
+VIDEO 45: W10_L1: Basic object oriented integration concepts for testing
+https://www.youtube.com/watch?v=JXCbbF5oP9w
+VIDEO 46: W10_L2: Mutation operators for object oriented integration testing
+https://www.youtube.com/watch?v=z1DQxFOMKf0
+VIDEO 47: W10_L3: Object oriented integration testing | part 1 | yo yo graph & anomalies
+https://www.youtube.com/watch?v=fP4TkMXG6sM
+VIDEO 48: W10_L4: Object oriented faults & anomalies in testing
+https://www.youtube.com/watch?v=N20qNwLYEr0
+VIDEO 49: W10_L5: Coupling criteria for object oriented integration testing
+https://www.youtube.com/watch?v=e88ClDJ67rA
+VIDEO 50: W11_L1: Introduction to web applications and testing basics
+https://www.youtube.com/watch?v=VA6NstufGlI
+VIDEO 51: W11_L2: Client side testing | part 1 | black box & bypass techniques
+https://www.youtube.com/watch?v=f13a36DL-bQ
+VIDEO 52: W11_L3: Client side testing | part 2 | user session based approaches
+https://www.youtube.com/watch?v=F6FIHvIdms4
+VIDEO 53: W11_L4: Server side testing using graph based models
+https://www.youtube.com/watch?v=AtggsmRL4B8
+VIDEO 54: W12_L1: Regression testing test selection and quality metrics
+https://www.youtube.com/watch?v=mfYQw_VzgpU
+VIDEO 55: W12_L2: Software quality metrics assurance & control
+https://www.youtube.com/watch?v=MUZvl88PQQQ
+VIDEO 56: W12_L3: Non functional testing overview & techniques
+https://www.youtube.com/watch?v=z09bgFMIeNM
+VIDEO 57: W12_L4: Test driven development overview & example
+https://www.youtube.com/watch?v=69aaHzGrmT4
+VIDEO 58: W12_L5: Course summary & exam preparation
+https://www.youtube.com/watch?v=a0iFY6FjA-4
+Summary: 0 transcripts fetched, 58 skipped.

@@ -1,0 +1,116 @@
+`========================================================================
+PLAYLIST: Machine Learning Operations (MLOps)  - Rangarajan Vasudevan
+Total videos: 55
+========================================================================
+
+VIDEO 1: W1_L1: Introduction to mlops
+https://www.youtube.com/watch?v=LNtSRp1reos
+VIDEO 2: W1_L2: Devops vs mlops
+https://www.youtube.com/watch?v=c8HdgyG4Shg
+VIDEO 3: W1_L3: Landscape of mlops
+https://www.youtube.com/watch?v=5k485C-KPVQ
+VIDEO 4: W1_L4: Hands-on: introduction to google cloud, vertex ai
+https://www.youtube.com/watch?v=68YxDKlAdP4
+VIDEO 5: W2_L1: Data management for machine learning
+https://www.youtube.com/watch?v=r2_bgMgP580
+VIDEO 6: W2_L2: Data versioning
+https://www.youtube.com/watch?v=7rW5OejBA28
+VIDEO 7: W2_L3: Hands-on: DVC
+https://www.youtube.com/watch?v=uweHNLtgxKg
+VIDEO 8: W3_L1: Motivation for feature store
+https://www.youtube.com/watch?v=bBztTeXW3ME
+VIDEO 9: W3_L2: Feature store: overview, use cases
+https://www.youtube.com/watch?v=87owqZ481nc
+VIDEO 10: W3_L3: Feast: overview
+https://www.youtube.com/watch?v=JtyLLJgvQKA
+VIDEO 11: W3_L4: Hands-on: feast
+https://www.youtube.com/watch?v=fl6LKNr8gb4
+VIDEO 12: W4_L1: CI/CD for machine learning
+https://www.youtube.com/watch?v=1PFfzJk2qCc
+VIDEO 13: W4_L2: Git 101 for machine learning
+https://www.youtube.com/watch?v=h-4IH6-qJWY
+VIDEO 14: W4_L3: Github and best practices
+https://www.youtube.com/watch?v=9EtdVdkdce8
+VIDEO 15: W4_L4: Hands-on: CI for machine learning using CML
+https://www.youtube.com/watch?v=sKWA2PGmg90
+VIDEO 16: W5_L1: Model lifecycle patterns
+https://www.youtube.com/watch?v=_Kg-a7iOK8g
+VIDEO 17: W5_L2: Execution environments
+https://www.youtube.com/watch?v=DILHZrfJYzs
+VIDEO 18: W5_L3: Introduction to machine learning flow
+https://www.youtube.com/watch?v=aSKi2_DixX4
+VIDEO 19: W5_L4: Hyperparameter tuning
+https://www.youtube.com/watch?v=aTUsX2_GttA
+VIDEO 20: W5_L5: Handson: machine learning flow on GCP
+https://www.youtube.com/watch?v=35Pv2OJ1QxU
+VIDEO 21: W6_L1: Model serving using fastapi
+https://www.youtube.com/watch?v=Qor7iGXVKOA
+VIDEO 22: W6_L2: Handson: fastapi
+https://www.youtube.com/watch?v=LJNEr8XtU-s
+VIDEO 23: W6_L3: Model serving using containers
+https://www.youtube.com/watch?v=w3SabCLrkzM
+VIDEO 24: W6_L4: Handson: docker
+https://www.youtube.com/watch?v=kV47H5b71Z8
+VIDEO 25: W6_L5: Introduction to kubernetes
+https://www.youtube.com/watch?v=H_pMolfm6s4
+VIDEO 26: W6_L6: Handson: kubernetes
+https://www.youtube.com/watch?v=J3dWDVG_YJc
+VIDEO 27: W6_L7: Model deployment, ci/cd for ml
+https://www.youtube.com/watch?v=RJHQRKGixnY
+VIDEO 28: W7_L1: Machine learning systems monitoring & performance tools
+https://www.youtube.com/watch?v=83BSH01jWFw
+VIDEO 29: W7_L2: Modern observability stack for ml
+https://www.youtube.com/watch?v=IZsyl8wHrmQ
+VIDEO 30: W7_L3: Response options for ml systems
+https://www.youtube.com/watch?v=zafCZIDM9EM
+VIDEO 31: W7_L4: Logging for machine learning systems
+https://www.youtube.com/watch?v=yYkQNSTISaA
+VIDEO 32: W7_L5: Handson: logging, monitoring, scaling using gcp-native tools
+https://www.youtube.com/watch?v=Ixi12t0VKOw
+VIDEO 33: W8_L1: Introduction to machine learning security with examples
+https://www.youtube.com/watch?v=WJSTDenIqgs
+VIDEO 34: W8_L2: Challenges in securing ml
+https://www.youtube.com/watch?v=c_3s_QWonfs
+VIDEO 35: W8_L3: MLsecOps
+https://www.youtube.com/watch?v=4abLOEKaUn4
+VIDEO 36: W8_L4: Hand-son: security demonstration
+https://www.youtube.com/watch?v=TrnP2RnlWXc
+VIDEO 37: W9_L1: Machine learning governance and regulation
+https://www.youtube.com/watch?v=73bGDGzMtQw
+VIDEO 38: W9_L2: Governance failures and how to mitigate them
+https://www.youtube.com/watch?v=R_dMiAjAdAM
+VIDEO 39: W9_L3: Drift monitoring
+https://www.youtube.com/watch?v=vL1XiVK9VPI
+VIDEO 40: W9_L4: Detecting bias in machine learning
+https://www.youtube.com/watch?v=bV9cjMkkzc8
+VIDEO 41: W9_L5: Explaining machine learning models
+https://www.youtube.com/watch?v=DRe02jFW2FU
+VIDEO 42: W9_L6: Handson: governance tools
+https://www.youtube.com/watch?v=ab1hl2SH7q4
+VIDEO 43: W10_L1: LLMOps
+https://www.youtube.com/watch?v=A3jFXa88a2k
+VIDEO 44: W10_L2: LLMOps during pretraining
+https://www.youtube.com/watch?v=N50zCNg1aAs
+VIDEO 45: W10_L3: Versioning & testing in llms
+https://www.youtube.com/watch?v=6RmfAyeAoYs
+VIDEO 46: W10_L4: CI&CD for LLMs
+https://www.youtube.com/watch?v=twJ7gRs7Dnc
+VIDEO 47: W10_L5: Handson: LLM finetuning
+https://www.youtube.com/watch?v=rCNNbpyULf0
+VIDEO 48: W11_L1: LLM accuracy
+https://www.youtube.com/watch?v=b7SQViYCcII
+VIDEO 49: W11_L2: Proprietary LLMs
+https://www.youtube.com/watch?v=xkOFdcnZcuE
+VIDEO 50: W11_L3: LLM serving, cost control
+https://www.youtube.com/watch?v=wNM4Y39D__U
+VIDEO 51: W11_L4: LLM observability, security, governance & best practices
+https://www.youtube.com/watch?v=I-Ju8sCARqo
+VIDEO 52: W11_L5: Handson: LLM usage and security
+https://www.youtube.com/watch?v=mEcY-CdAX1A
+VIDEO 53: Machine Learning Operations (MLOps)
+https://www.youtube.com/watch?v=Ub9pCxSFfgQ
+VIDEO 54: Machine Learning Operations (MLOps)
+https://www.youtube.com/watch?v=vEBahj6fOjE
+VIDEO 55: Machine Learning Operations (MLOps)
+https://www.youtube.com/watch?v=Eog1ssY-eLs
+Summary: 0 transcripts fetched, 55 skipped.

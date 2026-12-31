@@ -1,0 +1,152 @@
+========================================================================
+PLAYLIST: Speech Technology_Prof. Umesh
+Total videos: 73
+========================================================================
+
+VIDEO 1: W1_L1: Course introduction
+https://www.youtube.com/watch?v=EJClBjhX_fw
+VIDEO 2: W1_L2: Digital signal processing fundamentals | sampling, quantization & fourier basics
+https://www.youtube.com/watch?v=pFOX4COOPQA
+VIDEO 3: W1_L4: Speech production | fourier, z-transform & digital filters
+https://www.youtube.com/watch?v=cN1pwFJNnZc
+VIDEO 4: W1_L3: Fourier series | speech production & phoneme representation
+https://www.youtube.com/watch?v=hYqVsP_qjGY
+VIDEO 5: W2_L1: Speech production, perception & frequency analysis
+https://www.youtube.com/watch?v=9AzeQT4n7Lk
+VIDEO 6: W2_L2: Perceptual masking, cepstrum & filtering | speech analysis
+https://www.youtube.com/watch?v=6A6g0Deh5_w
+VIDEO 7: W1_L6: Waveforms | source-filter model, spectrograms & human hearing
+https://www.youtube.com/watch?v=VEgtlYrPL0E
+VIDEO 8: W1_L5: Revision | speech perception, masking & cepstral analysis
+https://www.youtube.com/watch?v=Ns2ssbwjVgQ
+VIDEO 9: W2_L5: MFCC | liftering, mel scale & feature extraction for speech
+https://www.youtube.com/watch?v=RJBrHbdOfsU
+VIDEO 10: W3_L2: Error analysis of gaussian model | mel filter banks
+https://www.youtube.com/watch?v=7Kp_IdwUPZg
+VIDEO 11: W2L5_MFCC
+https://www.youtube.com/watch?v=-jeVsWOlRbA
+VIDEO 12: W2_L3: Feature extraction for speech processing | part 01
+https://www.youtube.com/watch?v=5BjraNnvSDk
+VIDEO 13: W3_L1: Gaussian model for binary classification problem
+https://www.youtube.com/watch?v=Pkfxgjdau_k
+VIDEO 14: W3_L5: Mixture of gaussians | binary classification & error trade-offs
+https://www.youtube.com/watch?v=q-oXfO23nzU
+VIDEO 15: W2_L6: Gaussian review | binary classification & multivariate distributions
+https://www.youtube.com/watch?v=qAgRUPikLhM
+VIDEO 16: W3_L3: Introduction to bi variate gaussian model | gaussian mixture models
+https://www.youtube.com/watch?v=Nkbg9V6dV-4
+VIDEO 17: W3_L4: Mixture of gaussians introduction
+https://www.youtube.com/watch?v=WEQx548Irt4
+VIDEO 18: W3_L7: Vector quantization introduction
+https://www.youtube.com/watch?v=jMPoO_3aems
+VIDEO 19: W4_L1: Vector quantization | data representation, clustering & finite precision
+https://www.youtube.com/watch?v=UZuiAUZRMrc
+VIDEO 20: W3_L6: Parameter estimation of GMM
+https://www.youtube.com/watch?v=KktLY1U9kl0
+VIDEO 21: W4_L4: Predicting weather sequence | sequence modeling & real-world applications
+https://www.youtube.com/watch?v=JNxyo8Ahlas
+VIDEO 22: W4_L3: Markov chain – example | sequential modeling & weather prediction
+https://www.youtube.com/watch?v=hYP6ciwfL8E
+VIDEO 23: W4_L2: Markov model | forecasting, greedy algorithm & viterbi
+https://www.youtube.com/watch?v=ao9ibxDulO0
+VIDEO 24: W4_L6: Viterbi algorithm introduction
+https://www.youtube.com/watch?v=OaHMsMcc5iw
+VIDEO 25: W4_L6: Viterbi algorithm | intuitive explanation
+https://www.youtube.com/watch?v=EYKReNZSkiQ
+VIDEO 26: W5_L3: Efficiency of viterbi algorithm | hidden markov models, observations & weather example
+https://www.youtube.com/watch?v=dOHE90enPYc
+VIDEO 27: W5_L1: Hidden markov model | weather example, transition matrices & viterbi motivation
+https://www.youtube.com/watch?v=fCEGDlJTrGM
+VIDEO 28: W5_L2: Review of the weather prediction example
+https://www.youtube.com/watch?v=325bp50S2yw
+VIDEO 29: W6_L4: Review of limited vocabulary speech recognition
+https://www.youtube.com/watch?v=KxtzLgHK3oY
+VIDEO 30: W6_L2: Review of a pattern classification problem
+https://www.youtube.com/watch?v=WaU3pP8DF-M
+VIDEO 31: W5_L4: Review of HMM weather & grass example
+https://www.youtube.com/watch?v=mZHAguNJ_Tg
+VIDEO 32: W5_L5: Forward algorithm for HMM
+https://www.youtube.com/watch?v=pKVcnLJP6kg
+VIDEO 33: W6_L1: Review of speech feature extraction
+https://www.youtube.com/watch?v=cTtxZboztbA
+VIDEO 34: W6_L3: Limited vocabulary speech recognition
+https://www.youtube.com/watch?v=8Rq7brmTINY
+VIDEO 35: W6_L7: HMM applied to speech | limited vocabulary recognition with yes/no acoustic models
+https://www.youtube.com/watch?v=QNtxvPo946c
+VIDEO 36: W6_L5: Introduction to HMM GMM model for speech recognition | part 1
+https://www.youtube.com/watch?v=8PRFLhyDuXI
+VIDEO 37: W6_L6: Introduction to HMM GMM model for speech recognition | part 2
+https://www.youtube.com/watch?v=3Oa7hkejfJc
+VIDEO 38: W7_L6: Introduction to deep neural network
+https://www.youtube.com/watch?v=VGBNboO4Drw
+VIDEO 39: W7_L2: Different types of HMM models | three-state phoneme, triphone & state tying
+https://www.youtube.com/watch?v=rRXWvOkc_k8
+VIDEO 40: W6_L7: HMM applied to speech | yes/no word recognition with HMM-GMM acoustic models
+https://www.youtube.com/watch?v=JtDrFr1ri7E
+VIDEO 41: W7_L3: Lexicon / pronunciation dictionary
+https://www.youtube.com/watch?v=mI5HluINmwQ
+VIDEO 42: W7_L7: Deep learning basics | part 1 | n-gram language models & perplexity
+https://www.youtube.com/watch?v=awfFmHM_vjQ
+VIDEO 43: W7_L5: N gram language model | history & evolution of neural networks in speech processing
+https://www.youtube.com/watch?v=IH4rJ-jsm9U
+VIDEO 44: W7_L4: Introduction to language model | artificial neurons & perceptrons in neural networks
+https://www.youtube.com/watch?v=0ceEi9F9epo
+VIDEO 45: W7_L8: Deep learning basics | part 2 | activation functions & non-linearities in neural networks
+https://www.youtube.com/watch?v=roIjKC0Yh0c
+VIDEO 46: W8_L6: Introduction to CTC | part 2 | neural networks, softmax & automated classification
+https://www.youtube.com/watch?v=93-fLPNVTA4
+VIDEO 47: W8_L1: Feed forward neural network | part 1 | backpropagation, softmax & gradient descent
+https://www.youtube.com/watch?v=InpIGg75y9I
+VIDEO 48: W9_L2: Recurrent neural networks
+https://www.youtube.com/watch?v=df6xi64cRPo
+VIDEO 49: W8_L3: Revision of feed forward neural networks
+https://www.youtube.com/watch?v=f4hTX1EjlG0
+VIDEO 50: W8_L5: Introduction to CTC | part 1
+https://www.youtube.com/watch?v=axN-1SyESA4
+VIDEO 51: W9_L1: CTC recap
+https://www.youtube.com/watch?v=LsXaYQZQzfU
+VIDEO 52: W9_L3: Application in language modelling
+https://www.youtube.com/watch?v=4qlv4RhKQ2Q
+VIDEO 53: W9L4_Disadvantages with RNN
+https://www.youtube.com/watch?v=-RjJFRvpi7I
+VIDEO 54: W9_L4: Disadvantages with RNN | language models, one-hot encoding
+https://www.youtube.com/watch?v=_ge-iuX-HOc
+VIDEO 55: W10_L1: Introduction to word2vec | word embeddings, nlp & beyond
+https://www.youtube.com/watch?v=gJTqoZ4U7vs
+VIDEO 56: W10_L2: Sequence to sequence modelling | ctc, encoder-decoder & attention
+https://www.youtube.com/watch?v=HihH6U2Aklg
+VIDEO 57: W10_L3: Introduction to CNN | signal processing foundations for convolutional neural networks
+https://www.youtube.com/watch?v=6REU0gOe36M
+VIDEO 58: W10_L6: Sequence to sequence networks | CNNs for digit recognition & feature extraction
+https://www.youtube.com/watch?v=dgRqesmRulE
+VIDEO 59: W10_L4: CNN example | convolution operations explained (1d, 2d, 3d)
+https://www.youtube.com/watch?v=UyrsLodSoRo
+VIDEO 60: W10_L5: CNN for speech
+https://www.youtube.com/watch?v=SdxGP0_S4dI
+VIDEO 61: W11_L1: Transformer introduction | self-attention, queries, keys & values explained
+https://www.youtube.com/watch?v=c1HQOJh3X8c
+VIDEO 62: W12_L2: End to end speech synthesis: auto regressive networks
+https://www.youtube.com/watch?v=A0A5cJMf3Co
+VIDEO 63: W11_L2: Transformer – self attention | encoder-decoder, multi-head attention & training trade-offs
+https://www.youtube.com/watch?v=hhMiypRA7Do
+VIDEO 64: W11_L5: Introduction to self supervised learning
+https://www.youtube.com/watch?v=xrk2CbF27ns
+VIDEO 65: W11_L3: Transformer – training | self-supervised learning & autoencoders for speech
+https://www.youtube.com/watch?v=WtuqREgb1JI
+VIDEO 66: W11_L4: Transformers for speech
+https://www.youtube.com/watch?v=Olw7wGFiBWI
+VIDEO 67: W11_L6: BERT
+https://www.youtube.com/watch?v=eu5XBDYjuPc
+VIDEO 68: W12_L5: Speaker classification architectures for speaker verification
+https://www.youtube.com/watch?v=yVLvz3Yr_Dc
+VIDEO 69: W12_L1: Introduction to text to speech synthesis
+https://www.youtube.com/watch?v=itItXcYOqO0
+VIDEO 70: W12_L3: End to end speech synthesis: non auto regressive networks
+https://www.youtube.com/watch?v=ixLpAZZWznQ
+VIDEO 71: W12_L4: Introduction to speaker verification
+https://www.youtube.com/watch?v=eaUAEC-exMo
+VIDEO 72: W12_L6: Speaker verification scoring techniques & evaluation metrics
+https://www.youtube.com/watch?v=imPo0z7FovI
+VIDEO 73: W12_L7: Speaker diarization
+https://www.youtube.com/watch?v=to9AKEurJbs
+Summary: 0 transcripts fetched, 73 skipped.

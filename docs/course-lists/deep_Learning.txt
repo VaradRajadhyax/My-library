@@ -1,0 +1,143 @@
+========================================================================
+PLAYLIST: Deep Learning
+Total videos: 68
+========================================================================
+
+VIDEO 1: L2: Brief history of deep learning
+https://www.youtube.com/watch?v=zdmEzqpAG70
+VIDEO 2: L1: The deep revival | from cats to convnet | tracing the evolution
+https://www.youtube.com/watch?v=EifcfTLIzxc
+VIDEO 3: L3: Faster-higher-stronger | the rise of deep learning
+https://www.youtube.com/watch?v=csM_nCAhIQk
+VIDEO 4: L5: Madness and the rise of transformers
+https://www.youtube.com/watch?v=m2tyQC2qTDQ
+VIDEO 5: L4: Call for sanity in artificial intelligence | efficient deep learning | interpretability
+https://www.youtube.com/watch?v=49F3moGjuwc
+VIDEO 6: L6: Motivation from biological neuron:foundations of neural nets
+https://www.youtube.com/watch?v=KjMvUwq7PdQ
+VIDEO 7: L10: McCulloch Pitts neuron & thresholding logic
+https://www.youtube.com/watch?v=-bxOadOFNYc
+VIDEO 8: L9: Perceptrons:from mcculloch-pitts to weighted inputs, & real-world classification
+https://www.youtube.com/watch?v=Ydd9TMyoG6k
+VIDEO 9: L7: Errors & error surfaces | perceptron learning,weight Impact & linear separability
+https://www.youtube.com/watch?v=oIjsEzG6zR0
+VIDEO 10: L8: Perceptron learning algorithm | geometry & real-world example
+https://www.youtube.com/watch?v=HPfZ9lEZOj4
+VIDEO 11: L12: Proof of convergence: perceptron learning algorithm
+https://www.youtube.com/watch?v=9AmGI-tVCSQ
+VIDEO 12: L16: Linearly separable functions | boolean complexity & limitations of perceptron
+https://www.youtube.com/watch?v=VYnzTwx3lpk
+VIDEO 13: L11: Representation power of a petwork of perceptrons | mlps & neural architectures
+https://www.youtube.com/watch?v=dFnNoZeuKzQ
+VIDEO 14: L18: Sigmoid neuron | real-valued outputs, probability & foundations for training
+https://www.youtube.com/watch?v=ay402XiRrzc
+VIDEO 15: L13: A typical supervised machine learning setup | models, & loss functions explained
+https://www.youtube.com/watch?v=Evhb4HxI32I
+VIDEO 16: L14: Learning parameters | (infeasible) | guess work | loss, sigmoid & error surface
+https://www.youtube.com/watch?v=LbPKf7UVkyU
+VIDEO 17: L15: Gradient descent | weight update rule | learning rate & convergence demo
+https://www.youtube.com/watch?v=HEx-q6fkCbo
+VIDEO 18: L19: Learning parameters: taylor series approximation | navigating error surfaces
+https://www.youtube.com/watch?v=qyn6RERiIIY
+VIDEO 19: L17: Learning parameters:gradient descent | taylor series, gradients & optimization
+https://www.youtube.com/watch?v=o2pT74Nplq0
+VIDEO 20: L23: Representation power of sigmoid neural networks:1d functions approximation
+https://www.youtube.com/watch?v=xHSErLWAlbU
+VIDEO 21: L20: Modeling 2d functions with sigmoid networks | representation power
+https://www.youtube.com/watch?v=BUGi6AH1D2c
+VIDEO 22: L25: Feed forward neural networks explained | backpropagation intuition
+https://www.youtube.com/watch?v=HHv6Ndo9VBU
+VIDEO 23: L22: Learning parameters (intuition) | scaling gradient descent in neural nets
+https://www.youtube.com/watch?v=0Me1ywSlJE8
+VIDEO 24: L21: Output functions & loss functions | representation power explained
+https://www.youtube.com/watch?v=1hefEWZHvJg
+VIDEO 25: L24: Backpropagation (intuition) | how neural nets learn
+https://www.youtube.com/watch?v=i0YC2jZuxUI
+VIDEO 26: L26: Gradient w.r.t output units with softmax & loss derivatives
+https://www.youtube.com/watch?v=T6kfyQ3_JQ8
+VIDEO 27: L28: Gradient w.r.t Hidden Units | chain rule & matrix calculus
+https://www.youtube.com/watch?v=7g-THFmBpRA
+VIDEO 28: L27: Gradient w.r.t parameters using outer product derivation
+https://www.youtube.com/watch?v=7TL_9QUIL0g
+VIDEO 29: L29: Backpropagation: pseudocode for Forward & Backward Pass
+https://www.youtube.com/watch?v=1f22ZAS-YGE
+VIDEO 30: L30: Gradient descent & derivatives | quick recap
+https://www.youtube.com/watch?v=gupSH0MU7vs
+VIDEO 31: L31: Plotting contours | visualizing error surfaces & slope
+https://www.youtube.com/watch?v=fGzJOBIxXdg
+VIDEO 32: L32: Momneum based gradient descent
+https://www.youtube.com/watch?v=R3jlvdclAHI
+VIDEO 33: L35: Nesterov accelarated gradient descent
+https://www.youtube.com/watch?v=dIYDPtHWBNA
+VIDEO 34: L36: Stochastic vs batch gradient
+https://www.youtube.com/watch?v=hXK16fgWjsc
+VIDEO 35: L34: Scheduling learning rate using decay & line search
+https://www.youtube.com/watch?v=-7ET3TUWi8M
+VIDEO 36: L33: Gradient descent with adaptive learning rate in neural networks
+https://www.youtube.com/watch?v=oqkfhBf71gc
+VIDEO 37: L42: AdaGrad: adaptive learning for sparse features
+https://www.youtube.com/watch?v=WSvxne3oGr0
+VIDEO 38: L38: RMSProp | adaptive learning with exponential decay
+https://www.youtube.com/watch?v=ubOy0NPI2cY
+VIDEO 39: L37: Adadelta | adaptive optimization without initial learning rate
+https://www.youtube.com/watch?v=EcX0rqjHR9k
+VIDEO 40: L39: Adam | adaptive optimization with bias correction
+https://www.youtube.com/watch?v=m9g9Hij1h1A
+VIDEO 41: L40: Adamax & maxprop | optimization with max norms
+https://www.youtube.com/watch?v=d2mSof7c4Jo
+VIDEO 42: L44: Nadam (Nesterov-accelerated adaptive moment estimation)
+https://www.youtube.com/watch?v=fsTRJeWpZ_o
+VIDEO 43: L41: Learning rate schemes explained with warmup & cosine annealing
+https://www.youtube.com/watch?v=Lqauh9dJzNc
+VIDEO 44: L45: Introduction to bias & variance
+https://www.youtube.com/watch?v=Wrscc4tVmVs
+VIDEO 45: L43: Training error vs test error | bias-variance & generalization
+https://www.youtube.com/watch?v=RKo-jONCjjU
+VIDEO 46: L47: Estimate error from test data | mean squared error & generalization
+https://www.youtube.com/watch?v=nu6x-L04CG4
+VIDEO 47: L49: True error vs model complexity
+https://www.youtube.com/watch?v=YNAq1X8b-r4
+VIDEO 48: L46: L2 regularization | balancing error & complexity
+https://www.youtube.com/watch?v=eqATcLh_X64
+VIDEO 49: L50: Dataset augmentation & parameter sharing: improving generalization
+https://www.youtube.com/watch?v=in9ZdGxGhW8
+VIDEO 50: L48: Injecting noise at inputs | explained with robustness & weight decay
+https://www.youtube.com/watch?v=S1KKaCrg0G8
+VIDEO 51: L52: Injecting noise at outputs | label smoothing for regularization
+https://www.youtube.com/watch?v=sUnsawJ5-zw
+VIDEO 52: L53: Early stopping: preventing overfitting with validation monitoring
+https://www.youtube.com/watch?v=CrO__rzk9hU
+VIDEO 53: L51: Ensemble methods | bagging & model averaging
+https://www.youtube.com/watch?v=Njytanc4oHY
+VIDEO 54: L57: Dropout explained regularization in deep neural networks
+https://www.youtube.com/watch?v=WzScUPDGFVA
+VIDEO 55: L54: Summary: regularization techniques & loss landscape
+https://www.youtube.com/watch?v=_wK-MOylRtw
+VIDEO 56: L56: Deep learning revival | the role of unsupervised pretraining
+https://www.youtube.com/watch?v=PwKAEs9uuZw
+VIDEO 57: L58: Unsupervised pre-training | autoencoders & layerwise learning
+https://www.youtube.com/watch?v=TNcZ5l54pLc
+VIDEO 58: L55: Optimization or regularization | pre-training & initialization
+https://www.youtube.com/watch?v=n5ZP4Ek9cxE
+VIDEO 59: L61: Better Activation Functions for stable training & gradient flow
+https://www.youtube.com/watch?v=4eQiXN69FdQ
+VIDEO 60: L62: Maxout: generalizing relu via dropout & model averaging
+https://www.youtube.com/watch?v=oW7ZBLss2L0
+VIDEO 61: L59: Gelu to silu: activation functions for modern neural nets
+https://www.youtube.com/watch?v=srcPpAV6Yfs
+VIDEO 62: L40: Convolutional neural networks | intro | part 1 | stride, padding & filters
+https://www.youtube.com/watch?v=Dsq-fSb_lj4
+VIDEO 63: L1: Introduction to transformer architecture
+https://www.youtube.com/watch?v=cVbGNL0N2RI
+VIDEO 64: L4: Attention is all you need transformer architecture explained
+https://www.youtube.com/watch?v=MVeOwsggkt4
+VIDEO 65: L3: Self-attention in transformers encoder & contextual word embeddings
+https://www.youtube.com/watch?v=MLdUzA6ltEQ
+VIDEO 66: L2: Multi-headed attention in transformers explained
+https://www.youtube.com/watch?v=VN2Bfi0_pbw
+VIDEO 67: L65: Decoder block in transformers | masked & cross attention
+https://www.youtube.com/watch?v=cVuyWE4yMBU
+VIDEO 68: 5.3 : Analysis of K-Maps In Complex Boolean Logic
+Minimization
+https://www.youtube.com/watch?v=_yFMy5WrKSk
+Summary: 0 transcripts fetched, 68 skipped.

@@ -1,0 +1,106 @@
+========================================================================
+PLAYLIST: Operating Systems - Prof. Chester
+Total videos: 50
+========================================================================
+
+VIDEO 1: W1_L1: Operating systems: introduction
+https://www.youtube.com/watch?v=77MBPrXmD_g
+VIDEO 2: W1_L2: Overview: OS basics
+https://www.youtube.com/watch?v=vfMhunwu2yY
+VIDEO 3: W1_L3: Overview: OS concepts and OS structure
+https://www.youtube.com/watch?v=alRoyfVRbKU
+VIDEO 4: W1_L4: System organization
+https://www.youtube.com/watch?v=gecXkyykHjA
+VIDEO 5: W2_L1: Booting: introduction to QEMU & xv6
+https://www.youtube.com/watch?v=z5SyhFM2tqU
+VIDEO 6: W2_L2: Powering up xv6 on QEMU
+https://www.youtube.com/watch?v=u4qmvvw_P4I
+VIDEO 7: W2_L3: Memory management: virtual memory
+https://www.youtube.com/watch?v=WdLSMzXeVTc
+VIDEO 8: W2_L4: Demand paging
+https://www.youtube.com/watch?v=_LeKFdKLIaM
+VIDEO 9: W2_L5: Page translation
+https://www.youtube.com/watch?v=4dHyYaHkYwM
+VIDEO 10: W2_L6: Page table in xv6
+https://www.youtube.com/watch?v=xAvFlTE1KAM
+VIDEO 11: W3_L1: Memory mapping in QEMU
+https://www.youtube.com/watch?v=JqHcLh683R0
+VIDEO 12: W3_L2: Memory initialization in xv6
+https://www.youtube.com/watch?v=HCsWfg6c01E
+VIDEO 13: W3_L3: Processes
+https://www.youtube.com/watch?v=szMU2jaJ-TQ
+VIDEO 14: W3_L4: Process control block in xv6
+https://www.youtube.com/watch?v=I35lpxMnzRY
+VIDEO 15: W3_L5: Executing apps (process), registers & function invocation in xv6
+https://www.youtube.com/watch?v=OYtE--5IVpg
+VIDEO 16: W3_L6: Trapframe & system calls
+https://www.youtube.com/watch?v=0HRc7WHjzcU
+VIDEO 17: W4_L1: Creating child processes: fork and exec
+https://www.youtube.com/watch?v=6jC5gAyukmU
+VIDEO 18: W4_L2: The first process, process tree, zombie & orphan
+https://www.youtube.com/watch?v=zHLyI6fgXso
+VIDEO 19: W4_L3: First process in xv6
+https://www.youtube.com/watch?v=r6lnLAqx830
+VIDEO 20: W4_L4: Shifting from kernel to initcode
+https://www.youtube.com/watch?v=za5X5NXuIsA
+VIDEO 21: W4_L5: Kernel to initcode: xv6 walkthrough
+https://www.youtube.com/watch?v=35r9dsB5yu8
+VIDEO 22: W4_L6: Fork system call in xv6
+https://www.youtube.com/watch?v=9RKGLqFhI4U
+VIDEO 23: W4_L7: Exit and wait system call in xv6
+https://www.youtube.com/watch?v=xKu4f9u4NGw
+VIDEO 24: W5_L1: Exec system call
+https://www.youtube.com/watch?v=KZcvie4wUWI
+VIDEO 25: W5_L2: ELF format of executables: linker view and executable view
+https://www.youtube.com/watch?v=lRoVslwJvZ0
+VIDEO 26: W5_L3: Exec implementation in xv6
+https://www.youtube.com/watch?v=TYCJhEb1PSU
+VIDEO 27: W6_L1: OS events: interrupts and exceptions
+https://www.youtube.com/watch?v=QTKhAMCIAnI
+VIDEO 28: W6_L2: Interrupts and interrupt handling in RISCV
+https://www.youtube.com/watch?v=cOAXqM3ZfHw
+VIDEO 29: W6_L3: Hardware interrupts
+https://www.youtube.com/watch?v=Zwf6Q7OM81A
+VIDEO 30: W6_L4: Handling hardware interrupts
+https://www.youtube.com/watch?v=lhBi2DFDQ14
+VIDEO 31: W6_L5: Timer interrupts
+https://www.youtube.com/watch?v=q0LVJQ6PaI4
+VIDEO 32: W6_L6: Context switching
+https://www.youtube.com/watch?v=TlvrQ8gXtqE
+VIDEO 33: W10_L1: Introduction to storage and file system
+https://www.youtube.com/watch?v=gei1Fgs6Shg
+VIDEO 34: W10_L2: Reading data from hard disks
+https://www.youtube.com/watch?v=MRGwltu5CgU
+VIDEO 35: W10_L3: Disk scheduling
+https://www.youtube.com/watch?v=d43SYrbrmpo
+VIDEO 36: Application view of File system
+https://www.youtube.com/watch?v=-pW60_7TSk8
+VIDEO 37: W10_L5: File system organization
+https://www.youtube.com/watch?v=QyILvmRBngA
+VIDEO 38: W10_L6: Implementing a file system
+https://www.youtube.com/watch?v=46ED1U-ZsXQ
+VIDEO 39: W11_L1: System crashes
+https://www.youtube.com/watch?v=GbbyDoeA29w
+VIDEO 40: W11_L2: xv6 file system layers - 1
+https://www.youtube.com/watch?v=A3YuhMj1Ngc
+VIDEO 41: W11_L3: xv6 file system layers - 2
+https://www.youtube.com/watch?v=ZJzfOySAgZc
+VIDEO 42: W11_L4: Introduction to operating system security
+https://www.youtube.com/watch?v=aHGP00Gf6y8
+VIDEO 43: W11_L5: Access control
+https://www.youtube.com/watch?v=96y4HECS1IM
+VIDEO 44: W11_L6: Unix security mechanism
+https://www.youtube.com/watch?v=rV5nvGAYeAI
+VIDEO 45: W11_L7: Problems with unix access control
+https://www.youtube.com/watch?v=Nwo5X7woDm8
+VIDEO 46: W12_L1: System software vulnerabilities
+https://www.youtube.com/watch?v=2e38_psdpIA
+VIDEO 47: W12_L2: Micro-architectural attacks
+https://www.youtube.com/watch?v=1vk0EY_KrlQ
+VIDEO 48: W12_L3: Counter measures
+https://www.youtube.com/watch?v=iedzeuf93M0
+VIDEO 49: W12_L4: Trusted execution environment
+https://www.youtube.com/watch?v=MMAwlEAhCV0
+VIDEO 50: W12_L5: Securing data in storage
+https://www.youtube.com/watch?v=mqVLo2tziis
+Summary: 0 transcripts fetched, 50 skipped.

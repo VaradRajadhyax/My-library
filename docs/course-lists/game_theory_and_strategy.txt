@@ -1,0 +1,196 @@
+========================================================================
+PLAYLIST: Game Theory and Strategy
+Total videos: 95
+========================================================================
+
+VIDEO 1: Introduction
+https://www.youtube.com/watch?v=UBeuMx90d74
+VIDEO 2: W1_L2: Classifications complete & incomplete information game theory
+https://www.youtube.com/watch?v=Pd7d-CNTE3w
+VIDEO 3: W1_L3: About the course cooperative & non cooperative game theory
+https://www.youtube.com/watch?v=kyWxfr5xUZY
+VIDEO 4: W1_L4: Prisoner's dilemma simultaneous & sequential games
+https://www.youtube.com/watch?v=dZTXKAFE3wA
+VIDEO 5: W1_L5: Complete vs incomplete games course overview
+https://www.youtube.com/watch?v=PEHSt3Kxxk8
+VIDEO 6: W1_L6: Dominant & dominated actions
+https://www.youtube.com/watch?v=FiU0Rn0PEXk
+VIDEO 7: W1_L7: Non cooperative games vs cooperative games dominant & dominated strategies
+https://www.youtube.com/watch?v=2JPaMWHhGp8
+VIDEO 8: W1_L8: What is an equilibrium in game theoretic setting assumptions
+https://www.youtube.com/watch?v=-F74O0aJTlc
+VIDEO 9: W1_L9: Solving games assumptions equilibrium & dominant strategies
+https://www.youtube.com/watch?v=3G7MGjh7c_8
+VIDEO 10: W2_L1a: Solving games equilibrium | part 1
+https://www.youtube.com/watch?v=2MDNYmhA_28
+VIDEO 11: W2_L1b: Solving games equilibrium | part ii
+https://www.youtube.com/watch?v=p8OxkmlQCrs
+VIDEO 12: W2_L2a: Nash equilibrium solving games & prisoner’s dilemma
+https://www.youtube.com/watch?v=38EkrPEbLjQ
+VIDEO 13: W2_L2b: Nash equilibrium simple examples
+https://www.youtube.com/watch?v=fTUtAJNx7GQ
+VIDEO 14: W2_L2c: Nash equilibrium : recap methods for finding equilibria
+https://www.youtube.com/watch?v=Z-I8zm0d8b4
+VIDEO 15: W2_L2d: Nash equilibrium: interpretations
+https://www.youtube.com/watch?v=NJkNrXOtbX0
+VIDEO 16: W2_L3a: Applications braess’s paradox
+https://www.youtube.com/watch?v=GrZZdBNBdFk
+VIDEO 17: W2_L3b: Applications location problem cournot competition
+https://www.youtube.com/watch?v=C-43GDpja0g
+VIDEO 18: W2_L3c: Cournot competition hotelling model & location strategy
+https://www.youtube.com/watch?v=A6dEpzjUMKk
+VIDEO 19: W3_L1: Nash equilibrium & dominance solution concepts
+https://www.youtube.com/watch?v=he0HRx1yVUg
+VIDEO 20: W3_L2a: Mixed strategy nash equilibrium bystander effect
+https://www.youtube.com/watch?v=H_G_3GZKOZA
+VIDEO 21: W3_L2b. Obtaining Mixed Strategy Nash Equilibrium
+https://www.youtube.com/watch?v=aPyC4dh-QYE
+VIDEO 22: W3_L2c: Characteristics of mixed strategy nash equilibrium dominance
+https://www.youtube.com/watch?v=OI-XQKlLW2M
+VIDEO 23: W3_L2d: Mixed strategy nash equilibrium in battle of sexes
+https://www.youtube.com/watch?v=xS_2a4B1f9U
+VIDEO 24: W3_L3: Application: Reporting a Crime
+https://www.youtube.com/watch?v=y6Z3KeF1VAY
+VIDEO 25: W3_L4a: Mixed strategy equilibrium & dominance war game
+https://www.youtube.com/watch?v=P1QlR2vpK5I
+VIDEO 26: W3.L4b: Mixed strategy equilibrium & dominance: an example
+https://www.youtube.com/watch?v=AkU8d8C8uEo
+VIDEO 27: W3_L5: Mixed strategy nash equilibrium interpretations
+https://www.youtube.com/watch?v=lFDM2TMbevQ
+VIDEO 28: W4_L1: Introducing extensive form games through examples
+https://www.youtube.com/watch?v=w-FbmX7d5Ow
+VIDEO 29: W4_L2a: Game tree, rules of the games, and actions/strategies
+https://www.youtube.com/watch?v=5HseXcErmXA
+VIDEO 30: W4_L2b: Backward induction solving extensive form games rollback equilibrium
+https://www.youtube.com/watch?v=IEa1HpxyTTQ
+VIDEO 31: W4_L2c: Normal vs extensive form representations
+https://www.youtube.com/watch?v=55DHyZtcWAg
+VIDEO 32: W4_L3: Three examples of extensive form game
+https://www.youtube.com/watch?v=-p9XrAFx33k
+VIDEO 33: W4_L4: Subgames & information sets repeated games
+https://www.youtube.com/watch?v=1HhFw8gh7S0
+VIDEO 34: W4_L5: Subgame perfect equilibrium information sets
+https://www.youtube.com/watch?v=0h1V9mEkg-U
+VIDEO 35: W5_L1: Finitely repeated games
+https://www.youtube.com/watch?v=8kW5pINEFqg
+VIDEO 36: W5_L2: Finitely repeated games: one more example
+https://www.youtube.com/watch?v=E7puH8dSJ_8
+VIDEO 37: W5_L3: Infinitely repeated games cooperation trigger
+https://www.youtube.com/watch?v=5uv-4Zzwfck
+VIDEO 38: W5_L4: Evolutionary game theory
+https://www.youtube.com/watch?v=wcxVvIEZEgg
+VIDEO 39: W5_L5: ESS and NE
+https://www.youtube.com/watch?v=lxAsSDqHwBk
+VIDEO 40: W6_L1a: Bayesian games f
+https://www.youtube.com/watch?v=8QWdgXvLOlY
+VIDEO 41: W6_L1b: Bayes theorem, mixed strategy BNE
+https://www.youtube.com/watch?v=mJCaWSosKAM
+VIDEO 42: W6_L1c: Auction coopetition
+https://www.youtube.com/watch?v=l2ML_YodE6Q
+VIDEO 43: W6_L2: Cooperative game theory static games incomplete information
+https://www.youtube.com/watch?v=R0hwLm1hBu8
+VIDEO 44: W6_L3: Playing the right game stable matching
+https://www.youtube.com/watch?v=AqA87A4PUkg
+VIDEO 45: W7_L1: Matching problem gale shapley algorithm
+https://www.youtube.com/watch?v=TYResGPyE6o
+VIDEO 46: W7_L2: Stable matching
+https://www.youtube.com/watch?v=gpDHtM3jeJA
+VIDEO 47: W7_L3: Gale shapley algorithm stable matching optimality
+https://www.youtube.com/watch?v=_eyi6nRBA3I
+VIDEO 48: W7_L4: Generalization
+https://www.youtube.com/watch?v=h7nQ9CIozek
+VIDEO 49: W7_L5: Optimality matching theory
+https://www.youtube.com/watch?v=55f8SG1z7bk
+VIDEO 50: W7_L6: College admissions market design matching algorithms
+https://www.youtube.com/watch?v=46f5T1MJikc
+VIDEO 51: W7_L7: Markets for doctors stable matching gale
+https://www.youtube.com/watch?v=HhwBN5VblUo
+VIDEO 52: W7_L8: New markets gale shapley algorithm
+https://www.youtube.com/watch?v=OVuL2e_zPiw
+VIDEO 53: W8_L1: Herding introduction information cascades
+https://www.youtube.com/watch?v=brFdfmWYfIU
+VIDEO 54: W8_L2: Herding experiment marbles classroom example
+https://www.youtube.com/watch?v=cJZK-4gGIeA
+VIDEO 55: W8_L3: Bayes rule conditional probability
+https://www.youtube.com/watch?v=6yGWgakMXHM
+VIDEO 56: W8_L4: Lessons from cascades social choice theory
+https://www.youtube.com/watch?v=jC8wwPxmOrs
+VIDEO 57: W8_L5: Voting introduction systems applications
+https://www.youtube.com/watch?v=T7LsMMg5Efk
+VIDEO 58: W8_L6: Individual preferences
+https://www.youtube.com/watch?v=utplgZoQePE
+VIDEO 59: W8_L7: Majority rule voting systems
+https://www.youtube.com/watch?v=hkdx3EnH5Ec
+VIDEO 60: W8_L8: Positional voting
+https://www.youtube.com/watch?v=jh5ArMGVznQ
+VIDEO 61: W8_L9: Voting systems examples majority rule
+https://www.youtube.com/watch?v=Onp5Y4ca6GE
+VIDEO 62: W8_L10: Arrow's impossibility theorem voting theory
+https://www.youtube.com/watch?v=UJ1OnyWXU48
+VIDEO 63: W8_L11: Voting & information aggregation voting theory
+https://www.youtube.com/watch?v=NxFjhT_zHwg
+VIDEO 64: W8_L12: Insincere & sequential voting
+https://www.youtube.com/watch?v=nSf9W_D_fg4
+VIDEO 65: W9_L1: Network effects demand for network goods supply
+https://www.youtube.com/watch?v=DWDWVk_dgms
+VIDEO 66: W9_L2: Economy without network effects demand equilibrium
+https://www.youtube.com/watch?v=2ZamZH5eaVQ
+VIDEO 67: W9_L3: Economy with network effects language learning
+https://www.youtube.com/watch?v=dsgL2bCTIoM
+VIDEO 68: W9_L4: Practice problem condorcet jury theorem
+https://www.youtube.com/watch?v=-7QpEdgYGoE
+VIDEO 69: W9_L5: Markets for several network goods | part 1
+https://www.youtube.com/watch?v=8ycuw6MLYh8
+VIDEO 70: W9_L6: Markets for several network goods | part 2
+https://www.youtube.com/watch?v=88eFgqUihJU
+VIDEO 71: W9_L7: Strategies for network goods firm
+https://www.youtube.com/watch?v=q9OOSfSCJMk
+VIDEO 72: W9_L8: Intermediaries auction formats
+https://www.youtube.com/watch?v=DZ7tMncTizs
+VIDEO 73: W10_L1: Auctions: introduction english dutch sealed bid vickrey auction
+https://www.youtube.com/watch?v=f3zOtu4dPOs
+VIDEO 74: W10_L2: Second price auctions vickrey auction sealed bid
+https://www.youtube.com/watch?v=Pya_YdQLeG8
+VIDEO 75: W10_L3: First price and all pay auctions strategies
+https://www.youtube.com/watch?v=8SroyuOUvMs
+VIDEO 76: W10_L4: Common value auctions
+https://www.youtube.com/watch?v=LtToZDwT3c0
+VIDEO 77: W10_L5: First price auctions | part 2
+https://www.youtube.com/watch?v=oq2Kv4IKlMc
+VIDEO 78: W10_L6: All-pay auctions | part 2
+https://www.youtube.com/watch?v=U9cwoWxZKVM
+VIDEO 79: W10_L7: Seller revenue | part 1
+https://www.youtube.com/watch?v=Uyqq6YU8Fe4
+VIDEO 80: W10_L8: Seller revenue | part 2
+https://www.youtube.com/watch?v=RVOt4x0Nnsc
+VIDEO 81: W10_L9: Practice problem 1 bridge construction bidding
+https://www.youtube.com/watch?v=6vS-Xdwm6yw
+VIDEO 82: W10_L10: Practice problem 2 revenue equivalence theorem
+https://www.youtube.com/watch?v=TtLYOiRVGMo
+VIDEO 83: W10_L11: Practice problem 3 tractor auction
+https://www.youtube.com/watch?v=mBgsrpmMPQU
+VIDEO 84: W10_L12: Practice problem 4 first price auction
+https://www.youtube.com/watch?v=0VDGysBAWFs
+VIDEO 85: W11_L1: Cooperative games | part 1 | transferable utility
+https://www.youtube.com/watch?v=wL8R3BoWo74
+VIDEO 86: W11_L2: Cooperative games | part 2 | shapley value axioms
+https://www.youtube.com/watch?v=eWJ3ugFCsjs
+VIDEO 87: W11_L3: Cooperative games | part 3 | symmetric players
+https://www.youtube.com/watch?v=qCxR2JXd_ts
+VIDEO 88: W11_L4: Shapley value | part 1 | additive & superadditive games
+https://www.youtube.com/watch?v=tCm8DtTUy7A
+VIDEO 89: W11_L5: Shapley value | part 2 | shapley shubik power index
+https://www.youtube.com/watch?v=K_2rhpZoaS0
+VIDEO 90: W11_L6: Shapley value | part 3 | dissolving partnership fair division
+https://www.youtube.com/watch?v=NdP8ZrEWSdU
+VIDEO 91: W12_L1: Dissolving a partnership shapley value marginal contribution method
+https://www.youtube.com/watch?v=lO8dUC4sjvo
+VIDEO 92: W12_L2: Cost games
+https://www.youtube.com/watch?v=vSAF3LABoUU
+VIDEO 93: W12_L3: Core cooperative game theory stable cost
+https://www.youtube.com/watch?v=KN4xekifGlc
+VIDEO 94: W12_L4: Bankruptcy cooperative game theory fair division shapley value
+https://www.youtube.com/watch?v=vJfkkjkrlV4
+VIDEO 95: W12_L5: Sponsored search markets keyword advertising | auction mechanisms
+https://www.youtube.com/watch?v=7SI9vkz4E0Y
+Summary: 0 transcripts fetched, 95 skipped.

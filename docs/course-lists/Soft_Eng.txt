@@ -1,0 +1,116 @@
+========================================================================
+PLAYLIST: Software Engineering
+Total videos: 55
+========================================================================
+
+VIDEO 1: W1_L1: Deconstructing the software development process - introduction
+https://www.youtube.com/watch?v=hKm_rh1RTJQ
+VIDEO 2: W1_L2: Thinking of software in terms of components
+https://www.youtube.com/watch?v=81BaOIrfvJA
+VIDEO 3: W1_L3: Software development process - requirement specification
+https://www.youtube.com/watch?v=SU2CBhSFUUA
+VIDEO 4: W1_L4: Software development process - software design & development
+https://www.youtube.com/watch?v=iNqfWUN_hrc
+VIDEO 5: W1_L5: Testing & maintenance
+https://www.youtube.com/watch?v=3uokL_BdoiU
+VIDEO 6: W1_L6: Software development models - waterfall (plan & document) model
+https://www.youtube.com/watch?v=938T0bC7ls0
+VIDEO 7: W1_L7: Software development - agile
+https://www.youtube.com/watch?v=nQzRUGuEDXs
+VIDEO 8: W2_L1: Software requirements - requirements gathering & analysis
+https://www.youtube.com/watch?v=6cjKDEoCvMc
+VIDEO 9: W2_L2: Identifying users & requirements
+https://www.youtube.com/watch?v=L9-CUa0BlLk
+VIDEO 10: W2_L3: Software requirement specification
+https://www.youtube.com/watch?v=Ml0HET0Va_c
+VIDEO 11: W2_L4: Behaviour driven design - user storiesBehaviour driven design - user stories
+https://www.youtube.com/watch?v=_KH9dSFVYTs
+VIDEO 12: W3_L1: Software user interfaces - introduction to interaction design
+https://www.youtube.com/watch?v=BOCF3RefE54
+VIDEO 13: W3_L2: Usability goals
+https://www.youtube.com/watch?v=I1s8WWUMGQs
+VIDEO 14: W3_L3: Prototyping techniques
+https://www.youtube.com/watch?v=jQ_vO3xjFt0
+VIDEO 15: W3_L4: Evaluation using design heuristics - heuristics for understanding
+https://www.youtube.com/watch?v=Z975GdR1l40
+VIDEO 16: W3_L5: Evaluation using design heuristics - heuristics for action
+https://www.youtube.com/watch?v=EWEuCseFVEI
+VIDEO 17: W3_L6: Evaluation using design heuristics - heuristics for feedback
+https://www.youtube.com/watch?v=lq1kTWFG3Z0
+VIDEO 18: W4_L1: Software project management - project management overview
+https://www.youtube.com/watch?v=MXz_9ds6PJM
+VIDEO 19: W4_L2: Project estimation techniques
+https://www.youtube.com/watch?v=YdlzO3l-jO0
+VIDEO 20: W4_L3: Project scheduling
+https://www.youtube.com/watch?v=zT1KOXqgZxU
+VIDEO 21: W4.L4: Risk Management
+https://www.youtube.com/watch?v=nJ6JaNXWP2o
+VIDEO 22: W4_L5: Project management in agile
+https://www.youtube.com/watch?v=54t-QUr9h18
+VIDEO 23: W4_L6: Pivotal tracker tutorial
+https://www.youtube.com/watch?v=3Yje9oOOaFc
+VIDEO 24: W5_L1: Software design
+https://www.youtube.com/watch?v=U7QdwI5M2rQ
+VIDEO 25: W5_L2: Design modularity
+https://www.youtube.com/watch?v=8XosX-3061s
+VIDEO 26: W5_L3: Object oriented design: basic concepts
+https://www.youtube.com/watch?v=iWnjlZItfeg
+VIDEO 27: W5_L4: Unified modelling language diagrams
+https://www.youtube.com/watch?v=UCK8VMTfyQw
+VIDEO 28: W5_L5: VeriSIM: a learning environment for comprehending software designs
+https://www.youtube.com/watch?v=FkI4bAGfUSw
+VIDEO 29: W7_L1: Software Development
+https://www.youtube.com/watch?v=9mprXqmI-SQ
+VIDEO 30: W7_L2: Rest APIs
+https://www.youtube.com/watch?v=eR9jf-0tS78
+VIDEO 31: W7_L3: Version control systems
+https://www.youtube.com/watch?v=64s1MyvjrG0
+VIDEO 32: W7_L4: Issue tracking & code review
+https://www.youtube.com/watch?v=uG7-puhBGxw
+VIDEO 33: W7_L5: Debugging
+https://www.youtube.com/watch?v=XUGbMazlZUk
+VIDEO 34: W7_L6: Software metrics
+https://www.youtube.com/watch?v=OTEVcP89pFk
+VIDEO 35: W7_L7: Writing clean code
+https://www.youtube.com/watch?v=PA1cKpKQ5DA
+VIDEO 36: W8_L1: Software architecture
+https://www.youtube.com/watch?v=0JEXPcS_L_w
+VIDEO 37: W8_L2: Solid - principles I
+https://www.youtube.com/watch?v=oPed712RsOY
+VIDEO 38: W8_L3: Soild Principles - II
+https://www.youtube.com/watch?v=KPyFLiFehgU
+VIDEO 39: W8_L4: Design patterns - creational
+https://www.youtube.com/watch?v=CCfQ4ZmlWaw
+VIDEO 40: W8_L5: Design Patterns - Structural
+https://www.youtube.com/watch?v=-KTUKkeyRHM
+VIDEO 41: W8_L6: Design Patterns-Behavioral
+https://www.youtube.com/watch?v=immIH_tlfkI
+VIDEO 42: W9_L1: Testing - motivation & terminologies
+https://www.youtube.com/watch?v=lPjCyK4aPx4
+VIDEO 43: W9_L2: Unit testing
+https://www.youtube.com/watch?v=etKOSO7pdds
+VIDEO 44: W9_L3: Blackbox & whitebox testing
+https://www.youtube.com/watch?v=lz_VgWtMBZk
+VIDEO 45: W9_L4: Integration & system testing
+https://www.youtube.com/watch?v=ZleOwCsU2D8
+VIDEO 46: W9_L5: Test-driven development (TDD)
+https://www.youtube.com/watch?v=Z6B4rBb7zAw
+VIDEO 47: W10_L1: Deployment environments & strategies
+https://www.youtube.com/watch?v=xa4OhKYLlX0
+VIDEO 48: W10_L2: Deployment hosting
+https://www.youtube.com/watch?v=0x_qmR4B5jI
+VIDEO 49: W10_L3: Tutorial | infrastructure as a service (IaaS) | digital ocean
+https://www.youtube.com/watch?v=_jLN5bAVLf0
+VIDEO 50: W10_L4: PaaS | tutorial | heroku
+https://www.youtube.com/watch?v=9-l3exY3nn8
+VIDEO 51: W10_L5: Continuous integration
+https://www.youtube.com/watch?v=lc0-ltEq4Lk
+VIDEO 52: W10_L6: Performance & monitoring
+https://www.youtube.com/watch?v=YaEEuzjRuGg
+VIDEO 53: W11_L1: Software organizations
+https://www.youtube.com/watch?v=Sp2yeaVe13Y
+VIDEO 54: W11_L2: Communication, collaboration & productivity
+https://www.youtube.com/watch?v=D9g6iH-9Qwc
+VIDEO 55: Software development | software engineering
+https://www.youtube.com/watch?v=vx1iqayBH64
+Summary: 0 transcripts fetched, 55 skipped.

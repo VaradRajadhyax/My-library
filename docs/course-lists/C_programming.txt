@@ -1,0 +1,127 @@
+========================================================================
+PLAYLIST: Introduction to C Programming
+Total videos: 60
+========================================================================
+
+VIDEO 1: 1.1 : How a Computer works
+https://www.youtube.com/watch?v=9wqvDPfjGvo
+VIDEO 2: 1.2 : Generalized Memory and Computations
+https://www.youtube.com/watch?v=hdtqc7-0l4U
+VIDEO 3: 1.3 : Split Memory Architecture
+https://www.youtube.com/watch?v=RLcZ_YHLw74
+VIDEO 4: 1.4 : Loops, Conditions & Branches
+https://www.youtube.com/watch?v=NMpHjyxbxPE
+VIDEO 5: 1.5 : Communication between Computer Memory 
+and Outside World
+https://www.youtube.com/watch?v=CSbL-EQwUM8
+VIDEO 6: 1.6 : What is Programming?
+https://www.youtube.com/watch?v=1rF20ho8XaU
+VIDEO 7: 1.7 : Introduction to C Language
+https://www.youtube.com/watch?v=SpE0zpWZp2w
+VIDEO 8: 2.1 : Number Representation in a Computer
+https://www.youtube.com/watch?v=tDPXMnXrq-c
+VIDEO 9: 2.2 : Negative Number and Hexadecimal Representation
+https://www.youtube.com/watch?v=93WWfR_9zJs
+VIDEO 10: 2.3 : Floating Point Representation
+https://www.youtube.com/watch?v=ubaynZnDMA8
+VIDEO 11: 2.4 : Character Representation and Encoding
+https://www.youtube.com/watch?v=w2MiuRz960E
+VIDEO 12: 2.5 : Instructions Encoding
+https://www.youtube.com/watch?v=dbSztDmtCEQ
+VIDEO 13: 2.6 : Program Compilation
+https://www.youtube.com/watch?v=kXRAgDAvQOk
+VIDEO 14: 2.7 : Role of Operating System in a Computer
+https://www.youtube.com/watch?v=uWRDJjtKsnA
+VIDEO 15: 3.1 : Writing First C Program
+https://www.youtube.com/watch?v=m7d2z6FJ2tk
+VIDEO 16: 3.2 : Structure of a C program
+https://www.youtube.com/watch?v=7sXNH0lZsMU
+VIDEO 17: 3.3 : Variables in C
+https://www.youtube.com/watch?v=2MCz0tuGtpI
+VIDEO 18: 3.4 : Operators in C
+https://www.youtube.com/watch?v=uC-LSJnjt7g
+VIDEO 19: 4.1 : Structured Programming
+https://www.youtube.com/watch?v=7JG8FHBsfvs
+VIDEO 20: 4.2 : Introduction to Control Flow in C
+https://www.youtube.com/watch?v=Le3kXqlKG0o
+VIDEO 21: 4.3 : Control Flow in C - Examples
+https://www.youtube.com/watch?v=FYhBZ2D7_FI
+VIDEO 22: 4.4 : Loops in C
+https://www.youtube.com/watch?v=aMdnav33Jns
+VIDEO 23: 5.1 : Why Functions?
+https://www.youtube.com/watch?v=oDQ_DJku0iU
+VIDEO 24: 5.2 : Functions in C
+https://www.youtube.com/watch?v=tkNOz7RY81w
+VIDEO 25: 5.3 : What is a Runtime
+https://www.youtube.com/watch?v=_F60bmId1RA
+VIDEO 26: 5.4 : Recursion
+https://www.youtube.com/watch?v=zijXoNIQbpY
+VIDEO 27: 5.5 : Scopes in C
+https://www.youtube.com/watch?v=D9JiFNNNSMg
+VIDEO 28: 6.1 : Introduction to Pointers
+https://www.youtube.com/watch?v=XZXJfnwQi30
+VIDEO 29: 6.2 : Endianness
+https://www.youtube.com/watch?v=ZWI4ha4JqTw
+VIDEO 30: 6.3 : Alignment
+https://www.youtube.com/watch?v=95tBsqFTZys
+VIDEO 31: 6.4 : Pointers & Variables
+https://www.youtube.com/watch?v=wqAkkwLRy80
+VIDEO 32: 6.5 : Compiler Optimizations
+https://www.youtube.com/watch?v=SLyTtM7rEDA
+VIDEO 33: 7.1 : Introduction to Arrays - Part I
+https://www.youtube.com/watch?v=QeEHp8Xe8vI
+VIDEO 34: 7.2 : Introduction to Arrays - Part II
+https://www.youtube.com/watch?v=89JZIMiGkE0
+VIDEO 35: 7.3 : Pointer Arithmetic
+https://www.youtube.com/watch?v=gTw8n8VARU0
+VIDEO 36: 7.4 : Examples of Pointer Arithmetic
+https://www.youtube.com/watch?v=VOAnRvqHXuw
+VIDEO 37: 7.5 : Strings in C
+https://www.youtube.com/watch?v=cWRpV52eDw8
+VIDEO 38: 7.6 : String Functions
+https://www.youtube.com/watch?v=omXPrhA9CQI
+VIDEO 39: 8.1 : Introduction to Struct in C
+https://www.youtube.com/watch?v=iC3-KAzHdcA
+VIDEO 40: 8.2 : Examples of Struct - I
+https://www.youtube.com/watch?v=5pUSWyZwk3k
+VIDEO 41: 8.3 : Examples of Struct - II
+https://www.youtube.com/watch?v=ftPM3sMTsio
+VIDEO 42: 8.4 : Typedef in C
+https://www.youtube.com/watch?v=OUqwsQxciFk
+VIDEO 43: 8.5 : Union in C
+https://www.youtube.com/watch?v=ezY1rQph94I
+VIDEO 44: 8.6: Enum in C
+https://www.youtube.com/watch?v=t0PNLfaQOw8
+VIDEO 45: 9.1 : Heap and Stack Frames
+https://www.youtube.com/watch?v=ruHSOURbGiM
+VIDEO 46: 9.2 : Dynamic Memory Allocation in C
+https://www.youtube.com/watch?v=eUSzDTn3dVw
+VIDEO 47: 9.3 : Examples of Dynamic Memory Allocation - I
+https://www.youtube.com/watch?v=tSxaHyukmIU
+VIDEO 48: 9.4 : Examples of Dynamic Memory Allocation - II
+https://www.youtube.com/watch?v=9COFiApM42U
+VIDEO 49: 9.5 : Multidimensional Arrays in C
+https://www.youtube.com/watch?v=C19W3F-p6YY
+VIDEO 50: 10.1 : Introduction to File Handling in C
+https://www.youtube.com/watch?v=irn29Wp1-I4
+VIDEO 51: 10.2 : File Handling in Text Mode - I
+https://www.youtube.com/watch?v=Amxdt5PX0DM
+VIDEO 52: 10.3 : File Handling in Text Mode - II
+https://www.youtube.com/watch?v=Ml9CmSF75Rk
+VIDEO 53: 10.4 : File Handling in Binary Mode
+https://www.youtube.com/watch?v=duMTAG3dj88
+VIDEO 54: 10.5 : Bit Manipulation
+https://www.youtube.com/watch?v=L04QHh3o92A
+VIDEO 55: 11.1 : Introduction to Macros in C
+https://www.youtube.com/watch?v=uzPDh6dfkxs
+VIDEO 56: 11.2 : Examples of Macros - I
+https://www.youtube.com/watch?v=PyNb6l2d1LM
+VIDEO 57: 11.3 : Examples of Macros - II
+https://www.youtube.com/watch?v=8OMrDwJ6o-M
+VIDEO 58: 11.4 : Include File in C
+https://www.youtube.com/watch?v=5bSpysATt10
+VIDEO 59: 11.5 : Multifile Projects in C
+https://www.youtube.com/watch?v=SzJpousu_c0
+VIDEO 60: 11.6 : Compilation Process of C Programs
+https://www.youtube.com/watch?v=d3rhPqci9zo
+Summary: 0 transcripts fetched, 60 skipped.

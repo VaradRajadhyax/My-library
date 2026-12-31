@@ -1,0 +1,128 @@
+========================================================================
+PLAYLIST: Introduction to Natural Language Processing (i-NLP)
+Total videos: 61
+========================================================================
+
+VIDEO 1: W1_L1: Understanding natural language and processing
+https://www.youtube.com/watch?v=XRpJMxLaLeA
+VIDEO 2: W1_L2: History of nlp
+https://www.youtube.com/watch?v=BujNKR-1gLM
+VIDEO 3: W1_L3: Why it is hard to process natural language?
+https://www.youtube.com/watch?v=WTv5IMbOqQ0
+VIDEO 4: W1_L4: Levels of language processing and linguistics fundamentals
+https://www.youtube.com/watch?v=k1N9mAnUryA
+VIDEO 5: W2_L1: Text processing
+https://www.youtube.com/watch?v=N34c93fO_e4
+VIDEO 6: W2_L2: Text processing demo
+https://www.youtube.com/watch?v=VTXJqPzRGpc
+VIDEO 7: W2_L3: Text analysis – stemming and lemmatization
+https://www.youtube.com/watch?v=8SlF61ZJSp0
+VIDEO 8: W2_L4: Morphological analysis
+https://www.youtube.com/watch?v=wrjpw4XvmGw
+VIDEO 9: W3_L1: Part of speech tagging
+https://www.youtube.com/watch?v=6LdVG_6wN9A
+VIDEO 10: W3_L2: Methods of parts of speech tagging
+https://www.youtube.com/watch?v=n1SvWm7da3U
+VIDEO 11: W3_L3: Named entity recognition
+https://www.youtube.com/watch?v=qMV0CHt9tRQ
+VIDEO 12: W3_L4: Sequence modeling – HMM, MEMM, and CRF
+https://www.youtube.com/watch?v=kt4ZKeMuMNE
+VIDEO 13: W3_L5: Classification models – naïve bayes, logistic regression, clustering
+https://www.youtube.com/watch?v=iSDQidgqJTY
+VIDEO 14: W3_L6: Demo of HMM and CRF
+https://www.youtube.com/watch?v=RRZi4mAOo2Y
+VIDEO 15: W4_L1: Syntax, context-free grammar, and constituency parsing
+https://www.youtube.com/watch?v=o1T3zDahSyA
+VIDEO 16: W4_L2: Dependency parsing
+https://www.youtube.com/watch?v=1UikDb9LYGs
+VIDEO 17: W4_L3: Meaning representation – logical semantics & semantic role labelling
+https://www.youtube.com/watch?v=G81ooPFZMeo
+VIDEO 18: W4_L4: Transition graph-based parser – code demo
+https://www.youtube.com/watch?v=8Xn9yvVQf7M
+VIDEO 19: W4_L5: Semantic role labelling – code demo
+https://www.youtube.com/watch?v=ZtTqc9Am9kY
+VIDEO 20: W5_L1: Distributional semantics, n-gram, word2vec, and glove
+https://www.youtube.com/watch?v=UpRpOIN-zuM
+VIDEO 21: W5_L2: Anaphora and coreference resolution, discourse connectives
+https://www.youtube.com/watch?v=jaN8kJ7JeY0
+VIDEO 22: W5_L3: Machine translation
+https://www.youtube.com/watch?v=n4p7pYdr0Q8
+VIDEO 23: W5_L4: Word2vec and glove – code demo
+https://www.youtube.com/watch?v=PIt8VFDm4kk
+VIDEO 24: W5_L5: Machine translation – code demo
+https://www.youtube.com/watch?v=COG2B_2XmJo
+VIDEO 25: W6_L1: Recurrent neural networks
+https://www.youtube.com/watch?v=GBB-q924LC8
+VIDEO 26: W6_L2: Pytorch installation and basic overview
+https://www.youtube.com/watch?v=DMdsiUYzw8U
+VIDEO 27: W6_L3: Data preprocessing for nlp tasks
+https://www.youtube.com/watch?v=i5G9aRS_WAs
+VIDEO 28: W6_L4: Long short-term memory (LSTM) implementation
+https://www.youtube.com/watch?v=f9Pr2k1IEvw
+VIDEO 29: W7_L1: Transformers – part 1
+https://www.youtube.com/watch?v=4DHBClCdEJo
+VIDEO 30: W7_L2: Transformers – part 2
+https://www.youtube.com/watch?v=0iL0Owd1xS0
+VIDEO 31: W7_L3: Large language models – part 1
+https://www.youtube.com/watch?v=Owl0tcUMETw
+VIDEO 32: W7_L4: Large language models – part 2
+https://www.youtube.com/watch?v=HfMDUT2odUo
+VIDEO 33: W7_L5: Transformers implementation
+https://www.youtube.com/watch?v=hcw0batCnC4
+VIDEO 34: W8_L1: Low-rank adaptation (lora)
+https://www.youtube.com/watch?v=my_5FjvP1vU
+VIDEO 35: W8_L2: QLoRA (Quantized Low-Rank Adaptation)
+https://www.youtube.com/watch?v=dWTvmHWGlV8
+VIDEO 36: W8_L3: Intuition for instruction fine-tuning
+https://www.youtube.com/watch?v=VOt7Axk7bds
+VIDEO 37: W8_L4: Supervised instruction fine-tuning
+https://www.youtube.com/watch?v=yfp2C5zv3Oc
+VIDEO 38: W8_L5: Human alignment, rlhf, and dpo
+https://www.youtube.com/watch?v=woeko9a5s5M
+VIDEO 39: W8_L6: Large language models (LLMs) with hugging face
+https://www.youtube.com/watch?v=pit3EmIK4n4
+VIDEO 40: W9_L1: Introduction to nlg
+https://www.youtube.com/watch?v=TfAu3ak9BbA
+VIDEO 41: W9_L2: Decoding in nlg
+https://www.youtube.com/watch?v=iwFXP8lu2Dg
+VIDEO 42: W9_L3: Beam search decoding
+https://www.youtube.com/watch?v=16jaYXyyev8
+VIDEO 43: W9_L4: Sampling-based decoding
+https://www.youtube.com/watch?v=gQf-XsH_lLw
+VIDEO 44: W9_L5: Speculative sampling
+https://www.youtube.com/watch?v=uJhpHKasbaw
+VIDEO 45: W9_L6: Fine-tuning an large language models using unsloth
+https://www.youtube.com/watch?v=yKrAO1df0yA
+VIDEO 46: W10_L1: Motivation for retrieval-augmented generation
+https://www.youtube.com/watch?v=Jlecn9CObVc
+VIDEO 47: W10_L2: Retrieval-augmented generation
+https://www.youtube.com/watch?v=mqPXEOxFneY
+VIDEO 48: W10_L3: Application – question answering
+https://www.youtube.com/watch?v=sFIKuxMckaE
+VIDEO 49: W10_L4: Application – code optimization
+https://www.youtube.com/watch?v=di3UMRbTxZg
+VIDEO 50: W10_L5: Application – text summarization
+https://www.youtube.com/watch?v=llMErtZed04
+VIDEO 51: W10_L6: Retrieval augmented generation (RAG) and applications
+https://www.youtube.com/watch?v=U-cMSp7C2bU
+VIDEO 52: W11_L1: Motivation for explainability
+https://www.youtube.com/watch?v=ruAKO-1ik_E
+VIDEO 53: W11_L2: Attention-based explainability
+https://www.youtube.com/watch?v=tXhQQbzc7eY
+VIDEO 54: W11_L3: Attribution-based methods
+https://www.youtube.com/watch?v=8XL4JtDM1Q4
+VIDEO 55: W11_L4: Examples of explainability
+https://www.youtube.com/watch?v=ZiZpYpMXQdM
+VIDEO 56: W11_L5: Model explainability using integrated gradients and attention maps
+https://www.youtube.com/watch?v=xUIj2bt_ThU
+VIDEO 57: W12_L1: Ethical considerations in nlp
+https://www.youtube.com/watch?v=G0b1aEsYg0A
+VIDEO 58: W12_L2: Bias – background and seminal debiasing methods
+https://www.youtube.com/watch?v=oskaD1VKlmY
+VIDEO 59: W12_L3: Bias in LLMs and metrics for evaluation
+https://www.youtube.com/watch?v=UdARM50UD1o
+VIDEO 60: W12_L4: Bias mitigation techniques
+https://www.youtube.com/watch?v=6-_MzrGWCh0
+VIDEO 61: W12_L5: Bias – additional risk factors and recommendations for utilizing LLMs in research
+https://www.youtube.com/watch?v=B7NdrBlIWvc
+Summary: 0 transcripts fetched, 61 skipped.

@@ -1,0 +1,62 @@
+========================================================================
+PLAYLIST: Deep Learning for Computer Vision - Prof. Vineeth
+Total videos: 28
+========================================================================
+
+VIDEO 1: Beyond CLIP (Part 2)
+https://www.youtube.com/watch?v=ztL75ErgYPo
+VIDEO 2: Beyond CLIP (Part 1)
+https://www.youtube.com/watch?v=nTUOonT9gkw
+VIDEO 3: From VLMs to MM-LLMs
+https://www.youtube.com/watch?v=Wd-yUP-UTVo
+VIDEO 4: CLIP: The Anchoring Inflection Point
+https://www.youtube.com/watch?v=F78JAN69fic
+VIDEO 5: Vision Language Models: Introduction and History
+https://www.youtube.com/watch?v=07jCT8LafEY
+VIDEO 6: Transformers from Image Segmentation
+https://www.youtube.com/watch?v=0SQrHVnji8I
+VIDEO 7: Transformers from Object Detection
+https://www.youtube.com/watch?v=0wmAxGsAw7k
+VIDEO 8: From Transformers to Vision Transformers
+https://www.youtube.com/watch?v=1E2myniEflI
+VIDEO 9: Variational Autoencoders
+https://www.youtube.com/watch?v=w0GVhftVfIg
+VIDEO 10: Generative Adversarial Networks - Part 2
+https://www.youtube.com/watch?v=zE3U_q4VyZ4
+VIDEO 11: GAN Hacks and Improvements
+https://www.youtube.com/watch?v=o-Qryg1U1wA
+VIDEO 12: Deep Generative Models: An Introduction
+https://www.youtube.com/watch?v=kc_GtNHRqFk
+VIDEO 13: Text-Conditioned and Latent Diffusion Models
+https://www.youtube.com/watch?v=YB-ofSdpzvA
+VIDEO 14: Introduction to Diffusion Models and DDPMs - Part 1
+https://www.youtube.com/watch?v=VeeMIKb9hG8
+VIDEO 15: Classifier and Classifier-Free Diffusion Guidance
+https://www.youtube.com/watch?v=NgtD4iJzsZg
+VIDEO 16: Introduction to Diffusion Models and DDPMs - Part 2
+https://www.youtube.com/watch?v=5CECOkJn1Bk
+VIDEO 17: VAEs and Disentanglement
+https://www.youtube.com/watch?v=Sbp_8CTJlpM
+VIDEO 18: Generative Adversarial Networks - Part 1
+https://www.youtube.com/watch?v=1p_hI1HYydE
+VIDEO 19: CLIP: The Anchoring Inflection Point
+https://www.youtube.com/watch?v=iqC4L9OHgyY
+VIDEO 20: Self-Supervised Learning: SimCLR
+https://www.youtube.com/watch?v=vTSVzobN6dg
+VIDEO 21: Contrastive Learning and History in Face Understanding - Part 1
+https://www.youtube.com/watch?v=u4I-Gxr0gP8
+VIDEO 22: Course Conclusion
+https://www.youtube.com/watch?v=YVE7buBGrnA
+VIDEO 23: From VLMs to Multimodal LLMs
+https://www.youtube.com/watch?v=X0QBmJUAC2g
+VIDEO 24: Vision Language Models: Introduction and History
+https://www.youtube.com/watch?v=PjBHpzLlFp8
+VIDEO 25: Beyond CLIP: BLIP, BLIP-2 and CoCA
+https://www.youtube.com/watch?v=40FD5pSesVk
+VIDEO 26: Contrastive Learning and History in Face Understanding - Part 1
+https://www.youtube.com/watch?v=-hsJryQgu_E
+VIDEO 27: Introduction Video - DL for CV
+https://www.youtube.com/watch?v=3A8-4klTd0E
+VIDEO 28: Deep Learning for Computer Vision - Introduction Video
+https://www.youtube.com/watch?v=AepqiegV1dk
+Summary: 0 transcripts fetched, 28 skipped.

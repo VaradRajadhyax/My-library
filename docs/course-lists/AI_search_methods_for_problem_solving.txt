@@ -1,0 +1,156 @@
+========================================================================
+PLAYLIST: AI: Search Methods for Problem Solving
+Total videos: 75
+========================================================================
+
+VIDEO 1: L1.1: Introduction to artificial intelligence search methods for problem-solving
+https://www.youtube.com/watch?v=gu3dZL3KdH0
+VIDEO 2: L1.2: A decade of machine learning & the rise of deep neural networks
+https://www.youtube.com/watch?v=pfBXSOUnOtU
+VIDEO 3: L1.3: Human cognitive architecture & artificial intelligence
+https://www.youtube.com/watch?v=rtrAbWwr1zc
+VIDEO 4: L1.4: History & philosophy of artificial intelligence
+https://www.youtube.com/watch?v=80ysw77BpFU
+VIDEO 5: L1.5: Minds & machines
+https://www.youtube.com/watch?v=2J-WI7HlAac
+VIDEO 6: L1.6: Modern times & the origins of artificial intelligence
+https://www.youtube.com/watch?v=HDMVs63fzEw
+VIDEO 7: L1.7: Problem solving in artificial intelligence
+https://www.youtube.com/watch?v=LKKFvUwNRnA
+VIDEO 8: L2.1: State space search in artificial intelligence
+https://www.youtube.com/watch?v=uutThFRNO0E
+VIDEO 9: L2.2: General search algorithms in artificial intelligence
+https://www.youtube.com/watch?v=nxeoZkr0k6U
+VIDEO 10: L2.3: Planning problems, configuration problems
+https://www.youtube.com/watch?v=fTPrAci0WWA
+VIDEO 11: L2.4: Blind search depth first & breadth-first in artificial intelligence
+https://www.youtube.com/watch?v=yRKqKdp-9ns
+VIDEO 12: L2.5: A tiny example
+https://www.youtube.com/watch?v=jgjiR4DMfSE
+VIDEO 13: L2.6: Analysis of depth-first search(dfs) & breadth-first search (bfs) in artificial intelligence
+https://www.youtube.com/watch?v=YEA3L8UThkQ
+VIDEO 14: L2.7: Depth first iterative deepening
+https://www.youtube.com/watch?v=QuG7ooEPOFI
+VIDEO 15: L3.1: Heuristic search
+https://www.youtube.com/watch?v=HyL-q5c4Bek
+VIDEO 16: L3.2: Hill climbing
+https://www.youtube.com/watch?v=9vjG9SoIqsI
+VIDEO 17: L3.3: Algorithm demos
+https://www.youtube.com/watch?v=N654Npk8K5A
+VIDEO 18: L3.4: Solution space search
+https://www.youtube.com/watch?v=0DERF40ejME
+VIDEO 19: L3.5: Deterministic local search
+https://www.youtube.com/watch?v=Qin5PJyBda8
+VIDEO 20: 4.1 : Iterated Hill Climbing
+https://www.youtube.com/watch?v=0HuiDgXe9Y4
+VIDEO 21: 4.2 : Stochastic Local Search
+https://www.youtube.com/watch?v=Q2v-792oFYs
+VIDEO 22: 4.3 : Genetic Algorithms
+https://www.youtube.com/watch?v=UVUDOW9OQF0
+VIDEO 23: 4.4 : Solving TSP using GAs
+https://www.youtube.com/watch?v=4X0MZVMs4X8
+VIDEO 24: 4.5 : Emergent Systems and  Ant Colony Optimization
+https://www.youtube.com/watch?v=jESJ6pG6oPU
+VIDEO 25: 5.1 : Finding Optimal TSP Tours
+https://www.youtube.com/watch?v=KGC2uZKAPNQ
+VIDEO 26: 5.2 : Shortest Path with Branch & Bound
+https://www.youtube.com/watch?v=I0zyInS9j9E
+VIDEO 27: 5.3 : Algorithm A*
+https://www.youtube.com/watch?v=VCTDloiucqs
+VIDEO 28: 5.4 : A* in Action
+https://www.youtube.com/watch?v=_I8NJjG3qz0
+VIDEO 29: 5.5 : Admissibility of A*
+https://www.youtube.com/watch?v=M-RaclwVPyY
+VIDEO 30: 5.6 : Proof of Admissibility
+https://www.youtube.com/watch?v=sQYhd6naHBQ
+VIDEO 31: 6.1 : Weighted A*
+https://www.youtube.com/watch?v=YeSnEox1Qgc
+VIDEO 32: 6.2 : A*: Space Saving Versions
+https://www.youtube.com/watch?v=ZGuplHPAqa8
+VIDEO 33: 6.3 : Demo - A*, IDA*, RBFS
+https://www.youtube.com/watch?v=x0GSO9kkSyk
+VIDEO 34: 6.4 : The Monotone Condition
+https://www.youtube.com/watch?v=5iDqEo3u4Gk
+VIDEO 35: 6.5 : Sequence Alignment in Biology
+https://www.youtube.com/watch?v=mQ5ORcDZ4n4
+VIDEO 36: 6.6 : Pruning CLOSED in A*
+https://www.youtube.com/watch?v=9Qxlp67wWLw
+VIDEO 37: 6.7 : Pruning OPEN in A*
+https://www.youtube.com/watch?v=QyhmsUIfHgM
+VIDEO 38: 7.1 : Game Theory
+https://www.youtube.com/watch?v=S5IwP0k-gfs
+VIDEO 39: 7.2 : Types of Games
+https://www.youtube.com/watch?v=dkHK_tXct-E
+VIDEO 40: 7.3 : Popular Recreational Games
+https://www.youtube.com/watch?v=QaaxxErejWk
+VIDEO 41: 7.4 : Board Games and Game Trees
+https://www.youtube.com/watch?v=5g0LUAPMUyk
+VIDEO 42: 7.5 : The Evaluation Function
+https://www.youtube.com/watch?v=XQBRvYc0woc
+VIDEO 43: 7.6 : Algorithms Minimax and AlphaBeta
+https://www.youtube.com/watch?v=rMliVVTlLwY
+VIDEO 44: 7.7 : Strategies and Clusters
+https://www.youtube.com/watch?v=XLX9X4oXalw
+VIDEO 45: 7.8 : SSS*: Refining the Best Cluster
+https://www.youtube.com/watch?v=EK7hzSNJQmg
+VIDEO 46: 7.9 : Algorithm SSS*
+https://www.youtube.com/watch?v=Ai3oxSnnzeI
+VIDEO 47: 7.10 : SSS*: An Example
+https://www.youtube.com/watch?v=h5Up_zTkvEo
+VIDEO 48: 7.11 : Game Programs Demo
+https://www.youtube.com/watch?v=HdmCC3z9pPE
+VIDEO 49: 8.1 : Automated Domain Independent Planning
+https://www.youtube.com/watch?v=3KwywZrB7ug
+VIDEO 50: 8.2 : The Blocks World Domain
+https://www.youtube.com/watch?v=JSOe94_RiVw
+VIDEO 51: 8.3 : State Space Planning
+https://www.youtube.com/watch?v=1OSVEmM7pwc
+VIDEO 52: 8.4 : FSSP vs. BSSP
+https://www.youtube.com/watch?v=kcbqjD10cJI
+VIDEO 53: 8.5 : Goal Stack Planning
+https://www.youtube.com/watch?v=dKPjKU9bJ7U
+VIDEO 54: 8.6 : Non-serializable Subgoals
+https://www.youtube.com/watch?v=8EUc-Nmd2FU
+VIDEO 55: 8.7 : Plan Space Planning
+https://www.youtube.com/watch?v=42rOLmNETEQ
+VIDEO 56: 8. : Partial Order Planning: An Example
+https://www.youtube.com/watch?v=j6w69F5t25k
+VIDEO 57: 9.1 : Multi-armed Robots
+https://www.youtube.com/watch?v=sA2VdTzOmKE
+VIDEO 58: 9.2 : Means Ends Analysis
+https://www.youtube.com/watch?v=MYt2lBWRpns
+VIDEO 59: 9.3 : Algorithm Graphplan
+https://www.youtube.com/watch?v=5d_UXtJj5go
+VIDEO 60: 9.4 : Problem Decomposition
+https://www.youtube.com/watch?v=VimNjEgN7J0
+VIDEO 61: 9.5 : Solving Goal Trees with AO*
+https://www.youtube.com/watch?v=MvIBgdaDfT4
+VIDEO 62: 9.6 : AO*: An example
+https://www.youtube.com/watch?v=_0dUcpwEpWg
+VIDEO 63: 9.7 : Goal Trees: Deduction in Logic
+https://www.youtube.com/watch?v=pLWlKVtjUoE
+VIDEO 64: 10.1 : Rule Based Expert Systems
+https://www.youtube.com/watch?v=hhnq6sCyeGg
+VIDEO 65: 10.2 : Match-Resolve-Execute
+https://www.youtube.com/watch?v=Or7A8aoa9z0
+VIDEO 66: 10.3 : The Rete Algorithm
+https://www.youtube.com/watch?v=FaX6Y0Zu9iE
+VIDEO 67: 10.4 : Rete Net : Examples
+https://www.youtube.com/watch?v=jaboH30Bglw
+VIDEO 68: 11.1 : Constraint Satisfaction Problems
+https://www.youtube.com/watch?v=DaE-1t_n2hw
+VIDEO 69: 11.2 : CSPs and  Solutions
+https://www.youtube.com/watch?v=jAvSqXOfki8
+VIDEO 70: 11.3 : Model Based Diagnosis
+https://www.youtube.com/watch?v=GwFtcLz_cC0
+VIDEO 71: 11.4 : Constraint Processing
+https://www.youtube.com/watch?v=i3RTDUWB05s
+VIDEO 72: 11.5 : Arc Consistency
+https://www.youtube.com/watch?v=pNjSWFXbpX0
+VIDEO 73: 11.6 : Constraint Propagation
+https://www.youtube.com/watch?v=RDKzPzWJTKg
+VIDEO 74: 12.1 : Lookahead Search
+https://www.youtube.com/watch?v=BqYuoOL4WQc
+VIDEO 75: 12.2 : Closing Discussion
+https://www.youtube.com/watch?v=NUhUIm9_AAE
+Summary: 0 transcripts fetched, 75 skipped.

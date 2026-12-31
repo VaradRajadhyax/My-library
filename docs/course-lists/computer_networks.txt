@@ -1,0 +1,74 @@
+========================================================================
+PLAYLIST: Computer Networks
+Total videos: 34
+========================================================================
+
+VIDEO 1: W1_L2: Demo: bottlenecks within the internet infrastructure
+https://www.youtube.com/watch?v=kCW571j7LUQ
+VIDEO 2: W1_L1: Functions of a computer network
+https://www.youtube.com/watch?v=5c0bnGCDFaw
+VIDEO 3: W1_L3: Resource sharing within a network: network architecture and switching
+https://www.youtube.com/watch?v=YiY9_PqYIUs
+VIDEO 4: W2_L1: Circuit switching
+https://www.youtube.com/watch?v=bqOUDdgbCYA
+VIDEO 5: W2_L2: Packet switching
+https://www.youtube.com/watch?v=DLILyFWdU_g
+VIDEO 6: W2_L3: Layering & protocols
+https://www.youtube.com/watch?v=FlQ1wbppyiU
+VIDEO 7: W2_L4: Key concepts in packet and network communication
+https://www.youtube.com/watch?v=kH6NGd-nz30
+VIDEO 8: W2_L5: Network performance metrics: delay components and little’s law
+https://www.youtube.com/watch?v=kClw1Sm905w
+VIDEO 9: UDP: Error Detection
+https://www.youtube.com/watch?v=qzpzD-8fw6M
+VIDEO 10: User Datagram Protocol
+https://www.youtube.com/watch?v=qurBAfFR8iw
+VIDEO 11: Transport Layer & TCP
+https://www.youtube.com/watch?v=TcBk0wi2Duo
+VIDEO 12: Achieving Reliability at Transport layer
+https://www.youtube.com/watch?v=_aUUfC5AoRc
+VIDEO 13: Sliding Window Protocol-(Go-Back-N)
+https://www.youtube.com/watch?v=KZtnOujhPVk
+VIDEO 14: TCP Selective Repeat and In-Order Data Delivery
+https://www.youtube.com/watch?v=gD4fI5DteW0
+VIDEO 15: TCP Flow Control: Matching Sender and Receiver Speeds
+https://www.youtube.com/watch?v=ssObS7uBXsM
+VIDEO 16: TCP Congestion Control
+https://www.youtube.com/watch?v=O_RY8JN97Qs
+VIDEO 17: TCP Congestion Control: Slow Start and Congestion Avoidance
+https://www.youtube.com/watch?v=AKMxB_eFjhs
+VIDEO 18: Two TCP Congestion Control Algorithms: NewReno vs BBR
+https://www.youtube.com/watch?v=xzrAZblkKA4
+VIDEO 19: TCP Congestion Control: Detecting Packet Loss & Fast Retransmit Strategies
+https://www.youtube.com/watch?v=CYI9IV4DK_M
+VIDEO 20: Hands-On Network Packet Analysis — Lecture 1
+https://www.youtube.com/watch?v=LosxwfTPdek
+VIDEO 21: Network Layer: IPv4 Addressing, CIDR and Subnet Masks
+https://www.youtube.com/watch?v=PAtQHRkQZEs
+VIDEO 22: Network Layer: Network Address Translation (NAT) Protocol
+https://www.youtube.com/watch?v=Zl9tI866_1k
+VIDEO 23: Network Layer: Routing Protocols Overview
+https://www.youtube.com/watch?v=kLE_VzFV8ug
+VIDEO 24: Network Layer: Link State Routing Protocols
+https://www.youtube.com/watch?v=Q_5Jv789Yf8
+VIDEO 25: Network Layer: Distance Vector Routing Protocols
+https://www.youtube.com/watch?v=dXp4m5eySlk
+VIDEO 26: Network Layer: IPv4 Datagram Format, ICMP ping and traceroute
+https://www.youtube.com/watch?v=qoVZltcrKqA
+VIDEO 27: Network Layer: Routers, Route Lookups, Switching Fabric, Routing and LPM
+https://www.youtube.com/watch?v=O617YuuketY
+VIDEO 28: TCP Congestion Control: AIMD, Efficiency, Fairness, and Jain’s Fairness Index
+https://www.youtube.com/watch?v=VIcwVL1mRus
+VIDEO 29: Hands-On Network Packet Analysis — Lecture 3
+https://www.youtube.com/watch?v=7CJjPdiI8I0
+VIDEO 30: Hands-On Network Packet Analysis — Lecture 2
+https://www.youtube.com/watch?v=n5DilmHr6FM
+VIDEO 31: Hands-On Demo: Dijkstra Algorithm
+https://www.youtube.com/watch?v=4YHqIrxFZHw
+VIDEO 32: Hands-On Socket Programming — Lecture 1
+https://www.youtube.com/watch?v=Czl5U8OMeZQ
+VIDEO 33: Hands-On Socket Programming — Lecture 2
+https://www.youtube.com/watch?v=XwyPXDld924
+VIDEO 34: Hands-On: Building a Simple HTTP Web Server Using TCP Sockets
+https://www.youtube.com/watch?v=iU3C_FZd7QM
+Summary: 0 transcripts fetched, 34 skipped.

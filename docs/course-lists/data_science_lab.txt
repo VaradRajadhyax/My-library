@@ -1,0 +1,160 @@
+========================================================================
+PLAYLIST: Data Science and AI Lab
+Total videos: 77
+========================================================================
+
+VIDEO 1: W1_L1: NumPy and matplotlib - notebooks
+https://www.youtube.com/watch?v=gnnVeE99k6Q
+VIDEO 2: W1_L2: Numpy and matplotlib - vectors
+https://www.youtube.com/watch?v=Nr0NpgOAuEM
+VIDEO 3: W1_L3: Numpy and matplotlib - plotting simple curves
+https://www.youtube.com/watch?v=Bc3_1dl__MA
+VIDEO 4: W1_L4: Numpy and matplotlib - matrices
+https://www.youtube.com/watch?v=ntDPzuPVzto
+VIDEO 5: W1_L5: Numpy and matplotlib - more on plots
+https://www.youtube.com/watch?v=SV5VpTNZbWE
+VIDEO 6: W1_L6: Numpy and matplotlib - numpy arrays, part-1
+https://www.youtube.com/watch?v=wuEaNUHZFrM
+VIDEO 7: W1_L7: Numpy and matplotlib - numpy arrays, part-2
+https://www.youtube.com/watch?v=SPh_X3R4jLI
+VIDEO 8: W1_L8: Numpy and matplotlib - numpy arrays, part-3
+https://www.youtube.com/watch?v=f_KAUFvuwMA
+VIDEO 9: W1_L9: Pandas introduction
+https://www.youtube.com/watch?v=iJn8YTuaUK4
+VIDEO 10: W1_L10: Pandas series and dataframe 1
+https://www.youtube.com/watch?v=Vc5PpC018OM
+VIDEO 11: W1_L11: Pandas series and dataframe 2
+https://www.youtube.com/watch?v=svAA8GZrDgU
+VIDEO 12: W1_L12: Data selection using pandas 1
+https://www.youtube.com/watch?v=k1Eqq0ShUKk
+VIDEO 13: W1_L13: Data selection using pandas 2
+https://www.youtube.com/watch?v=TIqnCuzVunY
+VIDEO 14: W1_L14: Drop in dataframe
+https://www.youtube.com/watch?v=bLp62xKAO9s
+VIDEO 15: W1_L15: Apply statistics using pandas
+https://www.youtube.com/watch?v=pApS9s6-WdU
+VIDEO 16: W2_L1: Week 2 - introduction
+https://www.youtube.com/watch?v=LSyPSaAx824
+VIDEO 17: W2_L2: Introduction - looking at the big picture
+https://www.youtube.com/watch?v=HXCHqqxzD8A
+VIDEO 18: W2_L3: Data visualization
+https://www.youtube.com/watch?v=D6Y4h3bpNj4
+VIDEO 19: W2L4 - Data Preparation
+https://www.youtube.com/watch?v=-uv8cgVZaC4
+VIDEO 20: W2_L5: Selection and training of ml models
+https://www.youtube.com/watch?v=oO2GU04ElNw
+VIDEO 21: W2_L6: Finetuning ml models
+https://www.youtube.com/watch?v=OK1e2wEe1tA
+VIDEO 22: W2_L7: Structured approach to ml projects (part 1)
+https://www.youtube.com/watch?v=zb3NOgXD_iQ
+VIDEO 23: W2_L8: Structured approach to ml projects (part 2)
+https://www.youtube.com/watch?v=dXP1YHVO6kU
+VIDEO 24: W2_L9: Refining ml projects
+https://www.youtube.com/watch?v=WGZ_Z-i2BbY
+VIDEO 25: W3_L1: Pytorch introduction
+https://www.youtube.com/watch?v=bRakwqFoGMQ
+VIDEO 26: W3_L2: Autograd
+https://www.youtube.com/watch?v=aqHL1IOLi0o
+VIDEO 27: W3_L3: Building ANN
+https://www.youtube.com/watch?v=Xb248ui6E8o
+VIDEO 28: W3_L4: Optimizer, batching and training on GPU
+https://www.youtube.com/watch?v=KJNb_PoEXN8
+VIDEO 29: W3_L5: Image classification using pytorch CNN
+https://www.youtube.com/watch?v=fbFpcNToO30
+VIDEO 30: W4L1: Image Manipulation with Pillow and OpenCV
+https://www.youtube.com/watch?v=yM4Wa6oRPLs
+VIDEO 31: W4L2: Image preprocessing
+https://www.youtube.com/watch?v=9j-lOmkOLc8
+VIDEO 32: W4L3: Transfer Learning
+https://www.youtube.com/watch?v=SWSK6veE3IU
+VIDEO 33: W4L4: Object Detection
+https://www.youtube.com/watch?v=52RpHaNBwV0
+VIDEO 34: W5L1: Introduction to HuggingFace
+https://www.youtube.com/watch?v=PG6zM_ajuKQ
+VIDEO 35: W5L2: Fine Tuning GPT2
+https://www.youtube.com/watch?v=UUG0BevRu3k
+VIDEO 36: W5L3: Bert Fine tuning
+https://www.youtube.com/watch?v=QaUKaeRHo2E
+VIDEO 37: W6L1: Introduction to LangChain
+https://www.youtube.com/watch?v=cdLMn19P654
+VIDEO 38: W6L2: Languange Models in LangChain
+https://www.youtube.com/watch?v=zGdFvJtjFGg
+VIDEO 39: W6L3: PromptTemplates
+https://www.youtube.com/watch?v=A824lsHa9QM
+VIDEO 40: W6L4: OutputParsers
+https://www.youtube.com/watch?v=0ftuKmm9gN0
+VIDEO 41: W6L5: LangChain Expression Language
+https://www.youtube.com/watch?v=2oTi_ZaEMcE
+VIDEO 42: W7L1: Introduction to RAG
+https://www.youtube.com/watch?v=U169omoVn7w
+VIDEO 43: W7L2: Demonstration of RAG using LangChain
+https://www.youtube.com/watch?v=_wC5aZUbcSY
+VIDEO 44: W8L1: Week 8: Introduction
+https://www.youtube.com/watch?v=90b3GLmBzTA
+VIDEO 45: W8L2: Understanding AI Agent
+https://www.youtube.com/watch?v=j9v39eyy2lw
+VIDEO 46: W8L3: Exploring various frameworks
+https://www.youtube.com/watch?v=6xKefVcD7Vc
+VIDEO 47: W8L4: Langgraph Fundamentals
+https://www.youtube.com/watch?v=_mF0lPxh0Hg
+VIDEO 48: W8L5: Intelligent email assitand Part-I
+https://www.youtube.com/watch?v=eDOYQunQn-A
+VIDEO 49: W8L6: Intelligent email assitand Part-II
+https://www.youtube.com/watch?v=W5tqj3x5zeM
+VIDEO 50: W9L1: Week 9: Introduction
+https://www.youtube.com/watch?v=24c0s4SXicg
+VIDEO 51: W9L2: Foundations of Data Visualization
+https://www.youtube.com/watch?v=TCR7Bipd9QA
+VIDEO 52: W9L3: Plotly for Visualisation
+https://www.youtube.com/watch?v=Q56BtWfbu48
+VIDEO 53: W10L1: Time_series_using_pandas
+https://www.youtube.com/watch?v=0mioh-YRmMM
+VIDEO 54: W10L2: Time Resampling
+https://www.youtube.com/watch?v=komxv7_MEPE
+VIDEO 55: W10L3 Classical Decomposition
+https://www.youtube.com/watch?v=Xn7Kn5GcQWM
+VIDEO 56: W10L4 STL Decomposition
+https://www.youtube.com/watch?v=n4y6McyZnqQ
+VIDEO 57: W10L5: Stationarity
+https://www.youtube.com/watch?v=LmQSY0wTHWQ
+VIDEO 58: W10L6 Make_data_stationary
+https://www.youtube.com/watch?v=KJGb_ge-2Ps
+VIDEO 59: W10L7: Hands On Forecasting
+https://www.youtube.com/watch?v=gjdoCI2eFhM
+VIDEO 60: W11L1: Introduction
+https://www.youtube.com/watch?v=7mlYGykfM-M
+VIDEO 61: W11L2: GCP Console walkthrough
+https://www.youtube.com/watch?v=AbDj9-RffyI
+VIDEO 62: W11L3: Introduction to Google Cloud Functions
+https://www.youtube.com/watch?v=_MzUMD53J5E
+VIDEO 63: W11L4:PySpark: part 1
+https://www.youtube.com/watch?v=0hRV1D-IO3o
+VIDEO 64: W11L5:PySpark: part 2
+https://www.youtube.com/watch?v=wTdyo6-9elk
+VIDEO 65: W11L6:PySpark: part 3
+https://www.youtube.com/watch?v=vGfWDQmMYi0
+VIDEO 66: W11L7: DataProc tutorial
+https://www.youtube.com/watch?v=PTxQgoLngj4
+VIDEO 67: W11L8: PySpark Execution Tutorial
+https://www.youtube.com/watch?v=9lzGv9UEfGc
+VIDEO 68: W12L1: Introduction
+https://www.youtube.com/watch?v=JWBP5fJPnrk
+VIDEO 69: W9_L4: Detecting bias in machine learning
+https://www.youtube.com/watch?v=bV9cjMkkzc8
+VIDEO 70: W9_L5: Explaining machine learning models
+https://www.youtube.com/watch?v=DRe02jFW2FU
+VIDEO 71: W9_L6: Handson: governance tools
+https://www.youtube.com/watch?v=ab1hl2SH7q4
+VIDEO 72: W6_L1: Model serving using fastapi
+https://www.youtube.com/watch?v=Qor7iGXVKOA
+VIDEO 73: W6_L2: Handson: fastapi
+https://www.youtube.com/watch?v=LJNEr8XtU-s
+VIDEO 74: W6_L3: Model serving using containers
+https://www.youtube.com/watch?v=w3SabCLrkzM
+VIDEO 75: W6_L4: Handson: docker
+https://www.youtube.com/watch?v=kV47H5b71Z8
+VIDEO 76: W6_L5: Introduction to kubernetes
+https://www.youtube.com/watch?v=H_pMolfm6s4
+VIDEO 77: W6_L6: Handson: kubernetes
+https://www.youtube.com/watch?v=J3dWDVG_YJc
+Summary: 0 transcripts fetched, 77 skipped.
