@@ -1,6 +1,6 @@
 # How to write a course's notes
 
-The reader is a degree student who may not have watched the lectures and will revise from these notes alone. Match the depth and format of `courses/mlops/notes.md`: 55 lectures became about 21,000 words.
+The reader is a degree student who may not have watched the lectures and will revise from these notes alone. Match the depth and style of `courses/mlops/notes.md`, but not its headings: it was written before each lecture had its own page. Never shorten a lecture to fit a page.
 
 ## 1. Prepare the list
 
@@ -12,7 +12,7 @@ The reader is a degree student who may not have watched the lectures and will re
 ## 2. Get the transcripts
 
 1. Open each video in the browser, open YouTube's transcript panel and read the whole transcript.
-2. Save it to `transcripts/<slug>/<order>.txt`, with the title and URL on the first two lines. In a cloud thread, also save each finished week's transcripts to the project's Context tab, because the thread's own files can be lost between turns.
+2. Save it to `transcripts/<slug>/<order>.txt`, with the title and URL on the first two lines. In a cloud thread, also save each finished week's transcripts to the project's Context tab, because the thread's own files can be lost between turns. Keep all transcripts until the course's web page is approved, because the quizzes and flashcards need them again.
 3. Check that it runs to the end of the video. Reload and retry once if it is empty or cut short.
 4. Go one video at a time, at a normal pace. If YouTube shows a sign-in, a CAPTCHA or a block, stop and tell the owner. Do not work around it.
 5. If a video has no transcript, mark it `no-transcript`, carry on and list it in the report.
@@ -28,7 +28,11 @@ The file has:
 
 1. Title, course, instructor, source and number of lectures used.
 2. "About this course", "How to use these notes" and a contents table.
-3. One section per week. Start with its lecture list, then number the subsections (`3.1`, `3.2`).
+3. One `##` section per week, and inside it **one `###` section per lecture**, numbered `3.1`, `3.2`. On the website each `###` section becomes its own page.
+   - Under the heading, link the lecture or lectures it covers: `Lectures: [W3_L1 Title](url)`.
+   - Join lectures only when they are parts of the same topic, such as "Present value i, ii and iii". List every video that was joined.
+   - Each section must make sense on its own. Say in a sentence what it builds on, and link to that section instead of assuming it was just read.
+   - Use `####` for headings inside a lecture. Never use `###` for anything else inside a week, except the week check.
 4. A "Week check" at the end of each week: 5 to 8 questions, with the section that holds each answer.
 5. A quick reference at the end: key terms, formulas, commands and comparisons.
 
@@ -45,12 +49,16 @@ Within a week:
 
 **Use your own words.** Do not paste stretches of transcript or copy slides. Credit the instructor and link each lecture.
 
+**Leave hints for the web page stage.** Quizzes, flashcards, adjustable graphs and step-by-step diagrams are made later. Where one would help, leave a comment that says what it should show:
+
+`<!-- visual: a pointer and the variable it points to, before and after *p = 5 -->`
+
 ## 4. Check before you report
 
 1. **Coverage:** a separate subagent that did not write the notes compares every transcript with them and lists missing concepts, examples and exam hints. Fix them, then check again.
 2. **Accuracy:** recompute every worked example and run every code sample that can run. Check doubtful facts against a reliable source.
 3. **Format:** tables, code fences, formulas, links and contents all work.
-4. **List:** every video in `course.json` has a final status.
+4. **List:** every video in `course.json` has a final status, and every video used has a `page` value, such as `3.1`, that matches a `###` section.
 
 ## 5. Report
 
