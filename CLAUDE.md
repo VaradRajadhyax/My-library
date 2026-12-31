@@ -2,7 +2,7 @@
 
 A library of degree course notes. Each course gets notes, a web page and, later, a game. One website shows them all.
 
-Read before you start: `TASKS.md` (what is done and what is next), `docs/courses.md` (the course list and its known problems) and `docs/notes-guide.md` (how notes are written and checked). `courses/mlops/` is the finished example.
+Read before you start: `TASKS.md` (what is done and what is next), `docs/courses.md` (the course list and its known problems) and `docs/notes-guide.md` (how notes are written and checked). `docs/website.md` holds the decisions about the website. `courses/mlops/` is the example for depth and style.
 
 ## Layout
 
@@ -12,17 +12,18 @@ docs/course-lists/      the owner's original video lists; do not edit
 courses/<slug>/
   course.json           video list in teaching order, and status
   notes.md              the master copy of the notes
+  study/                quizzes, flashcards, graphs and diagrams (web page stage)
   theme/                this course's own look (web page stage)
   game/                 later, not now
 site/                   the main website (Astro)
 transcripts/<slug>/     local only, ignored by Git
 ```
 
-`course.json` holds `slug`, `title`, `instructor`, `playlistTitle`, `status` and `videos`. Each video has `order`, `week`, `label`, `title`, `url`, and `status`: `done`, `no-transcript`, `unavailable` or `duplicate`. Course status moves through `listed`, `transcripts`, `notes-draft`, `notes-approved`, `page-draft`, `page-approved`.
+`course.json` holds `slug`, `title`, `instructor`, `playlistTitle`, `status` and `videos`. Each video has `order`, `week`, `label`, `title`, `url`, `page` (the notes section that covers it, such as `3.1`), and `status`: `done`, `no-transcript`, `unavailable` or `duplicate`. Course status moves through `listed`, `transcripts`, `notes-draft`, `notes-approved`, `page-draft`, `page-approved`.
 
 ## Rules
 
-1. `notes.md` is the only source of course content. The web page and PDF are built from it. Fix content there, never in the page.
+1. `notes.md` is the only source of the notes. The web pages and PDF are built from it. Fix content there, never in the page. Study aids in `study/` must agree with it.
 2. A course thread changes only `courses/<its slug>/`. Only the site thread changes `site/`. Only the owner changes `docs/`; suggest changes in your report. Any thread may tick its own tasks in `TASKS.md`.
 3. One branch and one draft pull request per course stage: `notes/<slug>`, then `page/<slug>`. The owner merges.
 4. Work in small batches: one finished week, or one finished part of a page. Commit each batch with a message that says what it adds, such as `C Programming notes: add week 3`. See "Commits and pushes".
@@ -39,5 +40,8 @@ transcripts/<slug>/     local only, ignored by Git
 ## Web page stage (only after the notes are approved)
 
 - Propose one theme first, in a few sentences plus one sample screen. It should come from the subject itself and look unlike the other courses. Wait for approval, then build.
-- Shared by every course page: all of `notes.md`, week navigation, search, saved progress, readable tables, formulas and code, keyboard use, and phone, laptop and print layouts.
+- One page per lecture, built from the `###` sections, plus a course home and a quiz page for each week. All of `notes.md` must appear.
+- Make the study aids at this stage, from the notes and the transcripts: 2 or 3 quick-check questions per lecture, a fuller week quiz with explanations, flashcards, adjustable graphs and step-by-step diagrams. Add a graph or diagram only where it explains something words do not.
+- A separate subagent checks every quiz answer and flashcard against the notes.
+- Every theme works in all four colour modes: light or dark, each in cool or warm. See `docs/website.md`.
 - Before you finish, compare the page with `notes.md` and confirm that no text is missing. Check for broken links and sideways scrolling at 1280, 720 and 390 pixels wide.

@@ -34,6 +34,7 @@ The working list for My Library, in order. `docs/courses.md` has the details of 
 - [ ] Write the notes, one week at a time
 - [ ] Check coverage with a separate subagent, and compile and run the code samples
 - [ ] **Owner:** approve the notes
+- [ ] Make the quizzes, flashcards, graphs and diagrams, and check them
 - [ ] Propose a web page theme
 - [ ] **Owner:** approve the theme
 - [ ] Build the web page and compare it with the notes
@@ -76,12 +77,14 @@ Answers needed before these four can start:
 
 ## Phase 4: Main website
 
-- [ ] Agree what the site shows: course list, course page, search, downloads
+- [x] Agree what the site shows (`docs/website.md`)
+- [ ] **Owner:** approve the architecture and technologies
 - [ ] Propose the design
 - [ ] **Owner:** approve the design and the name
 - [ ] Set up the site in `site/`
 - [ ] Build the page and PDF for each course from its `notes.md`
-- [ ] Rebuild the MLOps page from its `notes.md`, to match the shared structure
+- [ ] Divide the MLOps notes into one section per lecture, without losing content
+- [ ] Build the MLOps pages and study aids to match the shared structure
 - [ ] Test on phone, laptop and print, with keyboard only, and for broken links
 - [ ] Connect Vercel and check a preview
 - [ ] **Owner:** approve the public launch
