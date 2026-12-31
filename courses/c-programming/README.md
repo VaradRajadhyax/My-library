@@ -57,6 +57,8 @@ Each one is marked in the notes as a Correction or Note.
 | 9.3 | C does not need the cast on `malloc`. A double free is undefined behaviour. The order of stack addresses has nothing to do with endianness |
 | 9.4 | `i * i` overflows an `int`, so the notes store `i % 100` |
 | 9.5 | `int *B = &A;` has the wrong type; `&A[0][0]` is right |
+| 10.2 | `gets` and `puts` are not the same as `fgets` and `fputs`. `getc` does the same as `fgetc`. The result of `fgetc` must be stored in an `int` |
+| 10.5 | The lecture's comments count bits from 1; the notes count from 0 |
 
 ## Not captured
 

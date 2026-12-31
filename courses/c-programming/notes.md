@@ -30,6 +30,7 @@ The course teaches C by first explaining the machine that C runs on. The lecture
 | 7 | [Arrays, Pointer Arithmetic and Strings](#week-7-arrays-pointer-arithmetic-and-strings) |
 | 8 | [Structures and Other Custom Types](#week-8-structures-and-other-custom-types) |
 | 9 | [Dynamic Memory and Multidimensional Arrays](#week-9-dynamic-memory-and-multidimensional-arrays) |
+| 10 | [Files and Bit Manipulation](#week-10-files-and-bit-manipulation) |
 
 ---
 
@@ -4562,5 +4563,675 @@ A[1][3] = 8
 7. A local array of 10 million `int` values crashes the program. Why, and what is the solution? *([9.4](#94-examples-of-dynamic-memory-allocation---ii))*
 8. `int A[4][6]` starts at address 1000. What is the address of `A[2][3]`? *([9.5](#95-multidimensional-arrays-in-c))*
 9. When would you choose `int **A` instead of one block? *([9.5](#95-multidimensional-arrays-in-c))*
+
+---
+
+## Week 10: Files and Bit Manipulation
+
+*Lectures: [10.1 Introduction to File Handling in C](https://www.youtube.com/watch?v=irn29Wp1-I4) · [10.2 File Handling in Text Mode - I](https://www.youtube.com/watch?v=Amxdt5PX0DM) · [10.3 File Handling in Text Mode - II](https://www.youtube.com/watch?v=Ml9CmSF75Rk) · [10.4 File Handling in Binary Mode](https://www.youtube.com/watch?v=duMTAG3dj88) · [10.5 Bit Manipulation](https://www.youtube.com/watch?v=L04QHh3o92A)*
+
+### 10.1 Introduction to File Handling in C
+
+Lectures: [10.1 Introduction to File Handling in C](https://www.youtube.com/watch?v=irn29Wp1-I4)
+
+Variables, the stack and the heap ([9.1](#91-heap-and-stack-frames)) all disappear when a program ends. **Files** keep data for longer. This section explains what a file is and how a C program opens one.
+
+#### Why files are needed: the storage hierarchy
+
+| Storage | Typical size | Speed | Keeps data without power? |
+|---|---|---|---|
+| Registers in the CPU | Hundreds of bytes | Fastest: one clock cycle | No |
+| Cache (L1) | Kilobytes | Very fast | No |
+| Dynamic RAM (DRAM) | Gigabytes | Slower | No: **volatile** |
+| External storage: HDD, SSD, flash | Terabytes | Slowest | Yes: **non-volatile** or **persistent** |
+
+An ideal CPU would reach any data in one clock cycle, and none of these levels would be needed. In reality, large storage is slow. So data travels from external storage to RAM and from RAM to the registers. Photos, videos and documents must survive a restart, so they belong on external storage.
+
+(RAM means *random access memory*. DDR means *double data rate*. "Dynamic" describes how the memory works electrically.)
+
+<!-- visual: the storage pyramid with size, speed and "survives power off?" for each level -->
+
+#### The file system
+
+External storage is far too large and too slow to manage by address. Programs may not touch it directly either. The **operating system** controls all access and offers a tidier view, the **file system**. The name comes from office filing: papers go into files, files into folders, folders into cabinets.
+
+- A **file** is a named collection of bytes. It can hold any data.
+- **Folders** (directories) group files and can contain other folders, which makes a tree.
+- The **path** is the full route from the starting point, the **root**, to a file.
+- Files are found by **name**, not by content. "All files about dogs" needs a separate search index.
+- The system limits names, for example their length and characters.
+
+(Services such as Amazon S3 use *object storage*, which has no real folders but follows a similar idea.)
+
+A program asks for access through **system calls**: functions of the operating system. The system checks permissions, handles the hardware and deals with several programs wanting the same device.
+
+#### Files in C
+
+C describes an open file with a structure called **`FILE`**, defined in `stdio.h`. (It is one of the few names in C written in capitals.) It holds information *about* the file, such as whether it may be written and how far you have read. It is not the file's content.
+
+You never handle a `FILE` directly. You use a pointer to it, a **file pointer**:
+
+```c
+FILE *fp;
+```
+
+C also uses the word **stream**: a file seen as bytes that arrive one after another, with no meaning attached. Whether four bytes are an `int` or four letters is for your program to decide.
+
+#### Opening and closing
+
+```c
+#include <stdio.h>
+
+int main(void) {
+  FILE *fp;
+  if ((fp = fopen("no_test.txt", "r")) == NULL) {
+    printf("Failed to open file\n");
+    return 1;
+  }
+  printf("Opened the file\n");
+  fclose(fp);
+  return 0;
+}
+```
+
+Output:
+
+```text
+Failed to open file
+```
+
+There is no file called `no_test.txt`. With the name of an existing file, it prints `Opened the file`.
+
+- **`fopen(name, mode)`** opens the file. Mode `"r"` means *read*, in text mode.
+- It returns a file pointer, or **`NULL`** if anything went wrong.
+- **`fclose(fp)`** ends the access.
+
+**The compact `if`.** An assignment is an expression with a value ([3.4](#34-operators-in-c)). `(fp = fopen(…)) == NULL` stores the pointer in `fp` *and* compares it with `NULL`. The inner brackets are needed.
+
+> **Exam Trap:** Always check for `NULL`, and stop if you get it. When the lecturer removed the `return`, the program went on to `fclose(NULL)` and ended with a segmentation fault.
+
+**What can go wrong?** The path does not exist, you lack permission, or the disk is full. A folder may even be deleted while your program is using it. Permissions say who may read, write or *execute* a file.
+
+**Why close?** `fopen` and `fclose` belong together like `malloc` and `free` ([9.2](#92-dynamic-memory-allocation-in-c)). The operating system usually tidies up when a program ends normally, but not always properly after a crash. *(Added)* Written data may wait in memory first, and `fclose` makes sure that it reaches the file.
+
+#### Three files that are always open
+
+| Name | Meaning | Usually connected to |
+|---|---|---|
+| `stdin` | Standard input | Keyboard |
+| `stdout` | Standard output | Screen |
+| `stderr` | Standard error: error messages | Screen |
+
+They give `stdio.h` its name: *standard input and output*. [10.3](#103-file-handling-in-text-mode---ii) shows why there are two outputs.
+
+### 10.2 File Handling in Text Mode - I
+
+Lectures: [10.2 File Handling in Text Mode - I](https://www.youtube.com/watch?v=Amxdt5PX0DM)
+
+This section reads files that contain text, using `fopen` and `fclose` from [10.1](#101-introduction-to-file-handling-in-c).
+
+#### Text files
+
+A **text file** holds characters in an encoding such as ASCII or Unicode ([2.4](#24-character-representation-and-encoding)), so people can read it in an editor. `main.c` is a text file. A compiled program is a **binary file**, and an editor shows it as nonsense.
+
+**Numbers are different in the two.** In a text file, 12345678 is eight characters and takes 8 bytes. As an `int` it takes 4 bytes, like 1 or 123. Reading a number from text means converting it.
+
+#### The functions
+
+| Task | Read from a file | Write to a file |
+|---|---|---|
+| One character | `fgetc` | `fputc` |
+| One line or string | `fgets` | `fputs` |
+| Formatted | `fscanf` | `fprintf` |
+
+`scanf(…)` is the same as `fscanf(stdin, …)`, and `printf(…)` is the same as `fprintf(stdout, …)`. There is no short form for `stderr`.
+
+> **Correction:** The lecture says that `gets(…)` equals `fgets(…, stdin)` and `puts(…)` equals `fputs(…, stdout)`. They are similar but not the same. `gets` drops the newline and has no size limit. That made it so dangerous that C11 removed it, so never use it. `puts` adds a newline and `fputs` does not. See [gets](https://en.cppreference.com/w/c/io/gets) and [puts](https://en.cppreference.com/w/c/io/puts).
+
+> **Note:** The lecture says that `getc` and `fgetc` are not directly related. In fact `getc(fp)` does the same as `fgetc(fp)`, but may be built as a macro. The short form for `stdin` is `getchar()`.
+
+#### One character at a time: `fgetc`
+
+The examples use a file `test.txt`. To make each program complete, these notes let it write the file first ([10.3](#103-file-handling-in-text-mode---ii) explains that part).
+
+```c
+#include <stdio.h>
+
+int main(void) {
+  FILE *fp = fopen("test.txt", "w");
+  if (fp == NULL) return 1;
+  fputs("Hello!\n", fp);
+  fclose(fp);
+
+  if ((fp = fopen("test.txt", "r")) == NULL) {
+    printf("Failed to open file\n");
+    return 1;
+  }
+  int ch;
+  while ((ch = fgetc(fp)) != EOF) {
+    printf("Char: '%c'\n", ch);
+  }
+  printf("EOF = %d\n", EOF);
+  fclose(fp);
+  return 0;
+}
+```
+
+Output:
+
+```text
+Char: 'H'
+Char: 'e'
+Char: 'l'
+Char: 'l'
+Char: 'o'
+Char: '!'
+Char: '
+'
+EOF = -1
+```
+
+- Each call returns the next character.
+- **`EOF`** (*end of file*) is a special value, here -1. It means that there is nothing more to read, or that an error happened.
+- The last character is the newline, so its quotes stand on two lines.
+
+> **Correction:** The lecture declares `char ch;`. Use **`int ch;`**, because `fgetc` returns an `int`. With `char`, the valid byte 255 may look like `EOF` and stop the loop early. On systems where `char` is unsigned, the loop would never end. See [fgetc](https://en.cppreference.com/w/c/io/fgetc).
+
+#### One line at a time: `fgets`
+
+```c
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+  FILE *fp = fopen("test.txt", "w");
+  if (fp == NULL) return 1;
+  fputs("Hello world!\nAnd then again, goodbye.\n", fp);
+  fputs("pi to 2 decimal places is 3.14\n", fp);
+  fclose(fp);
+
+  if ((fp = fopen("test.txt", "r")) == NULL) return 1;
+  char s[1024];
+  while (fgets(s, 1024, fp) != NULL) {
+    printf("String: '%s' length = %zu\n", s, strlen(s));
+  }
+  fclose(fp);
+  return 0;
+}
+```
+
+Output:
+
+```text
+String: 'Hello world!
+' length = 13
+String: 'And then again, goodbye.
+' length = 25
+String: 'pi to 2 decimal places is 3.14
+' length = 31
+```
+
+`fgets(s, 1024, fp)` reads into `s` until one of these happens:
+
+- It reaches the end of a **line**. The newline is **included** in the string.
+- It has read 1023 characters. *(Added)* The number 1024 includes the closing `\0`, so the array cannot overflow.
+- The file ends. If nothing was read, it returns `NULL`.
+
+**Counting the first line:** 5 letters + 1 space + 5 letters + `!` + newline = 13. A 14th byte in the array holds the `\0`.
+
+Lines exist only in text. In a binary file, "one line" has no meaning.
+
+#### Formatted reading: `fscanf`
+
+`fscanf` works like `scanf`, but takes the file first.
+
+```c
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+  FILE *fp = fopen("test.txt", "w");
+  if (fp == NULL) return 1;
+  fputs("Hello world!\nAnd then again, goodbye.\n", fp);
+  fputs("pi to 2 decimal places is 3.14\n", fp);
+  fclose(fp);
+
+  if ((fp = fopen("test.txt", "r")) == NULL) return 1;
+  char s[1024];
+  fscanf(fp, "%1023s", s);
+  printf("Word 1: '%s' length = %zu\n", s, strlen(s));
+  fscanf(fp, "%1023s", s);
+  printf("Word 2: '%s' length = %zu\n", s, strlen(s));
+  fgets(s, 1024, fp);
+  printf("End of line: length = %zu\n", strlen(s));
+  fgets(s, 1024, fp);
+  printf("Line 2: length = %zu\n", strlen(s));
+
+  int d = 0;
+  float p = 0;
+  int found = fscanf(fp, "pi to %d decimal places is %f", &d, &p);
+  printf("Found %d values: %d and %f\n", found, d, p);
+  fclose(fp);
+  return 0;
+}
+```
+
+Output:
+
+```text
+Word 1: 'Hello' length = 5
+Word 2: 'world!' length = 6
+End of line: length = 1
+Line 2: length = 25
+Found 2 values: 2 and 3.140000
+```
+
+1. **`%s` reads one word.** It stops at **white space**: a space, tab or newline. The white space itself is not read.
+2. **The position is remembered.** The `FILE` structure records how far you have read, and each call continues from there.
+3. **The first `fgets` gets only the newline**, because the two words before it were already read.
+4. **Fixed text in the format must match exactly.** `pi to`, `decimal places is` are compared with the file and skipped. `%d` and `%f` are stored.
+
+(The `1023` in `%1023s` was added in these notes. It limits the length, as in [7.6](#76-string-functions).)
+
+<!-- visual: the file as a strip of characters with a position marker that moves with each fgetc, fgets or fscanf call -->
+
+**When the text does not match.** With `pie` instead of `pi` in the file, the lecture's program printed 32767 and 0.0. There was no error message: the variables just kept their old, random contents.
+
+> **Exam Trap:** *(Added)* `fscanf` **returns the number of values it stored**. Compare it with the number you expected. In the program above, `found` must be 2.
+
+**Skipping words you do not know: `%*s`.** The star means "read it and throw it away":
+
+```c
+fscanf(fp, "%*s %*s %d %*s %*s %*s %f", &d, &p);
+```
+
+This skips two words, reads a number, skips three words and reads a second number. It works for `pie to 2 …` too. With one extra word at the start it fails, because the *number* of words must still be right.
+
+### 10.3 File Handling in Text Mode - II
+
+Lectures: [10.3 File Handling in Text Mode - II](https://www.youtube.com/watch?v=Ml9CmSF75Rk)
+
+Writing is the reverse of reading ([10.2](#102-file-handling-in-text-mode---i)), and simpler. The main thing to understand is what opening a file for writing does to its old content.
+
+#### Mode `"w"` empties the file
+
+`fopen("test_out.txt", "w")` creates the file if it does not exist. If it does exist, **its old content is deleted at once**. The lecturer opened and closed the file without writing anything, and it was left with 0 bytes.
+
+> **Exam Trap:** Opening with `"w"` destroys the old content even if you never write. *(Added)* Use `"a"` (*append*) to add to the end instead.
+
+#### Three ways to write
+
+```c
+#include <stdio.h>
+
+int main(void) {
+  FILE *fp;
+  if ((fp = fopen("test_out.txt", "w")) == NULL) {
+    printf("Failed to open file for writing\n");
+    return 1;
+  }
+  fputc('H', fp);
+  fputs("ello", fp);
+  fprintf(fp, " World!\n");
+  fclose(fp);
+  return 0;
+}
+```
+
+The lecture adds these one by one and checks the size each time:
+
+| After | Content | Bytes |
+|---|---|---|
+| `fopen` only | (empty) | 0 |
+| `fputc('H', fp)` | `H` | 1 |
+| `fputs("ello", fp)` | `Hello` | 5 |
+| `fprintf(fp, " World!\n")` | `Hello World!` and a newline | 13 |
+
+- **The `\0` is not written.** `"ello"` takes 5 bytes in memory but adds only 4 to the file.
+- **No newline is added.** You get one only if you write `\n`.
+
+> **Exam Trap:** The file pointer comes **last** in `fputc` and `fputs`, but **first** in `fprintf` and `fscanf`.
+
+Two shell commands help to check files:
+
+| Command | Shows |
+|---|---|
+| `cat test_out.txt` | The content, exactly as it is. Without a final newline, the shell prompt follows on the same line |
+| `ls -l` | A list of files with sizes in bytes and times |
+
+#### `stdout` and `stderr`
+
+```c
+fprintf(stdout, "Testing stdout\n");
+fprintf(stderr, "Testing stderr\n");
+```
+
+On the screen both look the same. The difference appears when the shell **redirects** the output:
+
+| Command | On the screen | In the file |
+|---|---|---|
+| `./main` | Both lines | – |
+| `./main > stdout.txt` | `Testing stderr` | `Testing stdout` |
+| `./main 2> stderr.txt` | `Testing stdout` | `Testing stderr` |
+
+`>` redirects standard output. `2>` redirects standard error, because the shell gives `stderr` the number 2.
+
+> **Key Insight:** Send results to `stdout` and error messages to `stderr`. Then results can be saved in a file while errors still appear on the screen.
+
+<!-- visual: a program with two pipes, stdout and stderr; choosing > or 2> moves one pipe from the screen to a file -->
+
+### 10.4 File Handling in Binary Mode
+
+Lectures: [10.4 File Handling in Binary Mode](https://www.youtube.com/watch?v=duMTAG3dj88)
+
+Text is only one way to store data. **Binary mode** copies bytes between memory and a file exactly as they are. It builds on [10.1](#101-introduction-to-file-handling-in-c) and on byte order from [6.2](#62-endianness).
+
+#### Why a separate mode?
+
+Every file is just a sequence of bytes. But some operating systems change text on its way between file and program. *(Added)* Windows, for example, stores each newline as two characters and converts it in text mode. For other data, such a change would be damage.
+
+Binary mode guarantees direct access to the bytes. Use `"wb"` to write and `"rb"` to read. On Linux it makes no difference, but it is good practice everywhere.
+
+#### `fwrite` and `fread`
+
+```c
+#include <stdio.h>
+
+int main(void) {
+  FILE *fp;
+  if ((fp = fopen("out.bin", "wb")) == NULL) {
+    printf("Could not open binary file for writing\n");
+    return 1;
+  }
+  int a[] = {1, 2, 3, 4, 5};
+  fwrite(a, sizeof(int), 5, fp);
+  fclose(fp);
+
+  FILE *fin;
+  if ((fin = fopen("out.bin", "rb")) == NULL) {
+    printf("Could not open binary file for reading\n");
+    return 1;
+  }
+  int b[5];
+  size_t n = fread(b, sizeof(int), 5, fin);
+  for (size_t i = 0; i < n; i++) {
+    printf("Got %d\n", b[i]);
+  }
+  fclose(fin);
+  return 0;
+}
+```
+
+Output:
+
+```text
+Got 1
+Got 2
+Got 3
+Got 4
+Got 5
+```
+
+Both functions take the same four arguments:
+
+| Argument | Here | Meaning |
+|---|---|---|
+| 1 | `a` or `b` | Address of the data in memory |
+| 2 | `sizeof(int)` | Size of one element in bytes |
+| 3 | `5` | Number of elements |
+| 4 | `fp` or `fin` | The file |
+
+A whole array goes in or out in one call. *(Added)* `fread` returns how many elements it really read, so the loop uses `n` and not a fixed 5.
+
+#### Looking inside a binary file
+
+`out.bin` has $5 \times 4 = 20$ bytes. `cat` shows nothing useful, and an editor shows nonsense. A **hex dump** shows every byte. The command `hd out.bin` prints:
+
+```text
+00000000  01 00 00 00 02 00 00 00  03 00 00 00 04 00 00 00  |................|
+00000010  05 00 00 00                                       |....|
+00000014
+```
+
+- **Left:** the position in the file, in hex. `10` means 16.
+- **Middle:** the bytes, 16 per line.
+- **Right:** the same bytes as ASCII. A dot stands for anything that cannot be printed.
+
+The number 1 appears as `01 00 00 00`, not `00 00 00 01`. The machine is little endian, so the lowest byte comes first, in memory and in the file.
+
+`hd` works on any file (`xxd` is similar):
+
+- **A text file** shows ASCII codes: `48` = H, `65` = e, `6c` = l, `20` = space, `0a` = newline.
+- **A compiled program** on Linux starts with `7f 45 4c 46`, which is `.ELF`. Such a fixed start is called a **magic number**. It tells the system what kind of file this is.
+
+<!-- visual: a hex dump where clicking a byte shows its ASCII character and its place inside a 4-byte int -->
+
+#### Reading with the wrong type
+
+The file does not record that it holds `int` values. The lecture reads it in other ways:
+
+| Read as | Result | Why |
+|---|---|---|
+| `short`, 5 elements | 1, 0, 2, 0, 3 | Each `int` is split into two halves, the low half first |
+| `short`, 10 elements | 1, 0, 2, 0, 3, 0, 4, 0, 5, 0 | All 20 bytes are now used |
+| Into a `short` array, but `sizeof(char)` and 10 elements | 5 correct values, then garbage | Only 10 bytes were read |
+
+The compiler reports none of this. Always read with the same type and number that you wrote.
+
+#### Sharing binary files between computers
+
+A file written on a little-endian machine is misread on a big-endian one. C gives no help here. Structures add the problem of padding ([8.2](#82-examples-of-struct---i)).
+
+**Serialization** means turning data into an agreed sequence of bytes that every machine understands. Libraries such as **Protocol Buffers** do this. They are not covered in this course.
+
+### 10.5 Bit Manipulation
+
+Lectures: [10.5 Bit Manipulation](https://www.youtube.com/watch?v=L04QHh3o92A)
+
+Embedded systems often keep one fact in one bit: is this switch on, should that light be lit? This section shows how to read and change single bits of a number. It uses hexadecimal from [2.2](#22-negative-number-and-hexadecimal-representation).
+
+#### The bitwise operators
+
+| Operator | Name | Result bit is 1 when | Example with 1100 and 1010 |
+|---|---|---|---|
+| `&` | AND | Both bits are 1 | 1000 |
+| `\|` | OR | At least one bit is 1 | 1110 |
+| `^` | XOR (exclusive or) | Exactly one bit is 1 | 0110 |
+| `~` | NOT (one's complement) | The bit was 0 (one operand only) | `~1100` = 0011 |
+| `<<` | Shift left | Bits move left, 0s fill in on the right | |
+| `>>` | Shift right | Bits move right | |
+
+The operators work on all bits of a number at the same time.
+
+> **Exam Trap:** `&` is not `&&`. `&&` joins two conditions and gives 0 or 1. `&` works bit by bit. C accepts one for the other without complaint. *(Added)* `1 && 2` is 1 (both are true), but `1 & 2` is 0 (no common bit).
+
+**The lecture's steps, starting with `x = 0`:**
+
+| Statement | `x` in binary (last 8 bits) | Effect |
+|---|---|---|
+| `x = x \| 0x01;` | 00000001 | Sets bit 0 |
+| `x = x \| 0x02;` | 00000011 | Sets bit 1 as well. The value is 3 |
+| `x = x & 0x01;` | 00000001 | Keeps only bit 0 |
+| `x = x ^ 0x01;` | 00000000 | Flips bit 0 |
+| `x = ~x \| 0x01;` | 11111111 | Flips all bits. All **32** bits become 1, because `x` is an `int` |
+
+**Printing in binary.** The lecture uses `%b`, and `%08b` for at least 8 digits. *(Added)* `%b` became part of the language only in C23. Older systems may not know it.
+
+#### Masks
+
+Is bit 9 of a number set? (Bits are counted from 0, starting on the right.) Comparing the whole number does not help, because other bits may be 1 too.
+
+A **mask** is a number with a 1 only at the place of interest:
+
+```text
+x        0110 0010 1001 1100
+mask     0000 0010 0000 0000   = 0x0200
+x & mask 0000 0010 0000 0000   not zero: bit 9 is set
+```
+
+Hexadecimal is convenient here, because each hex digit stands for exactly 4 bits. *(Added)* C23 and most compilers also accept binary numbers such as `0b0010`.
+
+`(x & 0x0200) >> 9` moves the bit to the right end, so the result is exactly 0 or 1.
+
+**Cutting out parts.** With `x = 0xabcdcafe`:
+
+| Expression | Result | Keeps |
+|---|---|---|
+| `x & 0x01` | 0 | The last bit |
+| `x & 0xff` | 0xfe | The last byte |
+| `x & 0xff00` | 0xca00 | The second byte |
+| `x & 0xff0000` | 0xcd0000 | The third byte |
+| `x & 0xff000000` | 0xab000000 | The top byte |
+| `x & 0xff00ff00` | 0xab00ca00 | Two separate bytes |
+
+#### Set, clear, toggle, check
+
+`1 << n` makes a mask for bit `n`:
+
+| Task | Code | Why it works |
+|---|---|---|
+| **Set** bit n (make it 1) | `x = x \| (1 << n);` | OR with 1 gives 1. OR with 0 changes nothing |
+| **Clear** bit n (make it 0) | `x = x & ~(1 << n);` | The mask is 0 only at bit n. AND with 1 changes nothing |
+| **Toggle** bit n (flip it) | `x = x ^ (1 << n);` | XOR with 1 flips. XOR with 0 changes nothing |
+| **Check** bit n | `if (x & (1 << n))` | Not zero means it is set |
+
+> **Exam Trap:** To clear a bit, the mask must be **inverted** with `~`. `x & (1 << n)` would keep that one bit and delete all the others.
+
+*(Added)* For bit 31 write `1u << 31`. With a signed 1, this shift is not defined.
+
+<!-- visual: 32 clickable bits with buttons for set, clear, toggle and check, showing the mask and the result -->
+
+**Example** with `x = 0xabcdcafe`. The lower half, `cafe`, is `1100 1010 1111 1110`:
+
+```c
+#include <stdio.h>
+
+int main(void) {
+  unsigned int x = 0xabcdcafe;
+  x = x | 0x10;                    // set bit 4: it was 1 already
+  printf("%#x\n", x);
+  x = x | 0x1000;                  // set bit 12
+  printf("%#x\n", x);
+  x = x ^ 0x80;                    // toggle bit 7
+  printf("%#x\n", x);
+  if (x & 0x400) {                 // check bit 10
+    printf("Bit 10 is set\n");
+  } else {
+    printf("Bit 10 is NOT set\n");
+  }
+  for (int i = 0; i < 5; i++) {
+    printf("Bit %d is %sset.\n", i, (x & (1u << i)) ? "" : "NOT ");
+  }
+  return 0;
+}
+```
+
+Output:
+
+```text
+0xabcdcafe
+0xabcddafe
+0xabcdda7e
+Bit 10 is NOT set
+Bit 0 is NOT set.
+Bit 1 is set.
+Bit 2 is set.
+Bit 3 is set.
+Bit 4 is set.
+```
+
+(The lecture's comments call these "bit-5" and "bit-13", counting from 1. These notes always count from 0.)
+
+#### An interactive version
+
+This program sets, clears and toggles bits on request. It is shortened from the lecture's version and prints in hex.
+
+```c
+#include <stdio.h>
+
+int main(void) {
+  unsigned int x = 0;
+  int pos;
+  int ch;
+  while ((ch = getc(stdin)) != 'q' && ch != EOF) {
+    if (ch != 's' && ch != 'c' && ch != 't') {
+      continue;                      // skip spaces and newlines
+    }
+    if (scanf("%d", &pos) != 1 || pos < 0 || pos > 31) {
+      continue;
+    }
+    switch (ch) {
+    case 's':
+      x = x | (1u << pos);
+      break;
+    case 'c':
+      x = x & ~(1u << pos);
+      break;
+    case 't':
+      x = x ^ (1u << pos);
+      break;
+    }
+    printf("x = %#x\n", x);
+  }
+  return 0;
+}
+```
+
+| You type | Meaning | `x` |
+|---|---|---|
+| `s 5` | Set bit 5 | 0x20 |
+| `s 2` | Set bit 2 | 0x24 |
+| `s 8` | Set bit 8 | 0x124 |
+| `c 5` | Clear bit 5. Bits 2 and 8 stay | 0x104 |
+| `t 5` | Toggle bit 5 | 0x124 |
+| `t 5` | Toggle it back | 0x104 |
+| `q` | Quit | |
+
+#### Bit fields in a structure
+
+A structure ([8.1](#81-introduction-to-struct-in-c)) can say how many *bits* each field gets:
+
+```c
+#include <stdio.h>
+
+int main(void) {
+  struct foo {
+    unsigned int a : 5;
+    unsigned int b : 5;
+    unsigned int c : 3;
+    unsigned int d : 3;
+  } x = {0};
+  unsigned int ten = 10;
+  x.a = ten;
+  x.c = ten;
+  printf("a: %u, c: %u\n", x.a, x.c);
+  printf("size of x: %zu\n", sizeof(x));
+  return 0;
+}
+```
+
+Output:
+
+```text
+a: 10, c: 2
+size of x: 4
+```
+
+- **Why is `c` 2?** 10 is `1010` in binary. `c` has only 3 bits, so it keeps the last three, `010`, which is 2.
+- **Why 4 bytes?** The fields need $5 + 5 + 3 + 3 = 16$ bits, or 2 bytes. The compiler packs them into a whole `unsigned int`. Without the bit widths, the structure would take 16 bytes.
+
+The lecturer advises **against** bit fields unless you have a clear reason. How the bits are packed is up to the compiler, and readers may be confused. With masks you control every bit yourself.
+
+### Week 10 check
+
+1. Name two differences between RAM and external storage. *([10.1](#101-introduction-to-file-handling-in-c))*
+2. What does `fopen` return if the file does not exist, and what happens if you ignore that? *([10.1](#101-introduction-to-file-handling-in-c))*
+3. Why should the result of `fgetc` be stored in an `int`? *([10.2](#102-file-handling-in-text-mode---i))*
+4. A file's first line is `Good day`. What do `fscanf` with `%s` and `fgets` each read, and with what length? *([10.2](#102-file-handling-in-text-mode---i))*
+5. What happens to an existing file when it is opened with `"w"` and closed again? *([10.3](#103-file-handling-in-text-mode---ii))*
+6. How do you save a program's error messages in a file, but see its normal output on the screen? *([10.3](#103-file-handling-in-text-mode---ii))*
+7. How many bytes does the number 1000000 take in a text file, and how many as an `int` in a binary file? *([10.2](#102-file-handling-in-text-mode---i), [10.4](#104-file-handling-in-binary-mode))*
+8. The `int` value 258 is written to a file on a little-endian machine. Give the four bytes in hex. *([10.4](#104-file-handling-in-binary-mode))*
+9. Write statements that set bit 3, clear bit 6 and toggle bit 0 of `x`. *([10.5](#105-bit-manipulation))*
 
 ---

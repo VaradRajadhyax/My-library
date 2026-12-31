@@ -452,7 +452,8 @@
       "label": "10.1",
       "title": "Introduction to File Handling in C",
       "url": "https://www.youtube.com/watch?v=irn29Wp1-I4",
-      "status": null
+      "page": "10.1",
+      "status": "done"
     },
     {
       "order": 51,
@@ -460,7 +461,8 @@
       "label": "10.2",
       "title": "File Handling in Text Mode - I",
       "url": "https://www.youtube.com/watch?v=Amxdt5PX0DM",
-      "status": null
+      "page": "10.2",
+      "status": "done"
     },
     {
       "order": 52,
@@ -468,7 +470,8 @@
       "label": "10.3",
       "title": "File Handling in Text Mode - II",
       "url": "https://www.youtube.com/watch?v=Ml9CmSF75Rk",
-      "status": null
+      "page": "10.3",
+      "status": "done"
     },
     {
       "order": 53,
@@ -476,7 +479,8 @@
       "label": "10.4",
       "title": "File Handling in Binary Mode",
       "url": "https://www.youtube.com/watch?v=duMTAG3dj88",
-      "status": null
+      "page": "10.4",
+      "status": "done"
     },
     {
       "order": 54,
@@ -484,7 +488,8 @@
       "label": "10.5",
       "title": "Bit Manipulation",
       "url": "https://www.youtube.com/watch?v=L04QHh3o92A",
-      "status": null
+      "page": "10.5",
+      "status": "done"
     },
     {
       "order": 55,
