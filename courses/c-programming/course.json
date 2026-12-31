@@ -254,7 +254,8 @@
       "label": "6.1",
       "title": "Introduction to Pointers",
       "url": "https://www.youtube.com/watch?v=XZXJfnwQi30",
-      "status": null
+      "page": "6.1",
+      "status": "done"
     },
     {
       "order": 29,
@@ -262,7 +263,8 @@
       "label": "6.2",
       "title": "Endianness",
       "url": "https://www.youtube.com/watch?v=ZWI4ha4JqTw",
-      "status": null
+      "page": "6.2",
+      "status": "done"
     },
     {
       "order": 30,
@@ -270,7 +272,8 @@
       "label": "6.3",
       "title": "Alignment",
       "url": "https://www.youtube.com/watch?v=95tBsqFTZys",
-      "status": null
+      "page": "6.3",
+      "status": "done"
     },
     {
       "order": 31,
@@ -278,7 +281,8 @@
       "label": "6.4",
       "title": "Pointers & Variables",
       "url": "https://www.youtube.com/watch?v=wqAkkwLRy80",
-      "status": null
+      "page": "6.4",
+      "status": "done"
     },
     {
       "order": 32,
@@ -286,7 +290,8 @@
       "label": "6.5",
       "title": "Compiler Optimizations",
       "url": "https://www.youtube.com/watch?v=SLyTtM7rEDA",
-      "status": null
+      "page": "6.5",
+      "status": "done"
     },
     {
       "order": 33,

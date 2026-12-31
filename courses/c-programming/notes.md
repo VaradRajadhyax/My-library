@@ -26,6 +26,7 @@ The course teaches C by first explaining the machine that C runs on. The lecture
 | 3 | [First C Programs, Variables and Operators](#week-3-first-c-programs-variables-and-operators) |
 | 4 | [Structured Programming and Control Flow](#week-4-structured-programming-and-control-flow) |
 | 5 | [Functions, Recursion and Scope](#week-5-functions-recursion-and-scope) |
+| 6 | [Pointers and Memory](#week-6-pointers-and-memory) |
 
 ---
 
@@ -1887,7 +1888,7 @@ Final value = 3
 
 <!-- visual: two boxes named x, one in main and one in increment; the 3 is copied across, and only the copy becomes 4 -->
 
-> **Key Insight:** In C, a function cannot change its caller's variables just because they were passed to it. Pointers (Week 6) are the way to do that. C++ has *references* (`int &x`) for the same purpose, but C does not.
+> **Key Insight:** In C, a function cannot change its caller's variables just because they were passed to it. Pointers ([6.1](#61-introduction-to-pointers)) are the way to do that. C++ has *references* (`int &x`) for the same purpose, but C does not.
 
 #### Returning more than one value
 
@@ -2289,5 +2290,514 @@ The lecturer recommends declaring the counter in the loop, because it cannot the
 7. Trace `factorial(4)`, listing the frames going down and the values coming back. *([5.4](#54-recursion))*
 8. Why does endless recursion crash when `while (1)` does not? *([5.4](#54-recursion))*
 9. What does the last `printf` print if `int` is removed from `for (int i=0; i<4; i++)` in the example, and why? *([5.5](#55-scopes-in-c))*
+
+---
+
+## Week 6: Pointers and Memory
+
+*Lectures: [6.1 Introduction to Pointers](https://www.youtube.com/watch?v=XZXJfnwQi30) · [6.2 Endianness](https://www.youtube.com/watch?v=ZWI4ha4JqTw) · [6.3 Alignment](https://www.youtube.com/watch?v=95tBsqFTZys) · [6.4 Pointers & Variables](https://www.youtube.com/watch?v=wqAkkwLRy80) · [6.5 Compiler Optimizations](https://www.youtube.com/watch?v=SLyTtM7rEDA)*
+
+### 6.1 Introduction to Pointers
+
+Lectures: [6.1 Introduction to Pointers](https://www.youtube.com/watch?v=XZXJfnwQi30)
+
+Every value in memory has an address ([1.1](#11-how-a-computer-works)), and a variable is a name for one ([3.3](#33-variables-in-c)). A **pointer** is a variable that stores an address. The lecturer's advice is to think of pointers simply as another way to look into memory, and to avoid clever tricks with them.
+
+#### Why pointers matter
+
+C is widely used for **embedded systems**, where a program must control the hardware directly. Pointers give it access to exact places in memory. To use them well you need to know about word sizes (this section), byte order ([6.2](#62-endianness)) and alignment ([6.3](#63-alignment)).
+
+#### RAM and its place among the memories
+
+**RAM** (random access memory) is the working memory of a computer. It is **volatile**: its contents are lost when the power goes off.
+
+| | Registers | RAM | SSD or hard disk |
+|---|---|---|---|
+| Typical size | A few tens of values | A few gigabytes | Hundreds of gigabytes or more |
+| Speed | Fastest | In between | Slowest |
+| Kept without power? | No | No | Yes (non-volatile) |
+
+Programs are loaded from the disk into RAM, and the values being worked on are loaded from RAM into registers.
+
+**Two conventions**
+
+1. **Every byte has an address.** A single bit does not. This is a choice, and some older computers gave addresses to words of 4, 16 or other numbers of bits.
+2. **Sizes are powers of 2**, because that suits address circuits.
+
+| Prefix | Power of 2 | Roughly | Exact binary name |
+|---|---|---|---|
+| Kilo (K) | $2^{10} = 1024$ | $10^3$ | kibi (Ki) |
+| Mega (M) | $2^{20}$ | $10^6$ | mebi (Mi) |
+| Giga (G) | $2^{30}$ | $10^9$ | gibi (Gi) |
+
+The course uses K, M and G for either meaning, because the difference is small.
+
+#### Pointers in C
+
+```c
+int x;          // an integer variable
+int* p;         // a pointer to an integer
+p = &x;         // put the address of x into p
+int y = *p;     // de-reference: get the value at that address
+*p = 10;        // write directly to that address
+```
+
+| Symbol | Read it as | Gives |
+|---|---|---|
+| `&x` | "address of x" | Where `x` is kept |
+| `int *p` (in a declaration) | "p is a pointer to an int" | – |
+| `*p` (in an expression) | "what p points to" | The value at the address in `p` |
+
+Using `*p` is called **dereferencing** the pointer.
+
+<!-- visual: a pointer p and the variable x it points to, before and after *p = 10 -->
+
+While `p` holds the address of `x`, `*p` and `x` are **the same storage**. After `*p = 10`, `x` is 10. If `p` is later made to point elsewhere, `x` keeps its value, and `*p` means something else.
+
+| | Ordinary variable | Pointer |
+|---|---|---|
+| Holds | Data | An address |
+| Reaches the data by | Name | Address |
+| Not initialised | Reading it gives an unknown value | **Dereferencing it may crash the program** |
+
+> **Exam Trap:** `int *p;` creates a place for an address, but no address. `*p` then follows whatever was there, probably to memory you may not touch, and the program dies. Set `p` first, as in `p = &x;`.
+
+#### Words and data sizes
+
+A **bit** is the smallest unit of storage and a **byte** is the unit of addressing. A **word** is the amount a processor handles at once. It usually matches the registers, so a "32-bit" or "64-bit" processor is named after its register width. Because the meaning of *word* depends on hardware and operating system, always say which size you mean.
+
+The C standard fixes only minimum sizes and their order:
+
+$$1 = \text{sizeof(char)} \le \text{short} \le \text{int} \le \text{long} \le \text{long long}$$
+
+| Type | At least | Today |
+|---|---|---|
+| `char` | 8 bits | 8 bits |
+| `short` | 16 bits | 16 bits |
+| `int` | 16 bits | 32 bits, also on 64-bit processors |
+| `long` | 32 bits | **32 or 64 bits** |
+| `long long` | 64 bits | 64 bits |
+
+In theory a compiler could make all of them 64 bits wide. The word **octet** means exactly 8 bits, for cases where *byte* might be unclear.
+
+**Data models** describe which sizes a system uses:
+
+| Model | `int` | `long` | Pointer | Used by |
+|---|---|---|---|---|
+| ILP32 | 4 bytes | 4 bytes | 4 bytes | 32-bit Windows, Linux and macOS |
+| LP64 | 4 bytes | **8 bytes** | 8 bytes | 64-bit Linux and macOS |
+| LLP64 | 4 bytes | **4 bytes** | 8 bytes | 64-bit Windows |
+
+> **Exam Trap:** `long` has 64 bits on 64-bit Linux and 32 bits on 64-bit Windows. For an exact size, include `<stdint.h>` and use types such as `int32_t`, `uint32_t` or `int64_t`.
+
+> **Note:** At one point the lecture says that `long` is 32 bits on Linux. That fits 32-bit Linux only. Its own table of data models, as above, gives 64 bits for 64-bit Linux.
+
+**Why the size matters**
+
+| Type | Range |
+|---|---|
+| `char`, signed, 8 bits | −128 to +127 |
+| `unsigned char` | 0 to 255 |
+| `int`, 32 bits | −2,147,483,648 to +2,147,483,647 ($-2^{31}$ to $2^{31}-1$) |
+| `unsigned int`, 32 bits | 0 to 4,294,967,295 |
+| 64-bit signed | $-2^{63}$ to $2^{63}-1$, about $\pm 9.2 \times 10^{18}$ |
+
+A 32-bit address can name only $2^{32}$ bytes, which is 4 GB. That limit was a main reason for moving to 64-bit processors.
+
+### 6.2 Endianness
+
+Lectures: [6.2 Endianness](https://www.youtube.com/watch?v=ZWI4ha4JqTw)
+
+An `int` takes four bytes, and each byte has its own address ([6.1](#61-introduction-to-pointers)). In which order are the four stored?
+
+#### The question
+
+$1234 = $ `0x04D2`, which takes two bytes: `04` and `D2`. (To turn binary into hex, group the bits in fours, as in [2.2](#22-negative-number-and-hexadecimal-representation): `0000 0100 1101 0010`.) If they are stored from address 0, which one goes first?
+
+- **Think of a tape**, read from left to right: `04` at address 0, then `D2` at address 1.
+- **Think of a stack of boxes**, with low addresses at the bottom, filled in from the top: `04` goes at address 1 and `D2` at address 0.
+
+Both are reasonable, and both have been used. The choice is called **endianness**.
+
+| | **Big endian** | **Little endian** |
+|---|---|---|
+| Lowest address holds | The **most** significant byte | The **least** significant byte |
+| `0x12345678` at addresses 0, 1, 2, 3 | `12` `34` `56` `78` | `78` `56` `34` `12` |
+| Used by | Older machines such as Sun SPARC; **network byte order** | x86 (Intel and AMD) |
+
+Arm and RISC-V can support both.
+
+<!-- visual: the four bytes of 0x12345678 dropping into addresses 0 to 3, with a switch for big or little endian -->
+
+> **Key Insight:** Neither is better. But the same bytes mean different numbers in the two systems, so both sides must agree. Data sent over a network is normally big endian, and little-endian computers convert it. Hardware makes the conversion quick.
+
+The names come from *Gulliver's Travels*, in which people argue about which end of a boiled egg to open. Computer scientists borrowed them as a joke about their own long argument.
+
+> **Exam Trap:** Endianness is about the order of **bytes**. The bits inside a byte are not reversed: `0x12` stays `0x12`.
+
+#### Checking sizes with `sizeof`
+
+```c
+#include <stdio.h>
+#include <stdint.h>
+
+int main(void) {
+  void *p;
+  printf("Size of void ptr: %lu\n", sizeof(p));
+  printf("Size of int = %lu\n", sizeof(int));
+  printf("Size of long = %lu\n", sizeof(long));
+  printf("uint32: %lu\n", sizeof(uint32_t));
+  printf("int64: %lu\n", sizeof(int64_t));
+  return 0;
+}
+```
+
+Output:
+
+```text
+Size of void ptr: 8
+Size of int = 4
+Size of long = 8
+uint32: 4
+int64: 8
+```
+
+This is from a 64-bit Linux system. The last two would be the same everywhere.
+
+**`void *`** is a pointer to a place whose type is not stated. An `int *` tells the compiler to read 4 bytes and a `char *` tells it to read 1. With `void *` it does not know, so you must convert the pointer to another type before dereferencing it.
+
+> **Note:** In the lecture `sizeof(*p)` gives 1 for a `void *`, and the lecturer warns that this is not guaranteed. It is an extension of GCC and Clang. Standard C does not allow it.
+
+#### Seeing the byte order
+
+```c
+#include <stdio.h>
+
+int main(void) {
+  int a = 0x12345678;
+  char *c = (char *)(&a);
+  for (int i = 0; i < 4; i++) {
+    printf("Char[%d] = %02X\n", i, c[i]);
+  }
+  return 0;
+}
+```
+
+Output:
+
+```text
+Char[0] = 78
+Char[1] = 56
+Char[2] = 34
+Char[3] = 12
+```
+
+- `&a` is the address of `a`. `(char *)` tells the compiler to treat it as the address of a character. This is **type casting** ([6.4](#64-pointers--variables)).
+- `c[i]` is the byte `i` places after that address (see arrays in Week 7).
+- `%02X` prints in hex with at least two digits.
+- Byte 0 is `78`, the least significant one, so this machine is little endian.
+
+The lecture also prints the addresses. They were four consecutive numbers such as 140723542525756 to 140723542525759, and the address of `a` was the same as that of `c[0]`.
+
+*(Added)* `char` may be signed, so a byte of `80` or more would print as `FFFFFF80`. Use `unsigned char` when looking at raw bytes.
+
+> **Key Insight:** A pointer only says *where*. What is there is a set of bits, and the pointer's **type** decides how they are read: as one character, one integer or one real number.
+
+### 6.3 Alignment
+
+Lectures: [6.3 Alignment](https://www.youtube.com/watch?v=95tBsqFTZys)
+
+The last section was about the order of bytes ([6.2](#62-endianness)). This one is about which addresses are good places for a value to *start*.
+
+#### The problem
+
+A 32-bit processor reads memory in chunks of 4 bytes: 0 to 3, 4 to 7, and so on.
+
+| An `int` stored at | What the processor reads | Work |
+|---|---|---|
+| Bytes 0 to 3 | One chunk | Easy |
+| Bytes 4 to 7 | One chunk | Easy |
+| Bytes **2 to 5** | Chunks 0–3 **and** 4–7, then takes two bytes from each | Harder, and usually slower |
+
+Reading 8 bytes at a time does not remove the problem. A value in bytes 6 to 9 still lies across two chunks.
+
+A value is **aligned** when its address is a multiple of its size.
+
+| Size of the data | Aligned addresses |
+|---|---|
+| 4 bytes | 0, 4, 8, 12, … |
+| 8 bytes | 0, 8, 16, … |
+| 16 bytes | 0, 16, 32, … |
+
+Only powers of 2 matter in practice. Large blocks may also be aligned to a **page**, a unit such as 1024 bytes. *(Added)* 4096 bytes is the most common page size.
+
+<!-- visual: memory in rows of four bytes; slide an int along it and see how many rows must be read -->
+
+The compiler normally aligns variables for you. The language lets you break the rule with a pointer. Some systems then work slowly, and others give a wrong result or stop the program.
+
+#### The lecture's experiment
+
+```c
+#include <stdio.h>
+
+int main(void) {
+  int a = 0x12345678;
+  int b = 0xabcdef01;
+
+  printf("Addresses: %08lX %08lX\n", (unsigned long)&a, (unsigned long)&b);
+
+  char *c = (char *)(&b);
+  char *d = c + 2;
+
+  int *p = (int *)(d);
+  printf("p (%08lX) = %08X\n", (unsigned long)p, *p);
+  return 0;
+}
+```
+
+One run in the lecture printed:
+
+```text
+Addresses: 7FFFFC7A590C 7FFFFC7A5908
+p (7FFFFC7A590A) = 5678ABCD
+```
+
+**Step by step**
+
+1. `a` is at …0C and `b` at …08, four bytes lower. Variables in a stack frame were placed from high addresses to low.
+2. `c` treats the address of `b` as the address of a character, so `c + 2` moves **2 bytes** on, to …0A. (Adding 2 to an `int *` would move two whole integers. Pointer arithmetic comes in Week 7.)
+3. `p` treats …0A as the address of an `int`, and `*p` reads four bytes from there.
+
+| Address | …08 | …09 | **…0A** | **…0B** | **…0C** | **…0D** | …0E | …0F |
+|---|---|---|---|---|---|---|---|---|
+| Belongs to | b | b | b | b | a | a | a | a |
+| Byte | 01 | EF | **CD** | **AB** | **78** | **56** | 34 | 12 |
+
+In little-endian order the bytes `CD AB 78 56` are the number `0x5678ABCD`: half of `b` and half of `a`.
+
+- The addresses change on every run. They are **virtual addresses**, chosen by the operating system. Never rely on a fixed one in an ordinary program. Embedded systems sometimes need to, and there are special ways to do it.
+- Nothing guarantees that `a` and `b` are neighbours. The demonstration only happens to work.
+- A big-endian machine would give a different number.
+
+> **Note:** *(Added)* In standard C, using a misaligned `int *` is *undefined behaviour*. The program is a demonstration, not a technique to copy.
+
+### 6.4 Pointers & Variables
+
+Lectures: [6.4 Pointers & Variables](https://www.youtube.com/watch?v=wqAkkwLRy80)
+
+This section joins two ideas: a variable is a name for an address ([3.3](#33-variables-in-c)) and a pointer holds an address ([6.1](#61-introduction-to-pointers)). It then asks where in memory variables are placed.
+
+#### Names and addresses
+
+```c
+int a = 10;
+```
+
+| Part | What it is |
+|---|---|
+| `int` | The data type |
+| `a` | The name, an alias for an address chosen by the compiler and the system |
+| `10` | The initial value, stored at that address |
+
+`&a` is the address, and `*(&a)` is the value stored there. By definition, `*(&a)` is just `a`.
+
+**Printing an address**
+
+```c
+printf("Address of a = %lu\n", (unsigned long)p);
+```
+
+The cast treats the pointer as a whole number so that it can be printed. `unsigned` is used because an address is never negative, and `long` because it is as wide as a pointer on 64-bit Linux.
+
+> **Note:** *(Added)* On 64-bit Windows `long` is too small for a pointer ([6.1](#61-introduction-to-pointers)). The portable way is `printf("%p\n", (void *)p);`.
+
+#### Two very different casts
+
+A **type cast** is a type in brackets placed before a value.
+
+```c
+#include <stdio.h>
+
+int main(void) {
+  float x = 3.14;
+  printf("Float: %f, cast to int: %d\n", x, (int)x);
+  printf("Float: %f, cast through int*: %08X\n", x, *(int *)&x);
+  return 0;
+}
+```
+
+Output:
+
+```text
+Float: 3.140000, cast to int: 3
+Float: 3.140000, cast through int*: 4048F5C3
+```
+
+| | `(int)x` | `*(int *)&x` |
+|---|---|---|
+| What it does | **Converts** the value: a new integer is computed | **Reinterprets** the bits: the same 32 bits are read as an integer |
+| Result for 3.14 | 3 | `0x4048F5C3` |
+
+**Checking the second result** with the float layout of [2.3](#23-floating-point-representation). `0x4048F5C3` in binary is
+
+| Sign | Exponent | Mantissa |
+|---|---|---|
+| `0` | `10000000` | `10010001111010111000011` |
+
+The sign is positive. *(Added)* The exponent field is 128, and 127 is subtracted from it, so the scale is $2^1$. The mantissa stands for about 1.57, and $1.57 \times 2 = 3.14$.
+
+> **Correction:** The lecture says the cast "rounds" 3.14 to 3. Converting to `int` **cuts off** the fraction, so `(int)3.99` is also 3, and `(int)-3.99` is −3.
+
+> **Note:** *(Added)* Reading a `float` through an `int *` works on common compilers, but the C standard does not allow it, and optimisation can break it. The safe way is to copy the bytes with `memcpy`.
+
+**The same with characters.** The lecture declares
+
+```c
+char a = 'H', b = 'i', c = '!', d = 0;
+```
+
+Their codes in hex are `48`, `69`, `21` and `00`. In the lecture's run `a` had the highest address and `d` the lowest, one byte apart. So `*(int *)&d` read all four at once and gave `0x48692100`: the letters "Hi!" seen as one integer. (As with [6.3](#63-alignment), nothing guarantees that the four are neighbours.)
+
+<!-- visual: the same four bytes in memory shown as characters, as an integer and as a float, with the pointer type as the switch -->
+
+#### Stack and heap
+
+A running program gets part of the computer's memory. It is used for:
+
+| Area | Holds | Created | Removed |
+|---|---|---|---|
+| **Stack** | One frame per function call, with its local variables ([5.3](#53-what-is-a-runtime)) | When the function is called | When it returns |
+| **Heap** | Memory requested while running with `malloc` (later in the course) | On request | When it is released |
+| Global data | Global and static variables | When the program starts | When it ends |
+| Code | The instructions | When the program starts | When it ends |
+
+The stack starts at high addresses and grows down. The heap is at low addresses and grows up. If they met, the program would fail.
+
+Data that several functions need cannot live in one function's stack frame, because that disappears. That is why the other areas exist.
+
+> **Correction:** The lecture puts global and static variables in the *heap*. In standard usage the heap is only for memory requested while running. Global and static variables have their own area, usually called the **data segment**, which also lies at low addresses. In an exam based on the lecture, expect "heap: global variables, static variables, dynamic memory".
+
+#### Where variables really go
+
+```c
+#include <stdio.h>
+
+int a;
+
+void func(int n) {
+  if (n <= 0)
+    return;
+  int a;
+  printf("n = %d\t Address inside function: %08lx\n", n, (unsigned long)&a);
+  func(n - 1);
+  return;
+}
+
+int main(void) {
+  printf("Global inside top: %08lx\n", (unsigned long)&a);
+  int a;
+  printf("Address inside top: %08lx\n", (unsigned long)&a);
+  func(3);
+  return 0;
+}
+```
+
+*(Added)* One run gave the output below. The lecture's run shows the same pattern with other numbers.
+
+```text
+Global inside top: 00404024
+Address inside top: 7ffd5a09e734
+n = 3    Address inside function: 7ffd5a09e714
+n = 2    Address inside function: 7ffd5a09e6e4
+n = 1    Address inside function: 7ffd5a09e6b4
+```
+
+- **The global `a` is far from the others**, at a much lower address.
+- **Each local `a` is a different variable.** After `int a;` in `main`, the name `a` no longer means the global one there. It is shadowed ([5.5](#55-scopes-in-c)).
+- **Each recursive call has its own `a`**, at a lower address than the one before, because the stack grows down.
+- If the line `int a;` in `func` is removed, `func` prints the *global* address every time. A function can see global variables, but never its caller's local ones.
+
+Do not subtract two such addresses to find how much memory the program has. They are virtual addresses, and the areas need not be next to each other.
+
+### 6.5 Compiler Optimizations
+
+Lectures: [6.5 Compiler Optimizations](https://www.youtube.com/watch?v=SLyTtM7rEDA)
+
+Compilers were introduced in [2.6](#26-program-compilation). This section looks at how a compiler's improvements affect variables and pointers.
+
+#### What the compiler tries to do
+
+1. **Correctness.** The program must keep its meaning. This always comes first.
+2. **Speed**: run faster.
+3. **Size**: use less memory.
+4. Other aims, such as fewer memory accesses or less power.
+
+One way is to remove unnecessary work, above all unnecessary reads and writes. For example, does the counter `i` of a `for` loop need a place in memory at all, or can it stay in a register?
+
+#### Looking at the compiler's output
+
+[Compiler Explorer](https://godbolt.org), made by Matt Godbolt, shows the assembly code for a program as you type. The lecture compiles this for RISC-V:
+
+```c
+#include <stdio.h>
+int forloop(int num) {
+  for (int i=0; i<10; i++) {
+    printf("Address of %d is %lu\n", i, (unsigned long)(&i));
+  }
+}
+```
+
+The lines that deal with `i`:
+
+```text
+        sw    zero,-20(s0)     i = 0
+        j     .L2
+.L3:    lw    a5,-20(s0)       load i, to be printed
+        addi  a4,s0,-20        a4 = address of i, which is &i
+        ...                    (call printf)
+        lw    a5,-20(s0)       load i
+        addi  a5,a5,1          add 1
+        sw    a5,-20(s0)       store i
+.L2:    lw    a4,-20(s0)       load i again
+        li    a5,9
+        ble   a4,a5,.L3        repeat if i <= 9
+```
+
+- `s0` points to the function's stack frame. `i` lives 20 bytes below it, so `&i` is simply `s0 − 20`. The real number is known only when the program runs.
+- **The waste:** `sw a5` stores `i`, and the very next instruction loads the same value back. The compiler turned each C statement into its own piece of code without looking at the neighbours. This is *unoptimised* code.
+- With optimisation turned on, it would keep `i` in a register and drop the extra load. *(Added)* With GCC, use an option such as `-O2`.
+
+> **Correction:** The lecture gives the author's first name as Michael. It is Matt Godbolt.
+
+#### What this means for pointers
+
+If nothing asks for the address of `i`, an optimising compiler may keep it **only in a register**. Then `i` has no address at all.
+
+> **Key Insight:** Writing `&i` forces the compiler to give `i` a real place in memory. Taking addresses without need can make a program slower.
+
+#### When optimisation is dangerous
+
+Some addresses belong to **peripherals**, such as a temperature sensor or a motor ([1.5](#15-communication-between-computer-memory-and-outside-world)). Pointers are the way to reach them.
+
+| | Ordinary data | Peripheral address |
+|---|---|---|
+| Changes when | The program writes to it | Something happens outside |
+| Safe to keep a copy in a register? | Yes | **No**: the copy may be out of date |
+
+If the compiler decides that it need not read the address again, the program never sees the new temperature. This matters in embedded programming, and the lecture only mentions it here.
+
+*(Added)* C's keyword for this is **`volatile`**. After `volatile int *sensor`, every `*sensor` in the program must really read memory.
+
+### Week 6 check
+
+1. What do `&x` and `*p` mean? If `p = &x`, what does `*p = 7` change? *([6.1](#61-introduction-to-pointers))*
+2. Why can using an uninitialised pointer crash a program, when printing an uninitialised `int` does not? *([6.1](#61-introduction-to-pointers))*
+3. How many bytes has a `long` on 64-bit Linux, and on 64-bit Windows? What should you use for exactly 32 bits? *([6.1](#61-introduction-to-pointers))*
+4. `0xCAFE1234` is stored from address 100. Give the byte at each address in both byte orders. *([6.2](#62-endianness))*
+5. Which are aligned addresses for a 4-byte `int`: 8, 10, 12, 15? Why does it matter? *([6.3](#63-alignment))*
+6. What is the difference between `(int)x` and `*(int *)&x` when `x` is a `float`? *([6.4](#64-pointers--variables))*
+7. Where do a local variable, a global variable and memory from `malloc` live? *([6.4](#64-pointers--variables))*
+8. Why does the recursive `func` print a different address each time? *([6.4](#64-pointers--variables))*
+9. How can taking the address of a variable slow a program down? *([6.5](#65-compiler-optimizations))*
 
 ---
