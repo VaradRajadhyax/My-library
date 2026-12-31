@@ -155,7 +155,7 @@
       "label": "4.1",
       "title": "Structured Programming",
       "url": "https://www.youtube.com/watch?v=7JG8FHBsfvs",
-      "status": null
+      "status": "done"
     },
     {
       "order": 20,
@@ -163,7 +163,7 @@
       "label": "4.2",
       "title": "Introduction to Control Flow in C",
       "url": "https://www.youtube.com/watch?v=Le3kXqlKG0o",
-      "status": null
+      "status": "done"
     },
     {
       "order": 21,
@@ -171,7 +171,7 @@
       "label": "4.3",
       "title": "Control Flow in C - Examples",
       "url": "https://www.youtube.com/watch?v=FYhBZ2D7_FI",
-      "status": null
+      "status": "done"
     },
     {
       "order": 22,
@@ -179,7 +179,7 @@
       "label": "4.4",
       "title": "Loops in C",
       "url": "https://www.youtube.com/watch?v=aMdnav33Jns",
-      "status": null
+      "status": "done"
     },
     {
       "order": 23,

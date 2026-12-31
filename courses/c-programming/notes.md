@@ -23,6 +23,7 @@ The course teaches C by first explaining the machine that C runs on. The lecture
 | 1 | How a computer works, and why C |
 | 2 | Representing data and programs |
 | 3 | First C programs, variables and operators |
+| 4 | Structured programming and control flow |
 
 ---
 
@@ -1047,5 +1048,423 @@ the comparisons come first and `&&` last, so it means `(x > 10) && (y < 30)`. It
 7. If `i` is 5, what are `i` and `j` after `j = i++;`? And after `j = ++i;`, starting again from 5? *(3.9)*
 8. What is `a` after `a = (x = 1, y = 2);`? *(3.9)*
 9. Why is `sizeof` not a function, and what type does it give? *(3.10)*
+
+---
+
+## Week 4: Structured Programming and Control Flow
+
+*Lectures: [4.1 Structured Programming](https://www.youtube.com/watch?v=7JG8FHBsfvs) · [4.2 Introduction to Control Flow in C](https://www.youtube.com/watch?v=Le3kXqlKG0o) · [4.3 Control Flow in C - Examples](https://www.youtube.com/watch?v=FYhBZ2D7_FI) · [4.4 Loops in C](https://www.youtube.com/watch?v=aMdnav33Jns)*
+
+### 4.1 Flowcharts
+
+**Control flow** is the order in which a program's operations are performed. A **flowchart** draws it.
+
+The lecture's example is a quadratic solver that returns only *one* root, chosen by an extra input `sel`: 1 for the "+" root, 2 for the "−" root.
+
+```mermaid
+flowchart TD
+  S([Start]) --> R[/Read a, b, c, sel/]
+  R --> C["Compute d = b² − 4ac"]
+  C --> D{d < 0?}
+  D -- yes --> E[/Print error message/]
+  D -- no --> S1{sel = 1?}
+  S1 -- yes --> P1[/Print root 1/]
+  S1 -- no --> S2{sel = 2?}
+  S2 -- yes --> P2[/Print root 2/]
+  S2 -- no --> E
+  E --> S
+  P1 --> S
+  P2 --> S
+```
+
+| Shape | Meaning |
+|---|---|
+| Oval | Start or stop |
+| Parallelogram | Input or output |
+| Rectangle | Computation |
+| Diamond | A yes/no condition with two branches |
+
+- `d` is tested first because a negative value has no real square root.
+- The shapes are a convention that helps other readers. The thinking matters more than the shapes.
+- As drawn, the chart **never stops**. That suits a program that waits for input for ever. Otherwise the last arrows should lead to a Stop oval.
+- Diamonds have only two exits because a hardware branch tests one condition: jump, or carry on. A choice between many options becomes a chain of yes/no tests.
+
+> **Note:** The slide writes "+" in both root formulas. The lecturer corrects this aloud: the second root has "−".
+
+Flowcharts suit beginners and small problems but grow too large for bigger ones. The alternative is **pseudocode**: steps in a form between English and a programming language, without worrying about exact syntax.
+
+### 4.2 Structured programming
+
+A flowchart is one kind of **control flow graph**. In 1966 Böhm and Jacopini proved that any computation can be built from just three structures:
+
+| Structure | Meaning | In C |
+|---|---|---|
+| **Sequence** | One statement or sub-program after another | Blocks `{ }`, functions |
+| **Selection** | Choose a sub-program by a condition | `if`/`else`, `switch` |
+| **Iteration** | Repeat a sub-program while a condition holds | `while`, `do … while`, `for` |
+
+("Any computation" means anything a *Turing machine*, the standard theoretical model of a computer, can do.)
+
+**Why this mattered.** Early programs jumped about with **`goto`**, which puts any address in the program counter. The result was often impossible to follow. Edsger Dijkstra's well-known 1968 letter, *Go To Statement Considered Harmful*, argued against it. Structured programming replaces free jumps by jumps that belong to a known structure. Almost all later languages follow it, which is why knowing one makes the next easier.
+
+> **Key Insight:** Structure also lets a *compiler* reason about a program, for example by proving that a line can never run and leaving it out (**dead code**).
+
+### 4.3 Selection: `if` and `else`
+
+```c
+if (condition)
+  statement
+else
+  statement
+```
+
+- The brackets around the condition are required. Zero is false and anything else is true (3.6).
+- "Statement" may be a single statement or a **block** in `{ }`.
+- `else` is optional, and cannot appear without an `if`.
+- The statement after `else` may be another `if`, which gives an **`else if` chain**. A final `else` handles everything left over.
+
+**The quadratic solver in C.** The lecture places each demo in its own function. Here it is a complete program:
+
+```c
+#include <stdio.h>
+#include <math.h>
+
+int main(void) {
+  float a, b, c;
+  printf("Enter value of a: "); scanf(" %f", &a);
+  printf("Enter value of b: "); scanf(" %f", &b);
+  printf("Enter value of c: "); scanf(" %f", &c);
+
+  float disc = b * b - 4 * a * c;
+  if (disc < 0) {
+    printf("This equation has complex solutions - not handled!\n");
+  } else {
+    float sd = sqrtf(disc);
+    float r1 = (-b + sd) / (2 * a);
+    float r2 = (-b - sd) / (2 * a);
+    printf("The roots are: %f and %f\n", r1, r2);
+  }
+  return 0;
+}
+```
+
+Output, typing `1 2 1`:
+
+```text
+Enter value of a: 1
+Enter value of b: 2
+Enter value of c: 1
+The roots are: -1.000000 and -1.000000
+```
+
+With 1, 2, 3 it prints the "complex solutions" message instead, because $2^2 - 4 \times 1 \times 3 = -8$.
+
+- `\n` starts a new line. The prompts leave it out, so your typing stays on the same line.
+- The space at the start of `" %f"` makes `scanf` skip spaces and line ends before the number.
+- *(Added)* With GCC on Linux, add `-lm` when compiling, to link the maths library.
+
+**Leaving early.** The lecturer's first version uses `return` inside the `if` instead of an `else`. It works, but he prefers one exit at the end of a function, because returns in the middle make code harder to follow.
+
+### 4.4 Two mistakes with `if`
+
+**Mistake 1: forgetting that `if` controls only one statement.**
+
+```c
+#include <stdio.h>
+
+int main(void) {
+  int a = 3;
+
+  if (a < 2)
+    printf("First statement\n");
+    printf("Second statement\n");   /* NOT part of the if */
+
+  return 0;
+}
+```
+
+Output:
+
+```text
+Second statement
+```
+
+The second line *looks* as if it belongs to the `if`, but C ignores indentation. Only the first statement is controlled. **Always use braces**, and let your editor's formatter fix the indentation, since it will show the true structure.
+
+> **Exam Trap:** In Python, indentation defines the block. In C, only `{ }` does.
+
+**Mistake 2: not initialising variables.** The "fruit counter" asks for letters: `a` adds an apple, `b` a banana, `m` a mango, and `q` quits. In the first version the counters were declared as
+
+```c
+int apples, bananas, mangoes;
+```
+
+After one `a` and one `b`, the program reported 1 apple, 2 bananas and about 32,000 mangoes. A local variable that is not given a value holds whatever was in that memory before. C does **not** set it to 0. The fix:
+
+```c
+int apples = 0, bananas = 0, mangoes = 0;
+```
+
+> **Correction:** The lecture calls the commas in this line the comma *operator*. They are only separators in a declaration. The comma operator (3.9) joins two expressions, as in the `for` loop in 4.6.
+
+That version used `while (1)`, an **infinite loop**: 1 is always true. This is acceptable when there is a planned way out, here a `return` when `q` is typed.
+
+### 4.5 `while` and `do … while`
+
+```c
+while (condition)
+  statement
+```
+
+The condition is tested **before** each pass, so the body may run zero times.
+
+**The fruit counter with `while`**
+
+```c
+#include <stdio.h>
+
+int main(void) {
+  int apples = 0, bananas = 0, mangoes = 0;
+  char ch;
+
+  printf("Enter a fruit code: ");
+  scanf(" %c", &ch);
+  while (ch != 'q') {
+    if (ch == 'a') {
+      apples++;
+    } else if (ch == 'b') {
+      bananas++;
+    } else if (ch == 'm') {
+      mangoes++;
+    } else {
+      printf("Don't know how to handle that fruit\n");
+    }
+    printf("Enter a fruit code: ");
+    scanf(" %c", &ch);
+  }
+  printf("Done: You have %d apples, %d bananas and %d mangoes\n", apples,
+         bananas, mangoes);
+  return 0;
+}
+```
+
+Output, typing `a b c m q`:
+
+```text
+Enter a fruit code: a
+Enter a fruit code: b
+Enter a fruit code: c
+Don't know how to handle that fruit
+Enter a fruit code: m
+Enter a fruit code: q
+Done: You have 1 apples, 1 bananas and 1 mangoes
+```
+
+A single letter in C is written in **single quotes**: `'a'`.
+
+The prompt appears twice because `ch` needs a value *before* the first test. The lecture tries two ways round this:
+
+1. **Start with a dummy value**, such as `ch = 'x'`, and read at the top of the body. This removes the repeated prompt.
+2. **Use `do … while`**, which tests at the end:
+
+```c
+do {
+  printf("Enter a fruit code: ");
+  scanf(" %c", &ch);
+  /* ... the same if / else if chain ... */
+} while (ch != 'q');
+```
+
+With both of these, typing `q` first runs through the chain and prints "Don't know how to handle that fruit" before the loop ends.
+
+> **Critical Distinction:** `while` may run **zero** times. `do … while` always runs **at least once**. Note the semicolon after its condition.
+
+**Where `while` is the natural choice:** you do not know in advance how many passes are needed. Printing the powers of 2 below a limit:
+
+```c
+#include <stdio.h>
+
+int main(void) {
+  int N;
+  printf("Enter upper limit for powers of 2: ");
+  scanf(" %d", &N);
+
+  int i = 1;
+  while (i < N) {
+    printf("%d is a power of 2 less than %d\n", i, N);
+    i *= 2;
+  }
+  return 0;
+}
+```
+
+Output, typing `100`:
+
+```text
+Enter upper limit for powers of 2: 100
+1 is a power of 2 less than 100
+2 is a power of 2 less than 100
+4 is a power of 2 less than 100
+8 is a power of 2 less than 100
+16 is a power of 2 less than 100
+32 is a power of 2 less than 100
+64 is a power of 2 less than 100
+```
+
+Listing the primes below N is a stronger example, since no simple formula tells you how many there are.
+
+### 4.6 `for`
+
+```c
+for (initialisation; condition; update)
+  statement
+```
+
+1. **Initialisation** runs once, before anything else.
+2. **Condition** is tested before every pass. If it is false, the loop ends.
+3. The **body** runs.
+4. **Update** runs after the body. Then go back to step 2.
+
+```c
+#include <stdio.h>
+
+int main(void) {
+  int N;
+  printf("Enter the number of values to add: ");
+  scanf(" %d", &N);
+
+  int i;
+  int sum = 0;
+  for (i = 0; i < N; i++) {
+    sum += i;
+  }
+  printf("Sum of first %d numbers is %d\n", N, sum);
+  return 0;
+}
+```
+
+Output, typing `10`:
+
+```text
+Enter the number of values to add: 10
+Sum of first 10 numbers is 45
+```
+
+It adds 0 to 9. For 1 to 10 (total 55), write `for (i = 1; i <= N; i++)`. Both run 10 times. C programmers prefer `i = 0; i < N`, because arrays are numbered from 0 (Week 7).
+
+> **Exam Trap:** `<=` is one symbol. `i < = N`, with a space, is a syntax error.
+
+**`for` and `while` can do the same work.** The loop above equals:
+
+```c
+i = 0;
+while (i < N) {
+  sum += i;
+  i++;
+}
+```
+
+| | `for` | `while` |
+|---|---|---|
+| Best when | The number of passes is known or predictable | The stopping condition is more complex |
+| Set-up and update | Together on one line | Spread through the code |
+
+You could even write `for (; ch != 'q'; )`, with **empty statements** in place of two parts. It is legal, but the lecturer advises against it because it confuses the reader.
+
+**Two variables in one `for`**, using the comma operator:
+
+```c
+#include <stdio.h>
+
+int main(void) {
+  int N = 1000;
+  int i, j;
+  for (i = 0, j = 1; j < N; i++, j *= 2)
+    printf("2 to the power %d is %d\n", i, j);
+  return 0;
+}
+```
+
+Output:
+
+```text
+2 to the power 0 is 1
+2 to the power 1 is 2
+2 to the power 2 is 4
+2 to the power 3 is 8
+2 to the power 4 is 16
+2 to the power 5 is 32
+2 to the power 6 is 64
+2 to the power 7 is 128
+2 to the power 8 is 256
+2 to the power 9 is 512
+```
+
+It is compact, but no faster, and harder to read.
+
+> **Exam Trap: overflow.** With N = 12345 the sum program correctly prints 76,193,340. With N at about 12 million it prints a **negative** number. The total no longer fits in a 32-bit `int`, so the top bit is set and the value reads as negative (2.4). C gives no warning. *(Added)* For this program the trouble starts at N = 65,537.
+
+### 4.7 `switch`
+
+When one value is compared with several constants, `switch` is tidier than an `else if` chain:
+
+```c
+switch (ch) {
+case 'a':
+  apples++;
+  break;
+case 'b':
+  bananas++;
+  break;
+case 'm':
+  mangoes++;
+  break;
+default:
+  printf("Don't know how to handle that fruit\n");
+}
+```
+
+- `case 'a':` means "if `ch == 'a'`, start here".
+- `default:` handles all other values.
+- **`break`** leaves the `switch`.
+
+> **Exam Trap: fall-through.** Without `break`, execution runs straight on into the next cases **without testing them**. If all the breaks are removed, typing `a a b m q` gives:
+
+| Typed | What runs | apples | bananas | mangoes |
+|---|---|---|---|---|
+| `a` | everything from case `'a'` down | 1 | 1 | 1 |
+| `a` | the same | 2 | 2 | 2 |
+| `b` | from case `'b'` down | 2 | 3 | 3 |
+| `m` | from case `'m'` down | 2 | 3 | 4 |
+
+The program reports 2 apples, 3 bananas and 4 mangoes, and prints "Don't know how to handle that fruit" each time, because `default` runs too.
+
+| | `if … else if` | `switch` |
+|---|---|---|
+| Conditions | Anything, including ranges and different variables | One whole-number or character value against constants |
+| Use | General | Many exact values of one variable |
+
+*(Added)* Inside a `switch`, `break` leaves only the `switch`, not a loop around it.
+
+### 4.8 Choosing a structure
+
+1. A known number of passes: `for`.
+2. A condition that depends on what happens: `while`.
+3. The body must run at least once: `do … while`.
+4. A choice between exact values of one variable: `switch`.
+5. Any other choice: `if`/`else`.
+
+The lecturer's rule throughout is **clarity before brevity**. The program may behave the same either way, but someone has to read it six months later.
+
+### Week 4 check
+
+1. Name the three structures of structured programming, with a C keyword for each. *(4.2)*
+2. What was wrong with `goto`? *(4.2)*
+3. What does this print if `x` is 5? `if (x > 10) printf("A"); printf("B");` *(4.4)*
+4. Why did the fruit counter report 32,000 mangoes? *(4.4)*
+5. When does `do … while` behave differently from `while`? *(4.5)*
+6. In what order do the parts of a `for` loop run? How many times does each run for N = 3? *(4.6)*
+7. Rewrite the powers-of-2 `while` loop as a `for` loop. *(4.6)*
+8. A `switch` has no `break` in `case 1`. What happens when the value is 1? *(4.7)*
 
 ---
