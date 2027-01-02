@@ -4,7 +4,7 @@ Newest first. Record finished pieces of work, not every commit.
 
 ## 2 January 2027
 
-- Added samples of the 47 note blocks, and a list of extra blocks that the other courses need: `design/note-blocks/`.
+- Added samples of 67 blocks for notes and pages to `design/note-blocks/`: 47 accepted by Varad, and 20 more that the other courses need, such as animation and sound. The same folder has the list of extra blocks and the lectures behind it.
 
 ## 1 January 2027
 

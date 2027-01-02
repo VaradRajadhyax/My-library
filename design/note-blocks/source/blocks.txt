@@ -520,3 +520,297 @@ Lecture: [6.2 Endianness, from 10:51](https://www.youtube.com/watch?v=ZWI4ha4JqT
 <p>Frequency is the number of cycles per second. Each strip shows 4 thousandths of a second.</p><div class="tones still"></div>
 @md
 ![Waves at 250, 1,000 and 4,000 Hz over 4 ms: 1, 4 and 16 cycles.](figures/w1-tones.svg)
+=== more | Needed in several courses
+@@ practice-problem | Practice problem | A question to try before reading on, then hints one at a time, then the full solution. From Corporate Finance 1.7. | new
+@web
+<div data-w="practice"><p>You own two bonds. Each pays 100, or nothing if it defaults. Each defaults with probability 10%, and the two are independent.</p><ol type="a"><li>How likely is it that neither defaults, exactly one does, or both do?</li><li>What is the expected value of the two together, and its standard deviation?</li></ol><p><b>Pause here and try it.</b></p><div class="hints" aria-live="polite"></div><div class="row"><button class="primary" data-hint>Show a hint</button><button data-sol aria-expanded="false">Show the solution</button></div><div class="worked sol" hidden>{{solution}}</div></div>
+@pdf
+<p>You own two bonds. Each pays 100, or nothing if it defaults. Each defaults with probability 10%, and the two are independent.</p><ol type="a"><li>How likely is it that neither defaults, exactly one does, or both do?</li><li>What is the expected value of the two together, and its standard deviation?</li></ol><p><b>Hint.</b> Independent means you can multiply. The three cases add up to 1.</p><p class="aside">Solution: see the answers at the end.</p>
+@ans
+{{solution}}
+@md
+> **Practice problem.** You own two bonds. Each pays 100, or nothing if it
+> defaults. Each defaults with probability 10%, independently.
+>
+> 1. How likely is it that neither, exactly one, or both default?
+> 2. What is the expected value of the two together, and its standard deviation?
+
+<details><summary>Hint</summary>
+
+Independent means you can multiply. The three cases add up to 1.
+
+</details>
+<details><summary>Solution</summary>
+
+Neither: 0.9 × 0.9 = 0.81. Both: 0.1 × 0.1 = 0.01. Exactly one: 0.18. ...
+
+</details>
+@note GitHub folds the hint and the solution. In the PDF, solutions move to the end.
+@@ notebook-cell | Notebook cell | Code together with the table and chart it produced. The red wine data is the example in Data Science and AI Lab W2_L3. | new
+@web
+<div class="nb"><div class="cellin"><span class="aside">In [1]</span>
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+wine = pd.read_csv("winequality-red.csv", sep=";")
+by_quality = wine.groupby("quality")["alcohol"].agg(["count", "mean"]).round(2)
+by_quality["mean"].plot.bar(xlabel="quality", ylabel="mean alcohol, %", rot=0)
+plt.show()
+by_quality
+```
+</div><div class="cellout"><span class="aside">Out [1]</span><div class="two"><img src="{{asset:cell.png}}" width="650" height="364" alt="Bar chart. Mean alcohol is about 10% for wines of quality 3 to 5, then rises to 12.1% at quality 8"><table class="num"><thead><tr><th>quality</th><th>count</th><th>mean</th></tr></thead><tbody><tr><td>3</td><td>10</td><td>9.96</td></tr><tr><td>4</td><td>53</td><td>10.27</td></tr><tr><td>5</td><td>681</td><td>9.90</td></tr><tr><td>6</td><td>638</td><td>10.63</td></tr><tr><td>7</td><td>199</td><td>11.47</td></tr><tr><td>8</td><td>18</td><td>12.09</td></tr></tbody></table></div></div></div><p class="aside">From a real run on the 1,599 red wines of the UCI Wine Quality data. The code is ours.</p>
+@md
+```python
+wine = pd.read_csv("winequality-red.csv", sep=";")
+by_quality = wine.groupby("quality")["alcohol"].agg(["count", "mean"]).round(2)
+...
+```
+
+Output:
+
+![Bar chart of mean alcohol for each quality. It rises from about 10% at quality
+3 to 5, to 12.1% at quality 8.](figures/w2-alcohol-by-quality.png)
+
+| quality | count | mean |
+|---|---|---|
+| 3 | 10 | 9.96 |
+| 4 | 53 | 10.27 |
+@@ tree | Tree | Moves, choices or parts that branch. Here, the minimax rule from AI Search 7.6. The numbers are ours. | new
+@web
+<div data-w="tree"></div>
+@pdf
+<figure>{{tree}}<figcaption>Min chooses the smallest value below it: 4, 2 and 3. Max then chooses the largest of those, so Max plays move A, worth 4.</figcaption></figure>
+@md
+```mermaid
+flowchart TD
+  M["Max: 4"] -- "move A" --> A["Min: 4"]
+  M -- "move B" --> B["Min: 2"]
+  M -- "move C" --> C["Min: 3"]
+  A --> a1((4)) & a2((9)) & a3((7))
+  B --> b1((2)) & b2((6)) & b3((5))
+  C --> c1((8)) & c2((3)) & c3((10))
+```
+@@ time-chart | Time chart | What happens when, as bars or signals on one time line. From Operating Systems (NPTEL 19) and Computer System Design 3.4. | new
+@web
+<div data-w="gantt"></div><figure class="after">{{signals}}<figcaption>The same block draws signals. The output of an AND gate is high only while A and B are both high.</figcaption></figure>
+@pdf
+<figure>{{gantt:1}}<figcaption>Average wait: (0 + 7 + 11 + 13) ÷ 4 = <b>7.75</b> cycles.</figcaption></figure><figure class="after">{{gantt:2}}<figcaption>The same four jobs with the long one last. Average wait: (0 + 4 + 6 + 11) ÷ 4 = <b>5.25</b> cycles.</figcaption></figure><figure class="after">{{signals}}<figcaption>The same block draws signals. The output of an AND gate is high only while A and B are both high.</figcaption></figure>
+@md
+![Jobs P1 (7 cycles), P2 (4), P3 (2) and P4 (5) run one after another. They wait
+0, 7, 11 and 13 cycles.](figures/w5-fcfs.svg)
+
+Average wait: (0 + 7 + 11 + 13) ÷ 4 = **7.75** cycles.
+@@ heat-map | Heat map or marked grid | A grid whose colours or outlines carry the meaning. From Data Science and AI Lab W2_L3 and Computer System Design 5.3. | new
+@web
+<div data-w="heat"></div><div data-w="kmap" class="after"></div>
+@pdf
+<figure>{{heat}}<figcaption>How strongly pairs of measurements move together in 1,599 red wines, from −1 to 1. Blue is positive and orange is negative.</figcaption></figure><figure class="after">{{kmap}}<figcaption>A Karnaugh map. Each outline is one group of 1s: <b>A</b> (solid), <b>B′D′</b> (dashed, the four corners) and <b>BC′D</b> (dotted). So F = A + B′D′ + BC′D.</figcaption></figure>
+@md
+| | fixed acidity | citric acid | pH | alcohol | quality |
+|---|---|---|---|---|---|
+| **fixed acidity** | 1.00 | 0.67 | −0.68 | −0.06 | 0.12 |
+| **citric acid** | 0.67 | 1.00 | −0.54 | 0.11 | 0.23 |
+
+![Karnaugh map of F with three groups: A, B′D′ at the four corners, and
+BC′D.](figures/w5-kmap.svg)
+@note A Markdown table keeps the numbers but loses the colours, so important grids also get a picture.
+@@ network-diagram | Network diagram with sizes | The layers of a model, and the size of the data after each one. AlexNet, from Deep Learning Practice L42. | new
+@web
+<div data-w="net"></div>
+@pdf
+<figure><div class="scroll">{{net}}</div><figcaption>AlexNet. Each bar’s height follows the picture’s width, and its thickness follows the number of channels. Stride 4 in the first layer gives (227 − 11) ÷ 4 + 1 = 55.</figcaption></figure>
+@md
+| Layer | What it does | Size after it |
+|---|---|---|
+| Input | | 227 × 227 × 3 |
+| Conv 1 | 96 filters, 11 × 11, stride 4 | 55 × 55 × 96 |
+| Pool | stride 2 | 27 × 27 × 96 |
+| Conv 2 | 256 filters, 5 × 5 | 27 × 27 × 256 |
+| ... | | |
+@@ algorithm-box | Algorithm box | The input, steps and output of a named algorithm, with why it stops. Gale–Shapley, from Game Theory W7_L3. | new
+@web
+<div class="algo"><h4>Gale–Shapley algorithm</h4><p><b>Input:</b> n men and n women, each with a ranking of the other group.<br><b>Output:</b> a stable matching.</p><ol><li>Every man without a place proposes to the next woman on his list.</li><li>Every woman keeps her favourite among the new proposals and the man already on her waiting list. She rejects the rest.</li><li>If anyone was rejected, go back to step 1.</li><li>Otherwise stop. Every man marries the woman whose list he is on.</li></ol><p><b>Why it stops:</b> no man proposes to the same woman twice, so there are at most n² proposals.</p></div>
+@md
+> **Algorithm: Gale–Shapley**
+>
+> **Input:** n men and n women, each with a ranking of the other group.
+> **Output:** a stable matching.
+>
+> 1. Every man without a place proposes to the next woman on his list.
+> 2. Every woman keeps her favourite so far and rejects the rest.
+> 3. If anyone was rejected, go back to step 1.
+> 4. Otherwise stop. Every man marries the woman whose list he is on.
+>
+> **Why it stops:** no man proposes to the same woman twice.
+@@ theorem | Theorem and proof | The claim, the proof in steps, and why it matters. The proof can be folded. From AI Search 5.6. | new
+@web
+<div class="thm"><p><b>Theorem (A* is admissible).</b> If h(n) never overestimates the distance to the goal, and every edge costs at least some ε &gt; 0, then A* finds a cheapest path whenever a path exists.</p><details><summary>Proof, by contradiction</summary>{{proof}}</details><p class="after"><b>Why it matters:</b> you can trust A*’s first answer, but only if h never overestimates.</p></div>
+@pdf
+<div class="thm"><p><b>Theorem (A* is admissible).</b> If h(n) never overestimates the distance to the goal, and every edge costs at least some ε &gt; 0, then A* finds a cheapest path whenever a path exists.</p><p><b>Proof, by contradiction.</b></p>{{proof}}<p><b>Why it matters:</b> you can trust A*’s first answer, but only if h never overestimates.</p></div>
+@md
+> **Theorem (A\* is admissible).** If $h(n)$ never overestimates the distance to
+> the goal, and every edge costs at least some $\varepsilon > 0$, then A\* finds
+> a cheapest path whenever a path exists.
+
+<details><summary>Proof, by contradiction</summary>
+
+1. Suppose A\* picks a goal $G'$ whose cost is more than the cheapest, $C^*$.
+2. At that moment, OPEN also holds a node $n'$ on a cheapest path.
+3. ...
+
+</details>
+@@ before-after | Before and after pictures | The same picture before and after a change, with a slider between them. From Computer Vision (NPTEL 06). | new
+@web
+<div data-w="ba"></div>
+@pdf
+<div class="three"><figure><img src="{{asset:noisy.png}}" width="360" height="225" alt="A drawing of a sailing boat covered in black and white specks"><figcaption>Salt and pepper noise</figcaption></figure><figure><img src="{{asset:gauss.png}}" width="360" height="225" alt="The same drawing, with the specks smeared into grey spots"><figcaption>After a 3 × 3 Gaussian filter: the specks are smeared</figcaption></figure><figure><img src="{{asset:median.png}}" width="360" height="225" alt="The same drawing, almost free of specks and still sharp"><figcaption>After a 3 × 3 median filter: almost all are gone</figcaption></figure></div>
+@md
+| Salt and pepper noise | 3 × 3 Gaussian | 3 × 3 median |
+|---|---|---|
+| ![Boat with specks](figures/noisy.png) | ![Specks smeared](figures/gauss.png) | ![Specks gone](figures/median.png) |
+@note The picture is drawn by our own code, and the two filters were really run on it. Lecture pictures can’t go in the public repository.
+@@ prompt-reply | Prompt and reply | What was typed to a language model and what came back, labelled as real or as the lecturer’s example. From Large Language Models L31. | new
+@web
+<div class="chat"><div class="you"><b>Prompt</b><p>I enjoyed watching the movie Transformers along with my … <i>(the rest of the story)</i></p><p><mark class="tag-t">TL;DR:</mark></p></div><div class="bot"><b>Reply</b><p>Watched the Transformers movie.</p></div></div><p><b>What to notice:</b> nobody trained the model to summarise. The words “TL;DR” alone tell it which task to do. This is a <b>zero-shot</b> prompt, because it gives no examples.</p><p class="aside">The lecturer’s example, not a saved reply from a model.</p>
+@md
+**Prompt**
+
+> I enjoyed watching the movie Transformers along with my … *(the rest of the story)*
+>
+> **TL;DR:**
+
+**Reply** *(the lecturer's example)*
+
+> Watched the Transformers movie.
+
+**What to notice:** the words "TL;DR" alone tell the model which task to do.
+@note Replies are saved text. The site never contacts an AI service.
+@@ case-study | Case study | A real event: what happened, what it teaches, and what is still uncertain. From Professional Growth W10_L3. | new
+@web
+<article class="case"><h4>The wolves of Yellowstone</h4><p><b>What happened.</b> Wolves were brought back to Yellowstone National Park. In the film the lecturer recommends, the wolves push the deer away from some places, plants grow back there, and even the rivers change course.</p><p><b>What it teaches.</b> Everything in a system is connected. To solve a problem, look for the part of the system that causes it, which may be far from where you see it.</p><p><b>What is uncertain.</b> Scientists still argue about the size of the effect. A 2025 paper found no evidence of a large, park-wide increase in willows, and says the response was smaller and differed from place to place (<a href="https://www.eurekalert.org/news-releases/1102790">summary</a>).</p><p><b>Think about it:</b> name one change in your own day that had an effect you did not expect.</p></article>
+@md
+#### Case study: the wolves of Yellowstone
+
+**What happened.** Wolves were brought back to the park. In the film the lecturer
+recommends, deer leave some places, plants grow back, and rivers change course.
+
+**What it teaches.** Everything in a system is connected.
+
+**What is uncertain.** Scientists still argue about the size of the effect
+([2025 paper](https://www.eurekalert.org/news-releases/1102790)).
+@@ animation | Animation with a Play button | A process you can play, pause, slow down or step through. Dijkstra’s algorithm, from Computer Networks 31. | new
+@web
+<div data-w="dijkstra"></div><p class="aside after"><b>Differs from the lecture.</b> The lecture’s run ends with 9 for node 3 and 10 for node 5, because it does not use the link from 4 back to 3. If every link works both ways, 8 and 9 are right.</p>
+@pdf
+<figure>{{graph}}<figcaption>The network. We look for the shortest distance from node 0 to every other node.</figcaption></figure><div class="scroll"><table class="num"><thead><tr><th>Visit</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody>{{dijkstrarows}}</tbody></table></div><p class="aside">Bold: changed in this step. The lecture’s run ends with 9 for node 3 and 10 for node 5, because it does not use the link from 4 back to 3. If every link works both ways, 8 and 9 are right.</p>
+@md
+<!-- visual: Dijkstra from node 0 on the six-node network, with Play and speed -->
+
+| Visit | 0 | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|---|
+| start | 0 | ∞ | ∞ | ∞ | ∞ | ∞ |
+| 0 | 0 | **2** | **4** | ∞ | ∞ | ∞ |
+| 1 | 0 | 2 | **3** | **9** | ∞ | ∞ |
+| ... | | | | | | |
+@note The Step-by-step diagram block has the Play button now too. Nothing moves until the reader presses Play.
+=== more | Important in one or two courses
+@@ game-table | Game table | Two players, their choices and what each one gets. From Game Theory W2_L3a. | new
+@web
+<div data-w="game"></div>
+@pdf
+{{game}}<p>The best response to each choice is underlined. Both numbers are underlined only at <b>(Up, Left)</b>, so that is the Nash equilibrium. Both players would be better off at (Down, Right), with 6 each, as in the prisoner’s dilemma.</p>
+@md
+| | Left | Right |
+|---|---|---|
+| **Up** | <u>4</u>, <u>4</u> | <u>8</u>, 2 |
+| **Down** | 2, <u>8</u> | 6, 6 |
+
+Player 1 chooses the row and gets the first number. Underlined: best responses.
+@@ message-exchange | Message exchange | Messages between two sides, in the order they are sent. From Computer Networks (NPTEL 20). | new
+@web
+<figure>{{handshake}}<figcaption>How a TCP connection opens. Each side sends its own starting number, and the other confirms it by asking for the next one.</figcaption></figure>
+@md
+```mermaid
+sequenceDiagram
+  participant A as Host A
+  participant B as Host B
+  A->>B: SYN, seq = x
+  B->>A: SYN + ACK, seq = y, ack = x + 1
+  A->>B: ACK, seq = x + 1, ack = y + 1
+```
+@@ marked-text | Marked-up text | A sentence with its words labelled, coloured or split. From NLP W3_L3. | new
+@web
+<p class="marked"><mark class="tag-p">Marie Curie<small>person</small></mark> was born in <mark class="tag-l">Warsaw, Poland<small>location</small></mark> and later studied at <mark class="tag-o">Sorbonne University<small>organisation</small></mark>.</p><p>Named entity recognition finds these spans and gives each one a type. A translator should keep such names instead of translating them.</p>
+@md
+> **[Marie Curie]** *person* was born in **[Warsaw, Poland]** *location* and later
+> studied at **[Sorbonne University]** *organisation*.
+@note The labels are always printed as words, so the meaning never depends on colour.
+@@ live-circuit | Circuit you can switch | Change the inputs and watch the wires and outputs change. The half adder, from Computer System Design 6.1. | new
+@web
+<div data-w="circuit"></div>
+@pdf
+<div class="two"><figure>{{adder}}</figure><table class="num"><thead><tr><th>A</th><th>B</th><th>Sum</th><th>Carry</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td><td>1</td></tr></tbody></table></div><p class="after">The web page lets you switch A and B.</p>
+@md
+![Half adder: A and B feed an XOR gate that gives the sum, and an AND gate that
+gives the carry.](figures/w4-half-adder.svg)
+
+| A | B | Sum | Carry |
+|---|---|---|---|
+| 0 | 0 | 0 | 0 |
+| 0 | 1 | 1 | 0 |
+| 1 | 0 | 1 | 0 |
+| 1 | 1 | 0 | 1 |
+
+<!-- visual: half adder with switches for A and B -->
+@@ listen-look | Listen and look | A recording you play while a marker moves over its picture. Three vowels, for Speech Technology W1_L6. | new
+@web
+<div data-w="listen"></div>
+@pdf
+<figure>{{sound}}<figcaption>Three vowels made by a computer. Top: the sound wave. Bottom: its spectrogram, where darker means more energy. The dark bands are the mouth’s resonances, and they sit at different heights in each vowel. Play it on the web page.</figcaption></figure>
+@md
+![Waveform and spectrogram of "ah", "ee" and "oo". The dark bands sit at
+different heights in each vowel.](figures/w1-vowels.png)
+
+[Listen on the web page](https://example.com) · 2 seconds
+@note The sound is made by our own code, because lecture recordings can’t be reused. Real speech needs your own recordings or ones with a free licence.
+@@ screen-steps | Screen walk-through | Numbered steps in a tool, beside a simple drawing of its screen. From Big Data W4_L6. | new
+@web
+<div class="two steps2"><ol><li>In the Google Cloud console, search for <b>Dataproc</b>.</li><li>Open <b>Clusters</b> and choose <b>Create cluster</b>, then the <b>Compute Engine</b> option.</li><li>Keep the <b>standard</b> cluster type, with at least two workers.</li><li>Under optional components, turn on <b>Jupyter Notebook</b>.</li><li>Under Customize cluster, turn off <b>Internal IP only</b>.</li><li>Choose <b>Create</b>. It usually takes one to two minutes.</li></ol><figure>{{screen}}</figure></div><p class="aside">A simplified drawing, not a screenshot. The numbers match the steps. Google changes its screens often, so names may differ. <b>It costs money while it runs</b>, so delete the cluster when you finish.</p>
+@md
+1. In the Google Cloud console, search for **Dataproc**.
+2. Open **Clusters**, choose **Create cluster**, then **Compute Engine**.
+3. Keep the **standard** cluster type, with at least two workers.
+4. Under optional components, turn on **Jupyter Notebook**.
+5. Under Customize cluster, turn off **Internal IP only**.
+6. Choose **Create**. It usually takes one to two minutes.
+
+![Simplified drawing of the form, numbered like the steps.](figures/w4-dataproc.svg)
+@@ code-change | Code change | Old and new code with the changed line marked. From Software Testing W9_L2. | new
+@web
+<div class="diff" tabindex="0" role="region" aria-label="Code change"><pre><code><span>  static int min(int A, int B) {</span><span class="del">-   int minVal = A;</span><span class="add">+   int minVal = B;</span><span>    if (B &lt; A) minVal = B;</span><span>    return minVal;</span><span>  }</span></code></pre></div><p><b>−</b> is the original line and <b>+</b> is the one that replaces it. This one small change makes a <b>mutant</b>.</p><div class="scroll"><table class="num"><thead><tr><th>Test</th><th>Original</th><th>Mutant</th><th></th></tr></thead><tbody><tr><td>A = 5, B = 8</td><td>5</td><td>8</td><td>Different, so the test <b>kills</b> the mutant</td></tr><tr><td>A = 8, B = 5</td><td>5</td><td>5</td><td>Same, so the mutant survives</td></tr></tbody></table></div><p class="aside">Both versions were run. The second test is ours.</p>
+@md
+```diff
+  static int min(int A, int B) {
+-   int minVal = A;
++   int minVal = B;
+    if (B < A) minVal = B;
+    return minVal;
+  }
+```
+@@ reflection | Reflection or activity | A question about yourself, or something to do away from the screen. From Professional Growth W8_L1. | new
+@web
+<div class="reflect" data-w="reflect"><h4>What is creativity to you?</h4><p>Take a sheet of paper. Draw your name, without writing it. Then write your own definition of creativity below.</p><label for="my-note">My definition</label><textarea id="my-note" rows="4"></textarea><p class="aside" aria-live="polite">Saved only in this browser. Nobody else can see it.</p><details><summary>Compare with the lecturer’s definition</summary><p>Bringing into existence something that did not exist before. It does not have to be “out of the box”.</p></details></div>
+@pdf
+<div class="reflect"><h4>What is creativity to you?</h4><p>Draw your name in the box, without writing it. Then write your own definition of creativity.</p><div class="box"></div><p class="write"></p><p class="write"></p><p class="write"></p></div>
+@ans
+The lecturer’s definition: bringing into existence something that did not exist before. It does not have to be “out of the box”.
+@md
+> **Try it.** Draw your name, without writing it. Then write your own definition
+> of creativity.
+
+<details><summary>Compare with the lecturer's definition</summary>
+
+Bringing into existence something that did not exist before.
+
+</details>
