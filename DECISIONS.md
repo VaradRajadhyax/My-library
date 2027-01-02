@@ -36,6 +36,7 @@ Every decision about the project, with the reason. Add new ones at the bottom of
 | 26 | 1 Jan 2027 | The site may have ads or paid parts later | Varad | Vercel's free plan is for non-commercial use, so this would need a paid plan or another host | Active |
 | 27 | 1 Jan 2027 | Build a static site with the technologies in `docs/architecture.md` | Varad | Suggested by Claude and approved by Varad. No server or database to run, and easy to move | Active |
 | 28 | 1 Jan 2027 | Keep everything needed to continue without Claude in this folder | Varad | He may lose access to Claude Pro and the coordinator project | Active |
+| 31 | 2 Jan 2027 | Use the 67 blocks in `design/note-blocks/` for notes and web pages | Varad | They cover what the lectures of all 20 courses need. Random experiments and running code on the page can wait | Active |
 
 ## Open
 

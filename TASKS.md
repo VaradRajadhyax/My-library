@@ -85,8 +85,8 @@ Answers needed before these four can start:
 - [x] Agree what the site shows (`docs/website.md`)
 - [x] **Owner:** approve the architecture (`docs/architecture.md`)
 - [x] List the blocks that notes and pages can use, and make a sample of each (`design/note-blocks/`)
-- [ ] **Owner:** choose which of the 20 extra blocks to keep
-- [ ] Add the chosen blocks to `docs/notes-guide.md`, with the owner's approval, and agree file formats for the interactive ones
+- [x] **Owner:** choose which of the 20 extra blocks to keep (all of them)
+- [ ] Add the 67 blocks to `docs/notes-guide.md`, with the owner's approval, and agree file formats for the interactive ones
 - [ ] Add a feedback form, for suggestions on how the content is presented (the owner's idea, for later)
 - [ ] Propose the design
 - [ ] **Owner:** approve the design and the name

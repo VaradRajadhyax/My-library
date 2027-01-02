@@ -1,6 +1,6 @@
 # Note blocks
 
-Samples of the blocks that the notes and course pages can use, such as code, formulas, callouts, flashcards, quizzes and animations. There are 67: the 47 blocks accepted on 2 January 2027, and 20 more that the other courses need. The plain look is only for these samples. Each course gets its own theme later.
+Samples of the blocks that the notes and course pages can use, such as code, formulas, callouts, flashcards, quizzes and animations. There are 67, all approved on 2 January 2027: 47 for any course, and 20 more that the other courses need. The plain look is only for these samples. Each course gets its own theme later.
 
 | File | What it is |
 | --- | --- |
@@ -14,7 +14,7 @@ Samples of the blocks that the notes and course pages can use, such as code, for
 - `blocks.txt`: the words of every block, in its web page, PDF and Markdown form
 - `page.css` and `page.js`: the look, and the interactive blocks
 - `figures.js`: the drawings that appear both in print and in the interactive blocks
-- `assets/`: the pictures and the sound. `cell.py` made the bar chart. `make.py` made the rest. If `make.py` is missing, it still has to be added by hand. The page builds without it
+- `assets/`: the pictures and the sound. `cell.py` made the bar chart. `make.py` made the rest
 - `build.mjs`: joins them into the page
 - `hot.html`: only for the copy on claude.ai. The page here does not use it
 
