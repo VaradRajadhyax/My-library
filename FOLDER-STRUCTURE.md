@@ -20,6 +20,7 @@ My library/
 │   ├── prompts.md          ready-made messages for any AI assistant
 │   └── coordinator-setup.md   settings for the Claude coordinator project
 ├── courses/<slug>/         one folder per course
+├── design/note-blocks/    samples of every block the notes and pages can use
 ├── site/                   the website's code (not created yet)
 └── transcripts/<slug>/     lecture transcripts, on this computer only
 ```

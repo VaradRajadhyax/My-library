@@ -2,6 +2,10 @@
 
 Newest first. Record finished pieces of work, not every commit.
 
+## 2 January 2027
+
+- Added samples of 67 blocks for notes and pages to `design/note-blocks/`: 47 for any course, and 20 more that the other courses need, such as animation and sound. Varad approved them all. `docs/notes-guide.md` now says when to use them. The same folder has the list of extra blocks and the lectures behind it.
+
 ## 1 January 2027
 
 - Wrote the C Programming notes from all 60 lectures and checked them against the transcripts, not yet approved, with a list of corrections, a code checker and the way to read lectures in `courses/c-programming/`.

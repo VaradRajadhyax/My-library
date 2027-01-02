@@ -54,6 +54,14 @@ Within a week:
 - If the lecturer is wrong or out of date, give the lecture's version and the correct one, with a source. The exam may use the lecture's version.
 - If another course covers a topic in more depth, link to it, but still explain it fully here.
 
+**Choose from the approved blocks.** `design/note-blocks/note-block-samples.html` shows all 67, each as a web page, in the PDF and as Markdown. Copy the Markdown form from there. Use a block only where it explains something better than plain text. No lecture needs them all.
+
+- **In the notes, for every course:** explanation, what this builds on, definition, analogy, code, output, line-by-line explanation, mistake and fix, formula, derivation, worked example, comparison table, procedure, trace table, flowchart, graph, timeline, redrawn figure, memory drawing, circuit drawing, the six callouts, week check, lecture summary, key terms, formula or command sheet.
+- **In the notes, where the subject needs them:** practice problem, notebook cell, tree, time chart, heat map or marked grid, network diagram with sizes, algorithm box, theorem and proof, before and after pictures, prompt and reply, case study, game table, message exchange, marked-up text, screen walk-through, code change, reflection or activity. `design/note-blocks/extra-blocks.md` says which courses need which.
+- **Made at the web page stage:** flashcards, quizzes and other self-tests, step-by-step diagrams and animations, graphs with sliders, code tracers, calculators, circuits you can switch, listen and look, sound clips and reading help. In the notes, write the still version and leave a `visual:` comment.
+
+Pictures and sounds must be made by us or have a free licence. Label a model's reply as real or as the lecturer's example. Say when a number is ours and not the lecturer's.
+
 **Use your own words.** Do not paste stretches of transcript or copy slides. Credit the instructor and link each lecture.
 
 **Leave hints for the web page stage.** Quizzes, flashcards, adjustable graphs and step-by-step diagrams are made later. Where one would help, leave a comment that says what it should show:
