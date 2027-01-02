@@ -2,6 +2,10 @@
 
 Newest first. Record finished pieces of work, not every commit.
 
+## 2 January 2027
+
+- Added samples of the 47 note blocks, and a list of extra blocks that the other courses need: `design/note-blocks/`.
+
 ## 1 January 2027
 
 - Added everything needed to continue without Claude: `START-HERE.md`, `DECISIONS.md`, `AGENTS.md`, `FOLDER-STRUCTURE.md`, this file, `docs/architecture.md` and `docs/prompts.md`.
