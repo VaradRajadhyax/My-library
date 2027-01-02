@@ -84,6 +84,11 @@ Answers needed before these four can start:
 
 - [x] Agree what the site shows (`docs/website.md`)
 - [x] **Owner:** approve the architecture (`docs/architecture.md`)
+- [x] List the blocks that notes and pages can use, and make a sample of each (`design/note-blocks/`)
+- [x] **Owner:** choose which of the 20 extra blocks to keep (all of them)
+- [x] Add the 67 blocks to `docs/notes-guide.md`
+- [ ] Before the first course page: agree file formats for the interactive blocks, and a folder for picture files
+- [ ] Add a feedback form, for suggestions on how the content is presented (the owner's idea, for later)
 - [ ] Propose the design
 - [ ] **Owner:** approve the design and the name
 - [ ] Set up the site in `site/`

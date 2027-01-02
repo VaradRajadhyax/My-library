@@ -1,0 +1,816 @@
+=== shared | Theory
+@@ explanation | Plain explanation | The main text of every lecture: why it matters, how it works, where it fails. | used
+@web
+<p>An <code>int</code> takes four bytes, and each byte has its own address. Nothing in the hardware forces one order for storing them, so two orders grew up side by side. The same four bytes mean different numbers in the two systems, which is why both sides of a network connection must agree on one.</p>
+@md
+An `int` takes four bytes, and each byte has its own address. Nothing in the
+hardware forces one order for storing them, so two orders grew up side by side.
+The same four bytes mean different numbers in the two systems, which is why both
+sides of a network connection must agree on one.
+@@ builds-on | What this builds on | One line at the top of a lecture, so that each page makes sense on its own. | used
+@web
+<p class="builds">This builds on the binary numbers of <a href="#procedure">2.1 Number Representation</a>, and adds values below zero.</p>
+@pdf
+<p class="builds">This builds on the binary numbers of <u>2.1 Number Representation</u> (page 14), and adds values below zero.</p>
+<p class="aside">The page number is only an example.</p>
+@md
+This builds on the binary numbers of [2.1](#21-number-representation-in-a-computer),
+and adds values below zero.
+@@ definition | Definition | A term the exam may ask you to define. One or two sentences, set apart from the text. | new
+@web
+<dl class="def"><dt>Pass by value</dt><dd>A function receives <b>copies</b> of its arguments. Changing a copy does not change the caller’s variable.</dd></dl>
+@md
+> **Definition: pass by value.** A function receives **copies** of its arguments.
+> Changing a copy does not change the caller's variable.
+@@ analogy | Real-life analogy | An everyday comparison, always with the point where it stops being true. | used
+@web
+<div class="analogy"><p><b>Like a shop’s bag counter.</b> You hand over your bag and get a token. The same token always gets the same bag back. In memory, the token is the <em>address</em> and the bag is the <em>value</em>.</p><p><b>Where it fails:</b> a bag can be any size. Every place in memory holds the same fixed number of bits.</p></div>
+@md
+**Like a shop's bag counter.** You hand over your bag and get a token. The same
+token always gets the same bag back. In memory, the token is the *address* and
+the bag is the *value*.
+
+**Where it fails:** a bag can be any size. Every place in memory holds the same
+fixed number of bits.
+=== shared | Code
+@@ code | Code block | A complete program that runs, coloured by its parts. | used
+@web
+```c
+#include <stdio.h>
+
+int main(void) {
+  int M[4] = {3, 8, 2, 5};
+  int sum = 0;
+  for (int i = 0; i < 4; i++) {
+    sum = sum + M[i];
+  }
+  printf("Sum = %d\n", sum);
+  return 0;
+}
+```
+@md
+```c
+#include <stdio.h>
+
+int main(void) {
+  int M[4] = {3, 8, 2, 5};
+  int sum = 0;
+  for (int i = 0; i < 4; i++) {
+    sum = sum + M[i];
+  }
+  printf("Sum = %d\n", sum);
+  return 0;
+}
+```
+@@ output | Output | What the program above really prints. Every output is from a real run. | used
+@web
+<div class="out"><span>Output</span><pre>Sum = 18</pre></div>
+@md
+Output:
+
+```text
+Sum = 18
+```
+@@ line-by-line | Line-by-line explanation | New syntax, or a program where each line does something worth knowing. | used
+@web
+<div class="lines">
+<div><code>int a = 0x12345678;</code><p>Four bytes that are easy to recognise: 12, 34, 56 and 78.</p></div>
+<div><code>char *c = (char *)(&amp;a);</code><p>Takes the address of <code>a</code>, and treats it as the address of single characters.</p></div>
+<div><code>for (int i = 0; i &lt; 4; i++)</code><p>Visits the four bytes in order of address.</p></div>
+<div><code>printf("%02X\n", c[i]);</code><p>Prints one byte in hex, always with two digits. The first is 78, so this machine is little endian.</p></div>
+</div>
+@md
+| Line | What it does |
+|---|---|
+| `int a = 0x12345678;` | Four bytes that are easy to recognise: 12, 34, 56 and 78 |
+| `char *c = (char *)(&a);` | Takes the address of `a`, and treats it as the address of single characters |
+| `for (int i = 0; i < 4; i++)` | Visits the four bytes in order of address |
+| `printf("%02X\n", c[i]);` | Prints one byte in hex. The first is 78, so this machine is little endian |
+@@ mistake-fix | Common mistake next to its fix | An error that compiles and looks right. | used
+@web
+<div class="pair"><div class="bad"><h4>Mistake</h4>
+```c
+if (a < 2)
+  printf("First\n");
+  printf("Second\n");
+```
+<p>With <code>a = 3</code> it still prints <b>Second</b>. Without braces, <code>if</code> controls one statement only.</p></div><div class="good"><h4>Fix</h4>
+```c
+if (a < 2) {
+  printf("First\n");
+  printf("Second\n");
+}
+```
+<p>With <code>a = 3</code> it prints nothing, as intended.</p></div></div>
+@md
+**Mistake**
+
+```c
+if (a < 2)
+  printf("First\n");
+  printf("Second\n");   /* NOT part of the if */
+```
+
+With `a = 3` it still prints `Second`. Without braces, `if` controls one
+statement only.
+
+**Fix**
+
+```c
+if (a < 2) {
+  printf("First\n");
+  printf("Second\n");
+}
+```
+=== shared | Maths
+@@ formula | Formula with its symbols | Any formula. Every symbol is defined beside it. | used
+@web
+<div class="formula">$$x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$$<table><tr><td>$x$</td><td>a root of $ax^2 + bx + c = 0$</td></tr><tr><td>$a, b, c$</td><td>the coefficients, with $a \neq 0$</td></tr><tr><td>$b^2 - 4ac$</td><td>the discriminant. If it is negative, there is no real root</td></tr></table></div>
+@md
+$$x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$$
+
+| Symbol | Meaning |
+|---|---|
+| $x$ | A root of $ax^2 + bx + c = 0$ |
+| $a, b, c$ | The coefficients, with $a \neq 0$ |
+| $b^2 - 4ac$ | The discriminant. If it is negative, there is no real root |
+@@ derivation | Derivation in steps | Where a formula comes from, one change per line, each with its reason. From Game Theory W2_L3c. | new
+@web
+<p>Two firms choose how much to produce. The price is $a - b(q_1 + q_2)$, and each unit costs firm 1 $c_1$. How much should firm 1 produce if firm 2 produces $q_2$?</p>
+<ol class="derive">
+<li><div>$$\pi_1 = \big(a - c_1 - b(q_1 + q_2)\big)\,q_1$$</div><p>Profit is the margin on one unit times the units sold.</p></li>
+<li><div>$$\frac{d\pi_1}{dq_1} = a - c_1 - b(q_1 + q_2) - b\,q_1$$</div><p>Differentiate with the product rule.</p></li>
+<li><div>$$a - c_1 - b\,q_2 - 2b\,q_1 = 0$$</div><p>At the maximum, the slope is zero.</p></li>
+<li><div>$$q_1 = \frac{a - c_1}{2b} - \frac{q_2}{2}$$</div><p>Solve for $q_1$. This is firm 1’s best response. If it comes out negative, firm 1 produces 0.</p></li></ol>
+@md
+1. Profit is the margin on one unit times the units sold:
+
+   $$\pi_1 = \big(a - c_1 - b(q_1 + q_2)\big)\,q_1$$
+
+2. Differentiate with the product rule:
+
+   $$\frac{d\pi_1}{dq_1} = a - c_1 - b(q_1 + q_2) - b\,q_1$$
+
+3. At the maximum, the slope is zero:
+
+   $$a - c_1 - b\,q_2 - 2b\,q_1 = 0$$
+
+4. Solve for $q_1$. If it comes out negative, firm 1 produces 0:
+
+   $$q_1 = \frac{a - c_1}{2b} - \frac{q_2}{2}$$
+@@ worked-example | Worked example with numbers | After a method or formula. The lecturer’s own example where there is one. | used
+@web
+<div class="worked"><p><b>Store −17 in 8 bits, using two’s complement.</b></p><ol><li>Write +17 in binary: <code>0001 0001</code></li><li>Invert every bit: <code>1110 1110</code></li><li>Add 1: <code>1110 1111</code></li></ol><p><b>Check:</b> $2^8 - 17 = 239$, and 239 in binary is <code>1110 1111</code>.</p></div>
+@md
+**Worked example: store −17 in 8 bits, using two's complement.**
+
+1. Write +17 in binary: `0001 0001`
+2. Invert every bit: `1110 1110`
+3. Add 1: `1110 1111`
+
+**Check:** $2^8 - 17 = 239$, and 239 in binary is `1110 1111`.
+=== shared | Structure
+@@ comparison | Comparison table | Two or more things judged on the same points. | used
+@web
+<div class="scroll"><table><thead><tr><th></th><th>Signed magnitude</th><th>Two’s complement</th></tr></thead><tbody><tr><th>8-bit range</th><td>−127 to +127</td><td>−128 to +127</td></tr><tr><th>Zeros</th><td>Two</td><td>One</td></tr><tr><th>Subtraction</th><td>Needs its own circuit</td><td>Add the complement</td></tr></tbody></table></div>
+@md
+| | Signed magnitude | Two's complement |
+|---|---|---|
+| 8-bit range | −127 to +127 | −128 to +127 |
+| Zeros | Two | One |
+| Subtraction | Needs its own circuit | Add the complement |
+@@ procedure | Numbered procedure | Steps that must happen in order. | used
+@web
+<p><b>To convert a decimal number to binary:</b></p><ol><li>Find the largest power of 2 that is not greater than the number. Write 1 in that place.</li><li>Subtract it.</li><li>Move to the next lower power. If it fits in the remainder, write 1 and subtract. If not, write 0.</li><li>Repeat down to $2^0$.</li></ol>
+@md
+**To convert a decimal number to binary:**
+
+1. Find the largest power of 2 that is not greater than the number.
+   Write 1 in that place.
+2. Subtract it.
+3. Move to the next lower power. If it fits in the remainder, write 1 and
+   subtract. If not, write 0.
+4. Repeat down to $2^0$.
+@@ trace-table | Trace table | How values change as a program runs, one row per step. It is also the print version of the code tracer. | used
+@web
+<p>The sum program from <a href="#code">Code block</a>, with <code>M = {3, 8, 2, 5}</code>:</p>
+<div class="scroll"><table class="num"><thead><tr><th>Pass</th><th>i</th><th>M[i]</th><th>sum after</th><th>Next test</th></tr></thead><tbody><tr><td>1</td><td>0</td><td>3</td><td>3</td><td>1 &lt; 4, yes</td></tr><tr><td>2</td><td>1</td><td>8</td><td>11</td><td>2 &lt; 4, yes</td></tr><tr><td>3</td><td>2</td><td>2</td><td>13</td><td>3 &lt; 4, yes</td></tr><tr><td>4</td><td>3</td><td>5</td><td><b>18</b></td><td>4 &lt; 4, <b>no</b></td></tr></tbody></table></div>
+@md
+| Pass | i | M[i] | sum after | Next test |
+|---|---|---|---|---|
+| 1 | 0 | 3 | 3 | 1 < 4, yes |
+| 2 | 1 | 8 | 11 | 2 < 4, yes |
+| 3 | 2 | 2 | 13 | 3 < 4, yes |
+| 4 | 3 | 5 | **18** | 4 < 4, **no** |
+=== shared | Visuals
+@@ flowchart | Flowchart or diagram | The order of decisions, or how parts connect. Written as text in the notes, and drawn when the page is built. | used
+@web
+<figure><svg viewBox="0 0 600 330" role="img" aria-label="Flowchart of the sum program: set up, test i less than 4, add and repeat while yes, print when no"><defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="130" y="8" width="100" height="36" rx="18"/><rect x="100" y="76" width="160" height="40"/><path d="M180 148L270 198L180 248L90 198Z"/><rect x="380" y="176" width="190" height="44"/><path d="M116 284H276L260 322H100Z"/><rect x="380" y="285" width="100" height="36" rx="18"/><g marker-end="url(#ar)"><path d="M180 44V74"/><path d="M180 116V146"/><path d="M270 198H378"/><path d="M475 176V132H182"/><path d="M180 248V282"/><path d="M268 303H378"/></g></g><g fill="currentColor" font-size="14" text-anchor="middle"><text x="180" y="31">Start</text><text x="180" y="101">sum = 0, i = 0</text><text x="180" y="203">i &lt; 4 ?</text><text x="475" y="203">sum += M[i], i++</text><text x="186" y="308">Print sum</text><text x="430" y="308">Stop</text><text x="318" y="190">yes</text><text x="198" y="268">no</text></g></svg><figcaption>The sum program. The test comes first, so the body can run zero times.</figcaption></figure>
+@md
+```mermaid
+flowchart TD
+  S([Start]) --> A["sum = 0, i = 0"]
+  A --> T{"i < 4 ?"}
+  T -- yes --> B["sum += M[i], i++"]
+  B --> T
+  T -- no --> P[/Print sum/]
+  P --> E([Stop])
+```
+@note GitHub draws this text as a flowchart. Many plain Markdown readers show only the text.
+@@ graph | Graph | How one quantity depends on another. From Game Theory W2_L3b. | new
+@web
+<figure><div class="chart" data-chart="share"></div><figcaption>Two ice cream carts on a 1 km beach, and cart B stands at 0.7. Cart A does best right beside B, on the larger side: at 0.6 it gets 65% of the customers.</figcaption></figure>
+@md
+![Cart A's share of customers at each stall when cart B is at 0.7. The highest
+point is 65%, at stall 0.6.](figures/w2-beach-share.svg)
+
+*Cart A does best right beside B, on the larger side.*
+@note The figure is a picture file kept beside the notes. Where those files go is not settled yet.
+@@ timeline | Timeline | History, or the order in which things appeared. | new
+@web
+<ol class="time"><li><b>1958–60</b><span>ALGOL, the family C belongs to</span></li><li><b>1966</b><span>Böhm and Jacopini: three structures are enough for any computation</span></li><li><b>1968</b><span>Dijkstra’s letter against <code>goto</code></span></li><li><b>1969</b><span>Thompson begins Unix on a PDP-7</span></li><li><b>1971–73</b><span>C takes shape, mainly on the PDP-11</span></li><li><b>1976</b><span>Wirth’s <i>Algorithms + Data Structures = Programs</i></span></li></ol>
+@md
+| Year | Event |
+|---|---|
+| 1958–60 | ALGOL, the family C belongs to |
+| 1966 | Böhm and Jacopini: three structures are enough for any computation |
+| 1968 | Dijkstra's letter against `goto` |
+| 1969 | Thompson begins Unix on a PDP-7 |
+| 1971–73 | C takes shape, mainly on the PDP-11 |
+| 1976 | Wirth's *Algorithms + Data Structures = Programs* |
+@@ redrawn-figure | Redrawn figure | A figure from a slide or the board, drawn again, because lecture screenshots can’t go in the public repository. From 6.2. | new
+@web
+<figure>{{endian}}<figcaption>The number 0x12345678 in memory. Big endian puts the most significant byte, 12, at the lowest address. Little endian puts it at the highest.</figcaption></figure>
+@md
+![The bytes of 0x12345678 at addresses 0 to 3. Big endian: 12 34 56 78.
+Little endian: 78 56 34 12.](figures/w6-endianness.svg)
+@@ memory-drawing | Memory drawing | Where values sit in memory. Here, the gaps inside a structure from 8.2. | new
+@web
+<figure>{{struct}}<figcaption>The same five fields in two orders. Each square is one byte, and hatched squares are gaps. The first order takes 24 bytes and the second takes 32.</figcaption></figure>
+@md
+![Byte layout of two structures with the same five fields. The first order takes
+24 bytes, the second 32.](figures/w8-struct-gaps.svg)
+@@ circuit-drawing | Circuit drawing | Gates and wires, for Computer System Design. From its lecture 4.2. | new
+@web
+<figure><svg viewBox="0 0 460 190" role="img" aria-label="Half adder: inputs A and B go to an XOR gate giving the sum, and to an AND gate giving the carry" style="max-width:460px"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M40 40H206M40 70H206M110 40V120H200M80 70V150H200M290 55H370M280 135H370"/><path d="M200 25Q225 55 200 85Q255 85 290 55Q255 25 200 25Z"/><path d="M191 25Q216 55 191 85"/><path d="M200 105H245A30 30 0 0 1 245 165H200Z"/></g><g fill="currentColor"><circle cx="110" cy="40" r="3.5"/><circle cx="80" cy="70" r="3.5"/></g><g fill="currentColor" font-size="14"><text x="20" y="45">A</text><text x="20" y="75">B</text><text x="378" y="60">Sum</text><text x="378" y="140">Carry</text><text x="226" y="60">XOR</text><text x="216" y="140">AND</text></g></svg><figcaption>A half adder adds two bits. The sum is 1 when exactly one input is 1. The carry is 1 only when both are.</figcaption></figure>
+@md
+![Half adder: A and B feed an XOR gate that gives the sum, and an AND gate that
+gives the carry.](figures/w4-half-adder.svg)
+=== shared | Callouts
+@@ exam-trap | Exam Trap | A point that is easy to mix up. | used
+@web
+<aside class="call trap"><b>Exam Trap</b><p>Endianness is about the order of <strong>bytes</strong>. The bits inside a byte are not reversed: <code>0x12</code> stays <code>0x12</code>.</p></aside>
+@md
+> **Exam Trap:** Endianness is about the order of **bytes**. The bits inside a
+> byte are not reversed: `0x12` stays `0x12`.
+@@ key-insight | Key Insight | The idea to remember when the details are gone. | used
+@web
+<aside class="call insight"><b>Key Insight</b><p>A pointer only says <em>where</em>. What is there is a set of bits, and the pointer’s <strong>type</strong> decides how they are read.</p></aside>
+@md
+> **Key Insight:** A pointer only says *where*. What is there is a set of bits,
+> and the pointer's **type** decides how they are read.
+@@ critical-distinction | Critical Distinction | Two ideas that look alike, and the difference between them. | used
+@web
+<aside class="call distinct"><b>Critical Distinction</b><p><code>while</code> may run <strong>zero</strong> times. <code>do … while</code> always runs <strong>at least once</strong>.</p></aside>
+@md
+> **Critical Distinction:** `while` may run **zero** times. `do … while` always
+> runs **at least once**.
+@@ correction | Correction | The lecture is wrong or out of date. Both versions are given, because the exam may use the lecture’s. | used
+@web
+<aside class="call correct"><b>Correction</b><p>The lecture explains <code>20.0 / 5 * 5 = 20</code> by saying that division comes before multiplication. In C the two have the <strong>same</strong> precedence and run from left to right. The division comes first only because it stands further left.</p></aside>
+@md
+> **Correction:** The lecture explains `20.0 / 5 * 5 = 20` by saying that division
+> comes before multiplication. In C the two have the **same** precedence and run
+> from left to right.
+@@ note-callout | Note | Useful detail that would interrupt the main text. | used
+@web
+<aside class="call note"><b>Note</b><p>The lecture says two’s complement is not part of the C specification. That was true up to C17. The C23 standard requires it for signed integers.</p></aside>
+@md
+> **Note:** The lecture says two's complement is not part of the C specification.
+> That was true up to C17. The C23 standard requires it for signed integers.
+@@ best-practice | Best Practice | What experienced people do, and why. From the MLOps notes. | used
+@web
+<aside class="call best"><b>Best Practice</b><p><code>infer_signature</code> scans everything you pass it, on one machine. For big data, pass a sample of 100 to 1,000 rows.</p></aside>
+@md
+> **Best Practice:** `infer_signature` scans everything you pass it, on **one**
+> machine. For big data, pass a sample of 100 to 1,000 rows.
+=== shared | Revision
+@@ week-check | Week check questions | Five to eight questions at the end of a week, to answer from memory. Each names the section with its answer. | used
+@web
+<ol><li>Why does <code>increment(x)</code> leave the caller’s <code>x</code> unchanged? <span class="ref">5.2, 5.3</span></li><li>When is a stack frame created, and when does it disappear? <span class="ref">5.3</span></li><li>Trace <code>factorial(4)</code>, listing the frames going down and the values coming back. <span class="ref">5.4</span></li></ol>
+@md
+1. Why does `increment(x)` leave the caller's `x` unchanged? *([5.2](#52-functions-in-c))*
+2. When is a stack frame created, and when does it disappear? *([5.3](#53-what-is-a-runtime))*
+3. Trace `factorial(4)`, listing the frames going down and the values coming back.
+   *([5.4](#54-recursion))*
+@@ summary | Lecture summary | Three to five points at the end of each lecture. Here, 5.4 Recursion. | new
+@web
+<div class="summary"><h4>In short</h4><ul><li>A recursive function calls itself on a smaller problem.</li><li>It needs a <b>base case</b>, and every call must move towards it.</li><li>Each call has its own stack frame, so the calls do not disturb each other.</li><li>Without a base case the stack runs out and the program crashes.</li></ul></div>
+@md
+**In short**
+
+- A recursive function calls itself on a smaller problem.
+- It needs a **base case**, and every call must move towards it.
+- Each call has its own stack frame, so the calls do not disturb each other.
+- Without a base case the stack runs out and the program crashes.
+@@ key-terms | Key terms | The words a lecture or course introduces, each in one line. | used
+@web
+<div class="scroll"><table><thead><tr><th>Term</th><th>Meaning</th><th>Section</th></tr></thead><tbody><tr><th>Linker</th><td>Joins object files and libraries into one executable</td><td>5.2</td></tr><tr><th>Stack frame</th><td>Memory for one function call. Gone when the function returns</td><td>5.3</td></tr><tr><th>Base case</th><td>The case that ends a recursion</td><td>5.4</td></tr></tbody></table></div>
+@md
+| Term | Meaning | Section |
+|---|---|---|
+| Linker | Joins object files and libraries into one executable | [5.2](#52-functions-in-c) |
+| Stack frame | Memory for one function call. Gone when the function returns | [5.3](#53-what-is-a-runtime) |
+| Base case | The case that ends a recursion | [5.4](#54-recursion) |
+@@ quick-sheet | Formula or command sheet | Everything to look up quickly, on one page at the end of the course. | used
+@web
+<div class="pair"><div><h4>Bit operations</h4><table><tbody><tr><td>Set bit n</td><td><code>x = x | (1 &lt;&lt; n)</code></td></tr><tr><td>Clear bit n</td><td><code>x = x &amp; ~(1 &lt;&lt; n)</code></td></tr><tr><td>Toggle bit n</td><td><code>x = x ^ (1 &lt;&lt; n)</code></td></tr></tbody></table></div><div><h4>Commands</h4><table><tbody><tr><td>Compile only</td><td><code>gcc -c arith.c</code></td></tr><tr><td>Compile and link</td><td><code>gcc hello.c -o hello</code></td></tr><tr><td>Run</td><td><code>./hello</code></td></tr></tbody></table></div></div>
+@md
+| Task | Code |
+|---|---|
+| Set bit n | `x = x \| (1 << n)` |
+| Clear bit n | `x = x & ~(1 << n)` |
+| Toggle bit n | `x = x ^ (1 << n)` |
+
+| Task | Command |
+|---|---|
+| Compile only | `gcc -c arith.c` |
+| Compile and link | `gcc hello.c -o hello` |
+| Run | `./hello` |
+=== web | Testing yourself
+@@ flashcards | Flashcards | Terms and facts to learn by heart. | new
+@web
+<div class="flash" data-w="flash"></div>
+@pdf
+<table><thead><tr><th>Front</th><th>Back (fold the page here)</th></tr></thead><tbody><tr><th>Pass by value</th><td>A function receives copies of its arguments</td></tr><tr><th>Stack frame</th><td>Memory for one function call. Gone when the function returns</td></tr><tr><th>Base case</th><td>The case that ends a recursion</td></tr><tr><th>Linker</th><td>Joins object files and libraries into one executable</td></tr></tbody></table>
+@md
+study/flashcards.json
+
+[{ "id": "5.2-c1", "page": "5.2",
+   "front": "Pass by value",
+   "back": "A function receives copies of its arguments" }]
+@note Kept in its own file, not in notes.md. The format is already set in docs/architecture.md.
+@@ quick-check | Quick check | Two or three per lecture. You learn at once whether you understood. | new
+@web
+<div class="quiz" data-w="check"><p><b>In <code>main</code>, <code>x</code> is 3. What is <code>x</code> in <code>main</code> after <code>increment(x);</code> has run?</b></p></div>
+@pdf
+<p><b>In <code>main</code>, <code>x</code> is 3. What is <code>x</code> in <code>main</code> after <code>increment(x);</code> has run?</b></p><p class="opts"><span>A. 4</span><span>B. 3</span><span>C. It is not defined</span></p>
+@ans
+<b>B.</b> The function changes its own copy. The caller’s <code>x</code> stays 3.
+@md
+study/quizzes.json
+
+[{ "id": "5.2-q1", "page": "5.2", "use": "check",
+   "question": "In main, x is 3. What is x in main after increment(x); has run?",
+   "options": ["4", "3", "It is not defined"],
+   "answer": 1,
+   "explanation": "The function changes its own copy. The caller's x stays 3." }]
+@note Kept in its own file, not in notes.md. The format is already set in docs/architecture.md.
+@@ week-quiz | Week quiz with explanations | A longer quiz at the end of a week, marked together. | new
+@web
+<form class="quiz" data-w="week"></form>
+@pdf
+<ol class="qs"><li><b>What does the compiler need in order to check a function call?</b><p class="opts"><span>A. The function’s definition</span><span>B. The linker’s output</span><span>C. The function’s declaration</span></p></li><li><b>When does a function’s stack frame disappear?</b><p class="opts"><span>A. When the function returns</span><span>B. When the program ends</span><span>C. When <code>free</code> is called</span></p></li><li><b>Why does endless recursion crash when <code>while (1)</code> does not?</b><p class="opts"><span>A. It uses the CPU more</span><span>B. Every call adds a stack frame</span><span>C. C does not allow recursion</span></p></li></ol>
+@ans
+<b>1 C.</b> The declaration gives the name and types. The linker needs the definition later. <b>2 A.</b> A frame lasts as long as its call. <b>3 B.</b> The stack runs out of space. A plain loop uses no more memory.
+@md
+study/quizzes.json
+
+[{ "id": "w5-q2", "page": "5.3", "use": "week",
+   "question": "When does a function's stack frame disappear?",
+   "options": ["When the function returns", "When the program ends",
+               "When free is called"],
+   "answer": 0,
+   "explanation": "A frame lasts as long as its call." }]
+@note Kept in its own file, not in notes.md. The format is already set in docs/architecture.md.
+@@ fill-blank | Fill in the blank | Exact facts: a number, a keyword, a missing part of a line. | new
+@web
+<form class="quiz" data-w="blank"><p>In 8 bits, −17 is stored as <input id="blank-a" size="10" autocomplete="off" aria-label="Minus 17 in 8 bits">.</p><p>After <code>int A[10];</code> the last element is <span style="white-space:nowrap"><code>A[</code><input id="blank-b" size="3" inputmode="numeric" autocomplete="off" aria-label="Index of the last element"><code>]</code>.</span></p><div class="row"><button>Check</button><output aria-live="polite"></output></div></form>
+@pdf
+<p>In 8 bits, −17 is stored as <span class="gap"></span>.</p><p>After <code>int A[10];</code> the last element is <code>A[</code><span class="gap s"></span><code>]</code>.</p>
+@ans
+<code>1110 1111</code>, and <code>A[9]</code>, because counting starts at 0.
+@md
+Not in notes.md.
+@note The project has no file format for this block yet. One would have to be added.
+@@ match-pairs | Match the pairs | Things that are easy to confuse. | new
+@web
+<div class="quiz" data-w="match"><p>Choose a statement on the left, then its meaning on the right.</p><div class="match"></div><div class="row"><button data-reset>Start again</button><output aria-live="polite"></output></div></div>
+@pdf
+<p>Draw a line from each statement to its meaning.</p><table class="draw"><tbody><tr><td><code>while</code></td><td>Goes to the next round</td></tr><tr><td><code>do … while</code></td><td>May run zero times</td></tr><tr><td><code>break</code></td><td>Runs at least once</td></tr><tr><td><code>continue</code></td><td>Leaves the loop</td></tr></tbody></table>
+@ans
+<code>while</code>: may run zero times. <code>do … while</code>: runs at least once. <code>break</code>: leaves the loop. <code>continue</code>: goes to the next round.
+@md
+Not in notes.md.
+@note The project has no file format for this block yet. One would have to be added.
+@@ put-in-order | Put the steps in order | A procedure you must be able to recall without help. | new
+@web
+<div class="quiz" data-w="order"><p>How do you convert a decimal number to binary? Put the steps in order.</p><ol class="order"></ol><div class="row"><button data-check>Check</button><output aria-live="polite"></output></div></div>
+@pdf
+<p>How do you convert a decimal number to binary? Number the steps 1 to 4.</p><ul class="boxes"><li>Subtract it from the number</li><li>Repeat down to the last place, 2⁰</li><li>Find the largest power of 2 that fits, and write 1</li><li>Try the next lower power: 1 if it fits, 0 if not</li></ul>
+@ans
+From top to bottom: 2, 4, 1, 3.
+@md
+Not in notes.md.
+@note The project has no file format for this block yet. One would have to be added.
+=== web | Interactive visuals
+@@ step-diagram | Step-by-step diagram | A process with a shape that changes, such as a stack growing and shrinking. From 5.4. | new
+@web
+<div data-w="stack"></div>
+@pdf
+<p><b>factorial(4)</b> Each call waits for the one below it, then the values come back up.</p><div class="scroll"><table class="num"><thead><tr><th>Call</th><th>n</th><th>Waits for</th><th>Returns</th></tr></thead><tbody><tr><td>1st</td><td>4</td><td>factorial(3)</td><td>4 × 6 = <b>24</b></td></tr><tr><td>2nd</td><td>3</td><td>factorial(2)</td><td>3 × 2 = 6</td></tr><tr><td>3rd</td><td>2</td><td>factorial(1)</td><td>2 × 1 = 2</td></tr><tr><td>4th</td><td>1</td><td>nothing, base case</td><td>1</td></tr></tbody></table></div>
+@md
+<!-- visual: stack of factorial frames growing to n = 1, then unwinding with the
+value passed up at each step -->
+@note The notes hold only this hidden hint and the table. The diagram itself is a small program in study/visuals/.
+@@ slider-graph | Graph with sliders | How a result moves when its inputs change. From Game Theory W2_L3c. | new
+@web
+<div data-w="cournot"><div class="sliders"><label>Firm 1’s cost per unit, c₁ <output id="o1">10</output><input id="c1" type="range" min="0" max="70" value="10"></label><label>Firm 2’s cost per unit, c₂ <output id="o2">10</output><input id="c2" type="range" min="0" max="70" value="10"></label></div><div class="chart" data-chart="cournot"></div><p class="readout" aria-live="polite"></p><p class="aside">Price = 100 − (q₁ + q₂). The numbers are ours, because the lecture uses letters only.</p></div>
+@pdf
+<figure><div class="chart" data-chart="cournot-still"></div><figcaption>Where the two lines cross, each firm’s output is the best answer to the other’s. Price = 100 − (q₁ + q₂), and both costs are 10.</figcaption></figure><div class="scroll"><table class="num"><thead><tr><th>c₁</th><th>c₂</th><th>q₁</th><th>q₂</th><th>Price</th></tr></thead><tbody><tr><td>10</td><td>10</td><td>30</td><td>30</td><td>40</td></tr><tr><td>25</td><td>10</td><td>20</td><td>35</td><td>45</td></tr><tr><td>10</td><td>40</td><td>40</td><td>10</td><td>50</td></tr><tr><td>60</td><td>10</td><td>0</td><td>45</td><td>55</td></tr></tbody></table></div>
+@md
+<!-- visual: the two best-response lines, with sliders for c1 and c2 and the
+crossing point marked -->
+@note The notes hold only this hidden hint, the formulas and the table. The graph itself is a small program in study/visuals/.
+@@ code-tracer | Code tracer | Loops, pointers and recursion: watch the values line by line. | new
+@web
+<div data-w="trace"></div>
+@pdf
+<p>The program, followed by its <b>trace table</b>, as shown in the block <a href="#trace-table">Trace table</a>.</p>
+@md
+<!-- visual: step through the sum program with the values of i, M[i] and sum -->
+@note The notes hold the code, the trace table and this hidden hint. The tracer itself is a small program in study/visuals/.
+@@ calculator | Calculator for a formula | A formula you need to practise with your own numbers. From 9.5. | new
+@web
+<div data-w="calc"><p>Where is <code>A[i][j]</code> in memory, if each element is a 4-byte <code>int</code>?</p><div class="inputs"><label>Columns, C<input id="calc-c" type="number" min="1" max="8" value="5"></label><label>Row, i<input id="calc-i" type="number" min="0" max="3" value="1"></label><label>Column, j<input id="calc-j" type="number" min="0" max="7" value="3"></label></div><p class="readout" aria-live="polite"></p><div class="grid"></div></div>
+@pdf
+<p>$$\text{position of } A[i][j] = i \times C + j$$</p><p><b>Example.</b> With $C = 5$ columns, <code>A[1][3]</code> is at position $1 \times 5 + 3 = 8$. Each <code>int</code> takes 4 bytes, so it starts $8 \times 4 = 32$ bytes after the beginning.</p>
+@md
+$$\text{position of } A[i][j] = i \times C + j$$
+
+**Example.** With $C = 5$ columns, `A[1][3]` is at position $1 \times 5 + 3 = 8$.
+@note The notes hold the formula and the example. The calculator itself is a small program in study/visuals/.
+=== web | Reading help
+@@ copy-button | Copy button | On every code block. Try the code in your own editor without retyping it. | new
+@web
+<div data-w="copy">
+```c
+#define SQR(x) ((x) * (x))
+```
+</div>
+@pdf
+```c
+#define SQR(x) ((x) * (x))
+```
+<p class="aside">No button. Code in the PDF can be selected and copied.</p>
+@md
+```c
+#define SQR(x) ((x) * (x))
+```
+@@ tabs | Tabs to compare versions | Versions of the same code, one at a time in the same place. From 11.2. | new
+@web
+<div data-w="tabs"></div>
+@pdf
+<div class="scroll"><table><thead><tr><th>Version</th><th><code>20.0 / SQR(2 + 3)</code></th><th>Right?</th></tr></thead><tbody><tr><td><code>x * x</code></td><td>19</td><td>No</td></tr><tr><td><code>(x) * (x)</code></td><td>20</td><td>No</td></tr><tr><td><code>((x) * (x))</code></td><td>0.8</td><td>Yes</td></tr></tbody></table></div>
+@md
+| Version | `20.0 / SQR(2 + 3)` | Right? |
+|---|---|---|
+| `x * x` | 19 | No |
+| `(x) * (x)` | 20 | No |
+| `((x) * (x))` | 0.8 | Yes |
+@@ open-answers | Answers that open on click | Week check questions, so that you can think first. | new
+@web
+<details><summary>Why does <code>increment(x)</code> leave the caller’s <code>x</code> unchanged?</summary><p>It receives only the number, stored in a new variable of its own. That copy is lost when the function ends.</p></details><details><summary>When does a stack frame disappear?</summary><p>When its function returns.</p></details>
+@pdf
+<ol><li>Why does <code>increment(x)</code> leave the caller’s <code>x</code> unchanged?</li><li>When does a stack frame disappear?</li></ol>
+@ans
+<b>1.</b> It receives only the number, stored in a new variable of its own. <b>2.</b> When its function returns.
+@md
+1. Why does `increment(x)` leave the caller's `x` unchanged? *([5.2](#52-functions-in-c))*
+2. When does a stack frame disappear? *([5.3](#53-what-is-a-runtime))*
+@@ term-hover | Term meanings on hover | A term from another lecture. Hover over it, tap it, or reach it with the Tab key. | new
+@web
+<p>The <button class="term" aria-describedby="t1">linker<span role="tooltip" id="t1">Joins object files and libraries into one executable (5.2)</span></button> needs the definition of a function, while the compiler can check a call with only its <button class="term" aria-describedby="t2">declaration<span role="tooltip" id="t2">States the name and types of something (5.2)</span></button>.</p>
+@pdf
+<p>The <b>linker</b> (which joins object files and libraries, 5.2) needs the definition of a function, while the compiler can check a call with only its <b>declaration</b> (the name and types, 5.2).</p>
+@md
+The linker ([5.2](#52-functions-in-c)) needs the definition of a function, while
+the compiler can check a call with only its declaration ([5.2](#52-functions-in-c)).
+@note The meanings come from the key terms table, so nobody writes them twice.
+@@ zoom-figure | Zoomable figure | Wide or detailed drawings, mainly for phones. | new
+@web
+<div data-w="zoom"><button class="zoomer" aria-label="Enlarge the figure">{{struct}}<span>Enlarge</span></button><dialog aria-label="Enlarged figure"><button data-close>Close</button><div class="scroll">{{struct}}</div></dialog></div>
+@pdf
+<figure>{{struct}}<figcaption>Printed at the full width of the page.</figcaption></figure>
+@md
+![Byte layout of two structures with the same five fields.](figures/w8-struct-gaps.svg)
+=== web | Media
+@@ lecture-link | Lecture link at the right minute | Jump to where the lecturer explains exactly this point. | new
+@web
+<p><a class="watch" href="https://www.youtube.com/watch?v=ZWI4ha4JqTw&amp;t=651s">Watch this part: storing 0x12345678, from 10:51</a></p>
+@pdf
+<p>Lecture 6.2 Endianness, from <b>10:51</b>: <u>youtube.com/watch?v=ZWI4ha4JqTw&amp;t=651s</u></p>
+@md
+Lecture: [6.2 Endianness, from 10:51](https://www.youtube.com/watch?v=ZWI4ha4JqTw&t=651s)
+@note The time comes from the transcript, so it can be a few seconds out.
+@@ sound-clip | Short sound clip | Speech Technology: hear what a number means. Made by the page, not taken from a lecture. | new
+@web
+<div data-w="sound"><p>Frequency is the number of cycles per second. Higher frequency, higher pitch.</p><div class="tones"></div><p class="aside">Each tone lasts one second. Start with a low volume.</p></div>
+@pdf
+<p>Frequency is the number of cycles per second. Each strip shows 4 thousandths of a second.</p><div class="tones still"></div>
+@md
+![Waves at 250, 1,000 and 4,000 Hz over 4 ms: 1, 4 and 16 cycles.](figures/w1-tones.svg)
+=== more | Needed in several courses
+@@ practice-problem | Practice problem | A question to try before reading on, then hints one at a time, then the full solution. From Corporate Finance 1.7. | new
+@web
+<div data-w="practice"><p>You own two bonds. Each pays 100, or nothing if it defaults. Each defaults with probability 10%, and the two are independent.</p><ol type="a"><li>How likely is it that neither defaults, exactly one does, or both do?</li><li>What is the expected value of the two together, and its standard deviation?</li></ol><p><b>Pause here and try it.</b></p><div class="hints" aria-live="polite"></div><div class="row"><button class="primary" data-hint>Show a hint</button><button data-sol aria-expanded="false">Show the solution</button></div><div class="worked sol" hidden>{{solution}}</div></div>
+@pdf
+<p>You own two bonds. Each pays 100, or nothing if it defaults. Each defaults with probability 10%, and the two are independent.</p><ol type="a"><li>How likely is it that neither defaults, exactly one does, or both do?</li><li>What is the expected value of the two together, and its standard deviation?</li></ol><p><b>Hint.</b> Independent means you can multiply. The three cases add up to 1.</p><p class="aside">Solution: see the answers at the end.</p>
+@ans
+{{solution}}
+@md
+> **Practice problem.** You own two bonds. Each pays 100, or nothing if it
+> defaults. Each defaults with probability 10%, independently.
+>
+> 1. How likely is it that neither, exactly one, or both default?
+> 2. What is the expected value of the two together, and its standard deviation?
+
+<details><summary>Hint</summary>
+
+Independent means you can multiply. The three cases add up to 1.
+
+</details>
+<details><summary>Solution</summary>
+
+Neither: 0.9 × 0.9 = 0.81. Both: 0.1 × 0.1 = 0.01. Exactly one: 0.18. ...
+
+</details>
+@note GitHub folds the hint and the solution. In the PDF, solutions move to the end.
+@@ notebook-cell | Notebook cell | Code together with the table and chart it produced. The red wine data is the example in Data Science and AI Lab W2_L3. | new
+@web
+<div class="nb"><div class="cellin"><span class="aside">In [1]</span>
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+wine = pd.read_csv("winequality-red.csv", sep=";")
+by_quality = wine.groupby("quality")["alcohol"].agg(["count", "mean"]).round(2)
+by_quality["mean"].plot.bar(xlabel="quality", ylabel="mean alcohol, %", rot=0)
+plt.show()
+by_quality
+```
+</div><div class="cellout"><span class="aside">Out [1]</span><div class="two"><img src="{{asset:cell.png}}" width="650" height="364" alt="Bar chart. Mean alcohol is about 10% for wines of quality 3 to 5, then rises to 12.1% at quality 8"><table class="num"><thead><tr><th>quality</th><th>count</th><th>mean</th></tr></thead><tbody><tr><td>3</td><td>10</td><td>9.96</td></tr><tr><td>4</td><td>53</td><td>10.27</td></tr><tr><td>5</td><td>681</td><td>9.90</td></tr><tr><td>6</td><td>638</td><td>10.63</td></tr><tr><td>7</td><td>199</td><td>11.47</td></tr><tr><td>8</td><td>18</td><td>12.09</td></tr></tbody></table></div></div></div><p class="aside">From a real run on the 1,599 red wines of the UCI Wine Quality data. The code is ours.</p>
+@md
+```python
+wine = pd.read_csv("winequality-red.csv", sep=";")
+by_quality = wine.groupby("quality")["alcohol"].agg(["count", "mean"]).round(2)
+...
+```
+
+Output:
+
+![Bar chart of mean alcohol for each quality. It rises from about 10% at quality
+3 to 5, to 12.1% at quality 8.](figures/w2-alcohol-by-quality.png)
+
+| quality | count | mean |
+|---|---|---|
+| 3 | 10 | 9.96 |
+| 4 | 53 | 10.27 |
+@@ tree | Tree | Moves, choices or parts that branch. Here, the minimax rule from AI Search 7.6. The numbers are ours. | new
+@web
+<div data-w="tree"></div>
+@pdf
+<figure>{{tree}}<figcaption>Min chooses the smallest value below it: 4, 2 and 3. Max then chooses the largest of those, so Max plays move A, worth 4.</figcaption></figure>
+@md
+```mermaid
+flowchart TD
+  M["Max: 4"] -- "move A" --> A["Min: 4"]
+  M -- "move B" --> B["Min: 2"]
+  M -- "move C" --> C["Min: 3"]
+  A --> a1((4)) & a2((9)) & a3((7))
+  B --> b1((2)) & b2((6)) & b3((5))
+  C --> c1((8)) & c2((3)) & c3((10))
+```
+@@ time-chart | Time chart | What happens when, as bars or signals on one time line. From Operating Systems (NPTEL 19) and Computer System Design 3.4. | new
+@web
+<div data-w="gantt"></div><figure class="after">{{signals}}<figcaption>The same block draws signals. The output of an AND gate is high only while A and B are both high.</figcaption></figure>
+@pdf
+<figure>{{gantt:1}}<figcaption>Average wait: (0 + 7 + 11 + 13) ÷ 4 = <b>7.75</b> cycles.</figcaption></figure><figure class="after">{{gantt:2}}<figcaption>The same four jobs with the long one last. Average wait: (0 + 4 + 6 + 11) ÷ 4 = <b>5.25</b> cycles.</figcaption></figure><figure class="after">{{signals}}<figcaption>The same block draws signals. The output of an AND gate is high only while A and B are both high.</figcaption></figure>
+@md
+![Jobs P1 (7 cycles), P2 (4), P3 (2) and P4 (5) run one after another. They wait
+0, 7, 11 and 13 cycles.](figures/w5-fcfs.svg)
+
+Average wait: (0 + 7 + 11 + 13) ÷ 4 = **7.75** cycles.
+@@ heat-map | Heat map or marked grid | A grid whose colours or outlines carry the meaning. From Data Science and AI Lab W2_L3 and Computer System Design 5.3. | new
+@web
+<div data-w="heat"></div><div data-w="kmap" class="after"></div>
+@pdf
+<figure>{{heat}}<figcaption>How strongly pairs of measurements move together in 1,599 red wines, from −1 to 1. Blue is positive and orange is negative.</figcaption></figure><figure class="after">{{kmap}}<figcaption>A Karnaugh map. Each outline is one group of 1s: <b>A</b> (solid), <b>B′D′</b> (dashed, the four corners) and <b>BC′D</b> (dotted). So F = A + B′D′ + BC′D.</figcaption></figure>
+@md
+| | fixed acidity | citric acid | pH | alcohol | quality |
+|---|---|---|---|---|---|
+| **fixed acidity** | 1.00 | 0.67 | −0.68 | −0.06 | 0.12 |
+| **citric acid** | 0.67 | 1.00 | −0.54 | 0.11 | 0.23 |
+
+![Karnaugh map of F with three groups: A, B′D′ at the four corners, and
+BC′D.](figures/w5-kmap.svg)
+@note A Markdown table keeps the numbers but loses the colours, so important grids also get a picture.
+@@ network-diagram | Network diagram with sizes | The layers of a model, and the size of the data after each one. AlexNet, from Deep Learning Practice L42. | new
+@web
+<div data-w="net"></div>
+@pdf
+<figure><div class="scroll">{{net}}</div><figcaption>AlexNet. Each bar’s height follows the picture’s width, and its thickness follows the number of channels. Stride 4 in the first layer gives (227 − 11) ÷ 4 + 1 = 55.</figcaption></figure>
+@md
+| Layer | What it does | Size after it |
+|---|---|---|
+| Input | | 227 × 227 × 3 |
+| Conv 1 | 96 filters, 11 × 11, stride 4 | 55 × 55 × 96 |
+| Pool | stride 2 | 27 × 27 × 96 |
+| Conv 2 | 256 filters, 5 × 5 | 27 × 27 × 256 |
+| ... | | |
+@@ algorithm-box | Algorithm box | The input, steps and output of a named algorithm, with why it stops. Gale–Shapley, from Game Theory W7_L3. | new
+@web
+<div class="algo"><h4>Gale–Shapley algorithm</h4><p><b>Input:</b> n men and n women, each with a ranking of the other group.<br><b>Output:</b> a stable matching.</p><ol><li>Every man without a place proposes to the next woman on his list.</li><li>Every woman keeps her favourite among the new proposals and the man already on her waiting list. She rejects the rest.</li><li>If anyone was rejected, go back to step 1.</li><li>Otherwise stop. Every man marries the woman whose list he is on.</li></ol><p><b>Why it stops:</b> no man proposes to the same woman twice, so there are at most n² proposals.</p></div>
+@md
+> **Algorithm: Gale–Shapley**
+>
+> **Input:** n men and n women, each with a ranking of the other group.
+> **Output:** a stable matching.
+>
+> 1. Every man without a place proposes to the next woman on his list.
+> 2. Every woman keeps her favourite so far and rejects the rest.
+> 3. If anyone was rejected, go back to step 1.
+> 4. Otherwise stop. Every man marries the woman whose list he is on.
+>
+> **Why it stops:** no man proposes to the same woman twice.
+@@ theorem | Theorem and proof | The claim, the proof in steps, and why it matters. The proof can be folded. From AI Search 5.6. | new
+@web
+<div class="thm"><p><b>Theorem (A* is admissible).</b> If h(n) never overestimates the distance to the goal, and every edge costs at least some ε &gt; 0, then A* finds a cheapest path whenever a path exists.</p><details><summary>Proof, by contradiction</summary>{{proof}}</details><p class="after"><b>Why it matters:</b> you can trust A*’s first answer, but only if h never overestimates.</p></div>
+@pdf
+<div class="thm"><p><b>Theorem (A* is admissible).</b> If h(n) never overestimates the distance to the goal, and every edge costs at least some ε &gt; 0, then A* finds a cheapest path whenever a path exists.</p><p><b>Proof, by contradiction.</b></p>{{proof}}<p><b>Why it matters:</b> you can trust A*’s first answer, but only if h never overestimates.</p></div>
+@md
+> **Theorem (A\* is admissible).** If $h(n)$ never overestimates the distance to
+> the goal, and every edge costs at least some $\varepsilon > 0$, then A\* finds
+> a cheapest path whenever a path exists.
+
+<details><summary>Proof, by contradiction</summary>
+
+1. Suppose A\* picks a goal $G'$ whose cost is more than the cheapest, $C^*$.
+2. At that moment, OPEN also holds a node $n'$ on a cheapest path.
+3. ...
+
+</details>
+@@ before-after | Before and after pictures | The same picture before and after a change, with a slider between them. From Computer Vision (NPTEL 06). | new
+@web
+<div data-w="ba"></div>
+@pdf
+<div class="three"><figure><img src="{{asset:noisy.png}}" width="360" height="225" alt="A drawing of a sailing boat covered in black and white specks"><figcaption>Salt and pepper noise</figcaption></figure><figure><img src="{{asset:gauss.png}}" width="360" height="225" alt="The same drawing, with the specks smeared into grey spots"><figcaption>After a 3 × 3 Gaussian filter: the specks are smeared</figcaption></figure><figure><img src="{{asset:median.png}}" width="360" height="225" alt="The same drawing, almost free of specks and still sharp"><figcaption>After a 3 × 3 median filter: almost all are gone</figcaption></figure></div>
+@md
+| Salt and pepper noise | 3 × 3 Gaussian | 3 × 3 median |
+|---|---|---|
+| ![Boat with specks](figures/noisy.png) | ![Specks smeared](figures/gauss.png) | ![Specks gone](figures/median.png) |
+@note The picture is drawn by our own code, and the two filters were really run on it. Lecture pictures can’t go in the public repository.
+@@ prompt-reply | Prompt and reply | What was typed to a language model and what came back, labelled as real or as the lecturer’s example. From Large Language Models L31. | new
+@web
+<div class="chat"><div class="you"><b>Prompt</b><p>I enjoyed watching the movie Transformers along with my … <i>(the rest of the story)</i></p><p><mark class="tag-t">TL;DR:</mark></p></div><div class="bot"><b>Reply</b><p>Watched the Transformers movie.</p></div></div><p><b>What to notice:</b> nobody trained the model to summarise. The words “TL;DR” alone tell it which task to do. This is a <b>zero-shot</b> prompt, because it gives no examples.</p><p class="aside">The lecturer’s example, not a saved reply from a model.</p>
+@md
+**Prompt**
+
+> I enjoyed watching the movie Transformers along with my … *(the rest of the story)*
+>
+> **TL;DR:**
+
+**Reply** *(the lecturer's example)*
+
+> Watched the Transformers movie.
+
+**What to notice:** the words "TL;DR" alone tell the model which task to do.
+@note Replies are saved text. The site never contacts an AI service.
+@@ case-study | Case study | A real event: what happened, what it teaches, and what is still uncertain. From Professional Growth W10_L3. | new
+@web
+<article class="case"><h4>The wolves of Yellowstone</h4><p><b>What happened.</b> Wolves were brought back to Yellowstone National Park. In the film the lecturer recommends, the wolves push the deer away from some places, plants grow back there, and even the rivers change course.</p><p><b>What it teaches.</b> Everything in a system is connected. To solve a problem, look for the part of the system that causes it, which may be far from where you see it.</p><p><b>What is uncertain.</b> Scientists still argue about the size of the effect. A 2025 paper found no evidence of a large, park-wide increase in willows, and says the response was smaller and differed from place to place (<a href="https://www.eurekalert.org/news-releases/1102790">summary</a>).</p><p><b>Think about it:</b> name one change in your own day that had an effect you did not expect.</p></article>
+@md
+#### Case study: the wolves of Yellowstone
+
+**What happened.** Wolves were brought back to the park. In the film the lecturer
+recommends, deer leave some places, plants grow back, and rivers change course.
+
+**What it teaches.** Everything in a system is connected.
+
+**What is uncertain.** Scientists still argue about the size of the effect
+([2025 paper](https://www.eurekalert.org/news-releases/1102790)).
+@@ animation | Animation with a Play button | A process you can play, pause, slow down or step through. Dijkstra’s algorithm, from Computer Networks 31. | new
+@web
+<div data-w="dijkstra"></div><p class="aside after"><b>Differs from the lecture.</b> The lecture’s run ends with 9 for node 3 and 10 for node 5, because it does not use the link from 4 back to 3. If every link works both ways, 8 and 9 are right.</p>
+@pdf
+<figure>{{graph}}<figcaption>The network. We look for the shortest distance from node 0 to every other node.</figcaption></figure><div class="scroll"><table class="num"><thead><tr><th>Visit</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody>{{dijkstrarows}}</tbody></table></div><p class="aside">Bold: changed in this step. The lecture’s run ends with 9 for node 3 and 10 for node 5, because it does not use the link from 4 back to 3. If every link works both ways, 8 and 9 are right.</p>
+@md
+<!-- visual: Dijkstra from node 0 on the six-node network, with Play and speed -->
+
+| Visit | 0 | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|---|
+| start | 0 | ∞ | ∞ | ∞ | ∞ | ∞ |
+| 0 | 0 | **2** | **4** | ∞ | ∞ | ∞ |
+| 1 | 0 | 2 | **3** | **9** | ∞ | ∞ |
+| ... | | | | | | |
+@note The Step-by-step diagram block has the Play button now too. Nothing moves until the reader presses Play.
+=== more | Important in one or two courses
+@@ game-table | Game table | Two players, their choices and what each one gets. From Game Theory W2_L3a. | new
+@web
+<div data-w="game"></div>
+@pdf
+{{game}}<p>The best response to each choice is underlined. Both numbers are underlined only at <b>(Up, Left)</b>, so that is the Nash equilibrium. Both players would be better off at (Down, Right), with 6 each, as in the prisoner’s dilemma.</p>
+@md
+| | Left | Right |
+|---|---|---|
+| **Up** | <u>4</u>, <u>4</u> | <u>8</u>, 2 |
+| **Down** | 2, <u>8</u> | 6, 6 |
+
+Player 1 chooses the row and gets the first number. Underlined: best responses.
+@@ message-exchange | Message exchange | Messages between two sides, in the order they are sent. From Computer Networks (NPTEL 20). | new
+@web
+<figure>{{handshake}}<figcaption>How a TCP connection opens. Each side sends its own starting number, and the other confirms it by asking for the next one.</figcaption></figure>
+@md
+```mermaid
+sequenceDiagram
+  participant A as Host A
+  participant B as Host B
+  A->>B: SYN, seq = x
+  B->>A: SYN + ACK, seq = y, ack = x + 1
+  A->>B: ACK, seq = x + 1, ack = y + 1
+```
+@@ marked-text | Marked-up text | A sentence with its words labelled, coloured or split. From NLP W3_L3. | new
+@web
+<p class="marked"><mark class="tag-p">Marie Curie<small>person</small></mark> was born in <mark class="tag-l">Warsaw, Poland<small>location</small></mark> and later studied at <mark class="tag-o">Sorbonne University<small>organisation</small></mark>.</p><p>Named entity recognition finds these spans and gives each one a type. A translator should keep such names instead of translating them.</p>
+@md
+> **[Marie Curie]** *person* was born in **[Warsaw, Poland]** *location* and later
+> studied at **[Sorbonne University]** *organisation*.
+@note The labels are always printed as words, so the meaning never depends on colour.
+@@ live-circuit | Circuit you can switch | Change the inputs and watch the wires and outputs change. The half adder, from Computer System Design 6.1. | new
+@web
+<div data-w="circuit"></div>
+@pdf
+<div class="two"><figure>{{adder}}</figure><table class="num"><thead><tr><th>A</th><th>B</th><th>Sum</th><th>Carry</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td><td>1</td></tr></tbody></table></div><p class="after">The web page lets you switch A and B.</p>
+@md
+![Half adder: A and B feed an XOR gate that gives the sum, and an AND gate that
+gives the carry.](figures/w4-half-adder.svg)
+
+| A | B | Sum | Carry |
+|---|---|---|---|
+| 0 | 0 | 0 | 0 |
+| 0 | 1 | 1 | 0 |
+| 1 | 0 | 1 | 0 |
+| 1 | 1 | 0 | 1 |
+
+<!-- visual: half adder with switches for A and B -->
+@@ listen-look | Listen and look | A recording you play while a marker moves over its picture. Three vowels, for Speech Technology W1_L6. | new
+@web
+<div data-w="listen"></div>
+@pdf
+<figure>{{sound}}<figcaption>Three vowels made by a computer. Top: the sound wave. Bottom: its spectrogram, where darker means more energy. The dark bands are the mouth’s resonances, and they sit at different heights in each vowel. Play it on the web page.</figcaption></figure>
+@md
+![Waveform and spectrogram of "ah", "ee" and "oo". The dark bands sit at
+different heights in each vowel.](figures/w1-vowels.png)
+
+[Listen on the web page](https://example.com) · 2 seconds
+@note The sound is made by our own code, because lecture recordings can’t be reused. Real speech needs your own recordings or ones with a free licence.
+@@ screen-steps | Screen walk-through | Numbered steps in a tool, beside a simple drawing of its screen. From Big Data W4_L6. | new
+@web
+<div class="two steps2"><ol><li>In the Google Cloud console, search for <b>Dataproc</b>.</li><li>Open <b>Clusters</b> and choose <b>Create cluster</b>, then the <b>Compute Engine</b> option.</li><li>Keep the <b>standard</b> cluster type, with at least two workers.</li><li>Under optional components, turn on <b>Jupyter Notebook</b>.</li><li>Under Customize cluster, turn off <b>Internal IP only</b>.</li><li>Choose <b>Create</b>. It usually takes one to two minutes.</li></ol><figure>{{screen}}</figure></div><p class="aside">A simplified drawing, not a screenshot. The numbers match the steps. Google changes its screens often, so names may differ. <b>It costs money while it runs</b>, so delete the cluster when you finish.</p>
+@md
+1. In the Google Cloud console, search for **Dataproc**.
+2. Open **Clusters**, choose **Create cluster**, then **Compute Engine**.
+3. Keep the **standard** cluster type, with at least two workers.
+4. Under optional components, turn on **Jupyter Notebook**.
+5. Under Customize cluster, turn off **Internal IP only**.
+6. Choose **Create**. It usually takes one to two minutes.
+
+![Simplified drawing of the form, numbered like the steps.](figures/w4-dataproc.svg)
+@@ code-change | Code change | Old and new code with the changed line marked. From Software Testing W9_L2. | new
+@web
+<div class="diff" tabindex="0" role="region" aria-label="Code change"><pre><code><span>  static int min(int A, int B) {</span><span class="del">-   int minVal = A;</span><span class="add">+   int minVal = B;</span><span>    if (B &lt; A) minVal = B;</span><span>    return minVal;</span><span>  }</span></code></pre></div><p><b>−</b> is the original line and <b>+</b> is the one that replaces it. This one small change makes a <b>mutant</b>.</p><div class="scroll"><table class="num"><thead><tr><th>Test</th><th>Original</th><th>Mutant</th><th></th></tr></thead><tbody><tr><td>A = 5, B = 8</td><td>5</td><td>8</td><td>Different, so the test <b>kills</b> the mutant</td></tr><tr><td>A = 8, B = 5</td><td>5</td><td>5</td><td>Same, so the mutant survives</td></tr></tbody></table></div><p class="aside">Both versions were run. The second test is ours.</p>
+@md
+```diff
+  static int min(int A, int B) {
+-   int minVal = A;
++   int minVal = B;
+    if (B < A) minVal = B;
+    return minVal;
+  }
+```
+@@ reflection | Reflection or activity | A question about yourself, or something to do away from the screen. From Professional Growth W8_L1. | new
+@web
+<div class="reflect" data-w="reflect"><h4>What is creativity to you?</h4><p>Take a sheet of paper. Draw your name, without writing it. Then write your own definition of creativity below.</p><label for="my-note">My definition</label><textarea id="my-note" rows="4"></textarea><p class="aside" aria-live="polite">Saved only in this browser. Nobody else can see it.</p><details><summary>Compare with the lecturer’s definition</summary><p>Bringing into existence something that did not exist before. It does not have to be “out of the box”.</p></details></div>
+@pdf
+<div class="reflect"><h4>What is creativity to you?</h4><p>Draw your name in the box, without writing it. Then write your own definition of creativity.</p><div class="box"></div><p class="write"></p><p class="write"></p><p class="write"></p></div>
+@ans
+The lecturer’s definition: bringing into existence something that did not exist before. It does not have to be “out of the box”.
+@md
+> **Try it.** Draw your name, without writing it. Then write your own definition
+> of creativity.
+
+<details><summary>Compare with the lecturer's definition</summary>
+
+Bringing into existence something that did not exist before.
+
+</details>
