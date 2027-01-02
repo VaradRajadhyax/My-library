@@ -37,6 +37,10 @@ Every decision about the project, with the reason. Add new ones at the bottom of
 | 27 | 1 Jan 2027 | Build a static site with the technologies in `docs/architecture.md` | Varad | Suggested by Claude and approved by Varad. No server or database to run, and easy to move | Active |
 | 31 | 2 Jan 2027 | Use the 67 blocks in `design/note-blocks/` for notes and web pages | Varad | They cover what the lectures of all 20 courses need. Random experiments and running code on the page can wait | Active |
 | 28 | 1 Jan 2027 | Keep everything needed to continue without Claude in this folder | Varad | He may lose access to Claude Pro and the coordinator project | Active |
+| 29 | 1 Jan 2027 | Do not use the Claude GitHub App. Threads commit in the folder on Varad's computer, and he pushes | Varad | The Claude desktop app uses a different login, so the app cannot be given access. Pushing from the cloud is refused | Active |
+| 30 | 1 Jan 2027 | Read the C Programming lectures in the Claude desktop app's built-in browser, on Varad's computer | Varad | YouTube stopped the cloud browser with a robot check. Method: `courses/c-programming/README.md` | Active |
+| 32 | 2 Jan 2027 | Rewrite the C Programming notes with the 67 blocks, before they are approved | Varad | The blocks were approved after those notes were written, and C Programming is the pilot for the other courses | Active |
+| 33 | 2 Jan 2027 | Keep the drawings used in the notes in `courses/<slug>/figures/`, as SVG files made by a script | Claude | The approved block samples already point there. SVG is small, sharp in print and easy to change. Varad can change this | Active |
 
 ## Open
 

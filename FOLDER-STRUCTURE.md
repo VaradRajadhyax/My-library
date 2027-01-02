@@ -31,6 +31,9 @@ My library/
 |---|---|---|
 | `course.json` | Videos in teaching order, with links and status | Notes stage |
 | `notes.md` | The master copy of the notes | Notes stage |
+| `README.md` | State, method, corrections and gaps, for whoever continues | Notes stage |
+| `tools/` | Small scripts used to make or check the notes | Notes stage |
+| `figures/` | Drawings shown in the notes, as SVG files named by week, such as `w6-pointer.svg` | Notes stage |
 | `study/` | Quizzes, flashcards, graphs and diagrams | Web page stage |
 | `theme/` | Colours, type, artwork and the special feature | Web page stage |
 | `game/` | The course's game, with its own `README.md` | Later |

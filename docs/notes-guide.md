@@ -14,11 +14,16 @@ The reader is a degree student who may not have watched the lectures and will re
 ## 2. Get the transcripts
 
 1. Open each video in the browser, open YouTube's transcript panel and read the whole transcript.
+   - **What works:** an ordinary browser on the owner's computer, or the Claude desktop app's built-in browser. You do not need to be signed in to YouTube. Pause the video, click "Show transcript" under the description, and copy the text.
+   - **What does not work:** a browser on a cloud server. YouTube shows it a robot check.
+   - `courses/c-programming/tools/capture-lecture.js` is a script that reads the transcript and shows the on-screen code.
 2. Save it to `transcripts/<slug>/<order>.txt`, with the title and URL on the first two lines. In a Claude cloud thread, also save each finished week's transcripts to the project's Context tab, because the thread's own files can be lost between turns, and remind the owner to download them into this folder. Keep all transcripts until the course's web page is approved, because the quizzes and flashcards need them again.
 3. Check that it runs to the end of the video. Reload and retry once if it is empty or cut short.
 4. Go one video at a time, at a normal pace. If YouTube shows a sign-in, a CAPTCHA or a block, stop and tell the owner. Do not work around it.
 5. If a video has no transcript, mark it `no-transcript`, carry on and list it in the report.
 6. If the transcript is not in English, tell the owner before writing notes from it.
+
+**Do not trust the captions blindly.** They are made automatically and contain mistakes, above all in numbers, symbols, names and code. One lecture's captions say "2 plus 2 is equal to 3". Check anything exact against the screen, or by calculating it or running it.
 
 **Look at the screen when the words are not enough.** Transcripts carry speech only. When a lecturer says "this equation", "this curve" or "as you can see here", pause there and read the slide or board. This matters most for maths, circuits, graphs and code. If you cannot make it out, say so in the notes.
 
