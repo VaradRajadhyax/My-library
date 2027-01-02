@@ -9,6 +9,7 @@ All 60 lectures are written. Three separate readers compared every section with 
 | Item | Where |
 |---|---|
 | Notes, the master copy | `notes.md` |
+| Drawings in the notes | `figures/`, made by `tools/make_figures.py` |
 | Transcripts | `transcripts/c-programming/01.txt` to `60.txt`, on the owner's computer only |
 | Check that the sample programs compile and print what the notes say | `tools/check_code.py` |
 | Read a transcript and on-screen code from YouTube | `tools/capture-lecture.js` |
@@ -24,6 +25,7 @@ All 60 lectures are written. Three separate readers compared every section with 
 
 - One `###` section per lecture, with the same number as the lecture, so section 3.2 is lecture 3.2. `page` in `course.json` holds this number.
 - Links between sections use the heading, such as `[3.2](#32-structure-of-a-c-program)`. If you change a heading, change its links.
+- The notes use the approved blocks from `design/note-blocks/`. Every lecture ends with **In short**.
 - *(Added)* marks anything that is not from the lectures.
 - `<!-- visual: … -->` comments are ideas for the web page stage.
 - After each complete program comes `Output:` and its output, so that the checker can compare them.

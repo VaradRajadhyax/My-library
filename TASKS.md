@@ -38,6 +38,7 @@ The working list for My Library, in order. `docs/courses.md` has the details of 
 - [x] Collect the transcripts, all 60
 - [x] Write the notes for all 11 weeks and a quick reference, on branch `notes/c-programming`
 - [x] Check coverage with a separate subagent, and compile and run the code samples
+- [x] Rewrite the notes with the approved blocks, and check the new parts
 - [ ] **Owner:** approve the notes
 - [ ] Make the quizzes, flashcards, graphs and diagrams, and check them
 - [ ] Propose a web page theme
